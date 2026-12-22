@@ -326,9 +326,8 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 <section class="menu-screen" id="menuScreen" aria-label="タイトルメニュー">
  <div class="menu-art"><canvas id="menuCanvas" width="480" height="270" aria-hidden="true"></canvas><div class="menu-title"><h1>一番好き</h1><p>－ 新宇宙編 －</p></div></div>
  <div class="menu-body"><h2>メインメニュー</h2><div class="menu-difficulty"><label for="difficulty">難易度設定 <select id="difficulty"><option value="easy">EASY</option><option selected value="normal">NORMAL</option><option value="hard">HARD</option></select></label></div>
- <button id="menuNew" class="menu-action primary">原作ストーリー<span>▶</span></button>
  <button class="menu-action" disabled>アナザーストーリー<span>開発中</span></button>
- <button id="menuSeason2" class="menu-action menu-season2" disabled>第2期「もう一つの世界」<span id="season2Lock">LOCK</span></button><button id="menuSeason3" class="menu-action menu-season2" disabled>第3期「K」<span id="season3Lock">LOCK</span></button><button id="menuSeason4" class="menu-action menu-season2" disabled>第4期「修業」<span id="season4Lock">LOCK</span></button><button id="menuSeason5" class="menu-action menu-season2" disabled>第5期「覚醒」<span id="season5Lock">LOCK</span></button><button id="menuContinue" class="menu-action" disabled>途中から始める<span>▶</span></button>
+ <button id="menuOld" class="menu-action primary">第1章「一番好き・バルグーノ編」<span>▶</span></button><button id="menuSeason2" class="menu-action menu-season2" disabled>第2章「もう一つの世界」<span id="season2Lock">LOCK</span></button><button id="menuSeason3" class="menu-action menu-season2" disabled>第3章「K」<span id="season3Lock">LOCK</span></button><button id="menuSeason4" class="menu-action menu-season2" disabled>第4章「修業」<span id="season4Lock">LOCK</span></button><button id="menuSeason5" class="menu-action menu-season2" disabled>第5章「覚醒」<span id="season5Lock">LOCK</span></button><button id="menuContinue" class="menu-action" disabled>途中から始める<span>▶</span></button>
  <p class="save-info" id="saveInfo">セーブデータがありません</p>
  <button id="menuQuit" class="menu-action">ゲームを終わる<span>×</span></button>
  <div class="menu-aux"><button id="menuSettings" class="secondary">⚙ 設定</button><button id="menuHelp" class="secondary">？ ヘルプ</button></div>
@@ -396,7 +395,7 @@ const beansDef={id:"boss",sprite:"beans",kind:"beans",name:"ビーンズ師匠",
 const s5BossDef={...kDef,hp:285,speed:102};
 let season4Clear=false,season5Clear=false,s4MentorDown=false,s4KArrived=false,s5Restored=false,s5RestoreProgress=0;
 let campaign=1,season1Clear=false,season2Clear=false,season3Clear=false,cosmicTime=0,cosmicResolved=false,kRuin=false,kGone=false;
-const thirdSkills={fighter1:["それはない","嫌う事象を無かったことにする。第3期の対戦中は直前に受けたダメージと不利な効果を取り消す。",50],fighter2:["六本腕","8秒間、腕が6本になる。攻撃力35%増加、通常攻撃速度35%短縮。修業後は被ダメージ35%軽減。",45],fighter4:["開花","8秒間、花が咲く領域内の敵を減速・攻撃力弱体化。",45]};
+const thirdSkills={fighter1:["それはない","嫌う事象を無かったことにする。第3章の対戦中は直前に受けたダメージと不利な効果を取り消す。",50],fighter2:["六本腕","8秒間、腕が6本になる。攻撃力35%増加、通常攻撃速度35%短縮。修業後は被ダメージ35%軽減。",45],fighter4:["開花","8秒間、花が咲く領域内の敵を減速・攻撃力弱体化。",45]};
 let helpResume=false;let selected=0,mode="select",prevMode="fight",p,b,keys={},pressed={},clock=120,fx=[],zones=[],dialogue=null,storyEnabled=true,shake=0,flash=0,phase=1,combo=0,lastHit=0,lastTime=0,lastFrame=0,serial=0,announceToken=0,muted=false,audioCtx,result="",time=0;
 let bestWins=0;try{bestWins=Number(localStorage.getItem("ichiban-fighters-wins")||0)}catch{}
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -417,7 +416,7 @@ P.space={coat:"#24354f",coatHi:"#536d9a",pants:"#20263c",pantsHi:"#414d74",hair:
 P.k={coat:"#171920",coatHi:"#373c49",pants:"#161920",pantsHi:"#343746",hair:"#14151c",hairHi:"#3d404d",skin:"#d5bea9",skinD:"#a18b88",shoe:"#34323b",h:1.11,w:1.02};
 P.beans={coat:"#405448",coatHi:"#75856e",pants:"#333b36",pantsHi:"#64705f",hair:"#534b43",hairHi:"#8a7f6d",skin:"#d8b99a",skinD:"#ac8876",shoe:"#3f3b36",h:1.18,w:1.16};
 function drawFighter(c,id,x,y,face=1,pose="idle",anim=0,scale=1,six=false){
- const q=P[id],boss=["boss","memory","space","k","beans"].includes(id),fighter1=id==="fighter1",uem=id==="fighter2",fighter3=id==="fighter3",mat=id==="fighter4";
+ const q=P[id],boss=["boss","memory","space","k","beans","kamiya","kuroda"].includes(id),fighter1=id==="fighter1",uem=id==="fighter2",fighter3=id==="fighter3",mat=id==="fighter4";
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(face*scale*q.w,scale*q.h);
  let move=pose==="walk"?Math.sin(anim*17):0,dy=pose==="jump"?-3:pose==="guard"?5:pose==="hurt"?2:pose==="sleep"?6:Math.round(Math.sin(anim*5));let attack=pose==="jab"||pose==="heavy"||pose==="skill",reach=pose==="heavy"?23:pose==="skill"?20:15;
  if(pose==="hurt")c.translate(-3,0);
@@ -518,6 +517,7 @@ function stageBackground(){const c=bc;for(let y=0;y<148;y++){let a=y/148;rect(c,
  // trees at each side
  function tree(x,y,s){rect(c,x-2*s,y-25*s,4*s,28*s,"#504b45");for(let k=0;k<22;k++){let dx=(rand()-.5)*35*s,dy=(rand()-.5)*27*s,r=6+rand()*10;poly(c,[[x+dx-r*s,y-22*s+dy],[x+dx,y-22*s+dy-r*s],[x+dx+r*s,y-22*s+dy],[x+dx,y-22*s+dy+r*s]],["#405f64","#577b71","#739181","#91a694"][k%4])}}
  tree(15,190,1.05);tree(465,191,1.2);tree(48,192,.65);tree(438,191,.7);
+ const cleanSchool=document.createElement("canvas");cleanSchool.width=W;cleanSchool.height=H;cleanSchool.getContext("2d").drawImage(bg,0,0);schoolClean=cleanSchool;
  // cracked crater and rubble at boss side
  poly(c,[[307,200],[340,194],[376,198],[405,210],[388,224],[350,228],[311,216],[293,207]],"#746a66");poly(c,[[317,202],[342,198],[370,201],[391,211],[372,219],[345,222],[316,214],[305,207]],"#504e55");poly(c,[[329,203],[344,201],[362,203],[380,211],[370,216],[345,216],[326,211]],"#333b49");
  for(let i=0;i<22;i++){let x=286+rand()*127,y=194+rand()*36;poly(c,[[x,y],[x+rand()*8+2,y-3],[x+rand()*10+4,y+1],[x+2,y+4]],i%2?"#9e9487":"#655f61")}
@@ -525,7 +525,7 @@ function stageBackground(){const c=bc;for(let y=0;y<148;y++){let a=y/148;rect(c,
  // foreground rubble
  for(let i=0;i<17;i++){let x=rand()*480,y=237+rand()*33;poly(c,[[x,y],[x+4,y-3],[x+10,y-1],[x+8,y+4],[x+1,y+3]],i%2?"#a49886":"#8e8375");rect(c,x+3,y-2,4,1,"#d3c3aa")}
 }
-stageBackground();
+let schoolClean;stageBackground();
 const classroom=document.createElement("canvas");classroom.width=W;classroom.height=H;const cc=classroom.getContext("2d");cc.imageSmoothingEnabled=false;
 rect(cc,0,0,W,H,"#d6d0bf");rect(cc,0,0,W,20,"#a6abac");rect(cc,0,20,W,3,"#777c88");rect(cc,0,24,W,143,"#d6d0bf");
 rect(cc,32,43,242,96,"#66553f");rect(cc,35,46,236,90,"#364e49");rect(cc,39,50,228,82,"#3e5953");rect(cc,36,132,235,5,"#a29d8a");rect(cc,91,126,20,3,"#e4e1d5");
@@ -545,6 +545,7 @@ function floatText(x,y,s,color){fx.push({x,y,text:s,ttl:.75,max:.75,color,kind:"
 function hit(a,t,damage,reach=44,opts={}){if(mode!=="fight"||t.hp<=0||a.ghost>0)return false;
  if(t.ghost>0){floatText(t.x,FLOOR-t.y-100,"透過","#a8f5df");ring(t.x,FLOOR-t.y-45,"#9ff7db",33);return false}
  if(t.extreme>0&&a===b){floatText(t.x,FLOOR-t.y-100,"現実改変","#ffefb5");return false}let dist=Math.abs(a.x-t.x),height=Math.abs(a.y-t.y);if(!opts.remote&&(dist>reach||height>34))return false;if(t.inv>0){floatText(t.x,FLOOR-t.y-100,"MISS","#d7edf2");return false}if(t.ward>0&&t.id==="fighter1"){t.ward=0;t.action=null;t.inv=0;ring(t.x,FLOOR-t.y-48,t.color,48);floatText(t.x,FLOOR-t.y-100,"現象消失","#8ff9f0");skillVisual(t,"nullify",a,"現象消失");setLog("高瀬『寝落ち』：自分に届く現象を一つだけ無かったことにした");sound(550,.17,"sine");return false}
+ if(t===b&&b.id==="kamiya"&&b.action?.type==="distort"&&!b.action.done&&!opts.special){p.hp=Math.max(1,p.hp-Math.round(damage*.5));floatText(p.x,FLOOR-100,"反射", "#eacaff");return false;}
  if(t===b&&b.def.kind==="space"&&b.action?.type==="distort"&&!b.action.done&&b.weak<=0&&a===p&&!opts.special){floatText(t.x,FLOOR-t.y-100,"空間偏向","#b4baff");ring(t.x,FLOOR-t.y-50,"#9babf7",36);return false}
  if(t===b&&b.def.kind==="k"&&a===p&&a.extreme<=0){if(b.causal>0){floatText(b.x,FLOOR-b.y-100,"結果無効","#e4baff");ring(b.x,FLOOR-b.y-50,"#b99bdf",36);return false}if(b.observing){let kind=opts.special?"ability":opts.heavy?"heavy":"jab",n=b.observed[kind]||0;damage*=Math.max(.52,1-n*.12);b.observed[kind]=n+1;if(n)floatText(b.x,FLOOR-b.y-113,"観測","#cab9e9")}}
  if(a.extreme>0)damage*=1.5;if(a.six>0)damage*=1.35;if(a.id==="fighter2"){damage*=1+Math.pow(1-a.hp/a.max,1.25)*1.05;if(a.buff>0)damage*=1.18+(1-a.hp/a.max)*.42}if(a.weak>0)damage*=.60;if(a.borrowUp>0)damage*=1.3;if(a.borrowDown>0)damage*=.7;
@@ -563,6 +564,7 @@ function zoneAt(kind,x){return zones.find(z=>z.kind===kind&&z.ttl>0&&Math.abs(x-
 function inSupport(a){return a.y<6&&!!zoneAt("support",a.x)}
 function ability(which){
  if(which===2){activateThird();return}
+ if(earlyBattle&&p.def.earlySkills){if(p.cool||p.action||p.stun||p.bound||p.sp<25)return;p.sp-=25;p.cool=.8;const name=p.def.skills[which][0];ring(p.x,FLOOR-45,p.color,65);if(which===0){p.inv=1.5;b.weak=3;}else hit(p,b,24,480,{remote:true,special:true});setLog(name);return;}
  if(p.ghost>0||p.abilitiesLost||p.command>0||p.bound>0||p.stun>0)return;
  if(p.id==="fighter1"&&p.ward>0){if(which===0){p.ward=0;p.cool=.2;setLog("高瀬は目を覚ました。")}return}
  if(p.cool>0||p.action)return;
@@ -738,11 +740,7 @@ function step(dt){
  if(campaign===4&&phase<=4&&b.hp/b.max<=.55){advanceLaterSeason();return}
  if(campaign===5&&phase<=2&&b.hp/b.max<=(phase===1?.52:.44)){advanceLaterSeason();return}
  if(campaign===2&&phase<=2&&b.hp/b.max<=.53){nextSeasonSection();return}
- if(campaign===3&&nextphase>phase){phase=nextphase;saveCheckpoint(phase);b.ai=.45;b.action=null;b.plan=null;startDialogue(s3Story[phase],season3Names[phase],()=>{if(phase===3)b.observing=true;continueFight()});return}
- if(campaign===1&&nextphase!==phase){
-  let previous=phase;phase=nextphase;saveCheckpoint(phase);ring(b.x,FLOOR-50,"#e38df2",82);particles(b.x,FLOOR-50,"#ee9bd6",25);announce("PHASE "+phase);setLog(phase===2?"バルグーノ「なかなかやるな」":"バルグーノ「この世界ごと壊してやる！」");b.ai=.35;
-  if(storyEnabled){startDialogue(phase===2?phase2Story:phase3Story,"第"+phase+"幕　"+(phase===2?"4人の連携":"最後の一撃"),continueFight);return}
- }
+ if(!earlyBattle&&(campaign===1||campaign===3)&&phase<4&&b.hp/b.max<=[.76,.52,.28][phase-1]){advanceRelay();return}
  if(b.stun===0&&b.bound===0&&!b.action){
   let dist=Math.abs(p.x-b.x),difficulty=$("difficulty").value;b.ai-=dt;
   if(dist>41&&b.root===0){let vel=b.speed*(phase===3?1.15:1)*(difficulty==="hard"?1.3:difficulty==="easy"?.88:1.15);b.x+=Math.sign(p.x-b.x)*vel*dt*(1-b.sink*.94)*(b.bloomSlow>0?.5:1);b.guard=false}
@@ -786,8 +784,8 @@ function storyActor(c,id,x,y,face=1,pose="idle",anim=0,scale=1,six=false){
 }
 
 function render(dt){ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0?Math.round(rnd(-shake,shake)):0,sy=shake>0?Math.round(rnd(-shake,shake)/2):0;ctx.save();ctx.translate(sx,sy);let line=mode==="story"&&dialogue?dialogue.lines[dialogue.i]:null,inside=line&&line.scene==="classroom",awakeningCut=campaign===2&&mode==="story"&&phase===3&&dialogue?.lines===s2Story[3];
- ctx.drawImage(inside?classroom:campaign===2&&phase<5?voidRoom:bg,0,0);if(campaign===3&&kRuin&&!inside)drawKRuins();if(campaign>=4&&!inside){if(campaign!==5||!s5Restored)drawTrainingGround();else if(s5RestoreProgress<1.4){s5RestoreProgress=Math.min(1.4,s5RestoreProgress+dt);drawTrainingGround();const reveal=Math.ceil(W*s5RestoreProgress/1.4);if(reveal>0)ctx.drawImage(bg,0,0,reveal,H,0,0,reveal,H)}}if(campaign===2&&phase===5&&!inside)drawCosmicSky();
- if(inside){for(let i=0;i<roster.length;i++){let x=82+i*102;ellipse(ctx,x,194,17,3,"#6d675c");storyActor(ctx,roster[i].id,x,194,i<2?1:-1,"idle",lastTime*.001,.77)}}
+ ctx.drawImage(inside?classroom:campaign===2&&phase<5?voidRoom:campaign===1&&!chapterOneActive&&!earlyBattle&&!(mode==="story"&&dialogue?.lines===endingStory&&dialogue.i>=3)?bg:schoolClean,0,0);if(campaign===3&&kRuin&&!inside)drawKRuins();if(campaign>=4&&!inside){if(campaign!==5||!s5Restored)drawTrainingGround();else if(s5RestoreProgress<1.4){s5RestoreProgress=Math.min(1.4,s5RestoreProgress+dt);drawTrainingGround();const reveal=Math.ceil(W*s5RestoreProgress/1.4);if(reveal>0)ctx.drawImage(schoolClean,0,0,reveal,H,0,0,reveal,H)}}if(campaign===2&&phase===5&&!inside)drawCosmicSky();
+ if(line?.chapterTwo){const ids=[charIds[line.speaker],...((dialogue.lines.slice(Math.max(0,dialogue.i-3),dialogue.i).reverse()).map(v=>charIds[v.speaker]))].filter(Boolean);const cast=[...new Set(ids)];for(let i=0;i<cast.length;i++)storyActor(ctx,cast[i],W/2+(i-(cast.length-1)/2)*85,194,i%2?-1:1,"idle",lastTime*.001,.85);if(/最後の存在が消えた|中島自身も吸収/.test(line.text)){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H)}}else if(inside){for(let i=0;i<roster.length;i++){let x=82+i*102;ellipse(ctx,x,194,17,3,"#6d675c");storyActor(ctx,roster[i].id,x,194,i<2?1:-1,"idle",lastTime*.001,.77)}}
  if(!inside){
  for(let z of zones){
   let rad=z.radius,r=z.kind==="wave"?Math.min(rad,Math.max(0,(z.max-z.ttl)*z.speed)):rad;
@@ -800,8 +798,8 @@ function render(dt){ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0
  }
 
  // thin drifting dust and smoke
- for(let i=0;i<9;i++){let t=lastTime*.00012+i*1.21;let x=353+Math.sin(t*2+i)*18+i%3*4,y=197-((t*19+i*15)%79);ellipse(ctx,x,y,8+i%4*3,3+i%3,rgba("#c1b6aa",Math.max(.04,.18-(197-y)*.0015)))}
- for(let a of (campaign===4&&phase===5?[]:campaign===5&&phase===4?[]:awakeningCut?[]:(campaign===2&&phase===5||campaign===3&&kGone)?[p]:[p,b])){let y=FLOOR-a.y+Math.round(a.sink*13);ellipse(ctx,a.x,FLOOR+1,22,4,rgba("#27303b",.45-a.y*.002));if(a.root>0){ellipse(ctx,a.x,FLOOR-1,22,6,a===b?"#68617d":"#b074b4");ellipse(ctx,a.x,FLOOR-2,15,3,"#483c59")}if(a.ward>0||a.inv>0||a.buff>0||a.favor>0||a.read>0||a.borrowUp>0){let color=a.buff>0?"#ffc670":a.color;for(let i=0;i<10;i++){let ang=i*Math.PI/5+lastTime*.003;rect(ctx,a.x+Math.cos(ang)*29,y-47+Math.sin(ang)*49,2,3,color)}}if(a===b&&a.action&&!a.action.done&&a.action.type==="collapse"){let target=a.action.target,r=a.action.radius||108;ellipse(ctx,target,FLOOR,r,8,rgba("#fa637d",.27));rect(ctx,target-r,FLOOR-8,r*2,1,"#f37381");rect(ctx,target-r,FLOOR+7,r*2,1,"#f37381");for(let i=0;i<14;i++)rect(ctx,target-r+i*(r*2/14),FLOOR-4,5,2,"#ffbeb3")}
+ if(campaign===1&&!chapterOneActive&&!earlyBattle&&!(mode==="story"&&dialogue?.lines===endingStory&&dialogue.i>=3))for(let i=0;i<9;i++){let t=lastTime*.00012+i*1.21;let x=353+Math.sin(t*2+i)*18+i%3*4,y=197-((t*19+i*15)%79);ellipse(ctx,x,y,8+i%4*3,3+i%3,rgba("#c1b6aa",Math.max(.04,.18-(197-y)*.0015)))}
+ for(let a of (line?.chapterTwo?[]:chapterOneActive?[p]:campaign===4&&phase===5?[]:campaign===5&&phase===4?[]:awakeningCut?[]:(campaign===2&&phase===5||campaign===3&&kGone)?[p]:[p,b])){let y=FLOOR-a.y+Math.round(a.sink*13);ellipse(ctx,a.x,FLOOR+1,22,4,rgba("#27303b",.45-a.y*.002));if(a.root>0){ellipse(ctx,a.x,FLOOR-1,22,6,a===b?"#68617d":"#b074b4");ellipse(ctx,a.x,FLOOR-2,15,3,"#483c59")}if(a.ward>0||a.inv>0||a.buff>0||a.favor>0||a.read>0||a.borrowUp>0){let color=a.buff>0?"#ffc670":a.color;for(let i=0;i<10;i++){let ang=i*Math.PI/5+lastTime*.003;rect(ctx,a.x+Math.cos(ang)*29,y-47+Math.sin(ang)*49,2,3,color)}}if(a===b&&a.action&&!a.action.done&&a.action.type==="collapse"){let target=a.action.target,r=a.action.radius||108;ellipse(ctx,target,FLOOR,r,8,rgba("#fa637d",.27));rect(ctx,target-r,FLOOR-8,r*2,1,"#f37381");rect(ctx,target-r,FLOOR+7,r*2,1,"#f37381");for(let i=0;i<14;i++)rect(ctx,target-r+i*(r*2/14),FLOOR-4,5,2,"#ffbeb3")}
  if(a===b&&a.action&&!a.action.done)drawEnemyTelegraph(a,y);if(a.causal>0)dotRing(a.x,y-53,31,57,"#d5b3ff",44,lastTime*.001);if(a.command>0){for(let i=0;i<3;i++)dotRing(a.x,y-30-i*22,24,7,"#e5baff",22)}
  if(a.extreme>0){dotRing(a.x,y-53,42,57,"#fff0ae",48,lastTime*.0015);dotRing(a.x,y-51,50,64,"#8af1dc",48,-lastTime*.0015)}if(a.ghost>0)ctx.globalAlpha=.36;if(a.hit>0&&Math.floor(a.hit*35)%2===0)ctx.globalAlpha=.65;storyActor(ctx,a.def.sprite||a.id,a.x,y,a.face,getPose(a),a===b&&a.action&&!a.action.done?0:lastTime*.001,1.04,a.six>0);ctx.globalAlpha=1;
  if(a.action&&a.action.done&&a.action.t<a.action.wind+.15&&["jab","heavy"].includes(a.action.type)){let ax=a.x+a.face*33,ay=y-68;poly(ctx,[[ax-a.face*10,ay-7],[ax+a.face*20,ay-3],[ax+a.face*32,ay+3],[ax+a.face*5,ay+7]],rgba(a===p?"#f9e7b8":"#f79baf",.66))}
@@ -876,7 +874,7 @@ function storyPresentation(line){
  else if(/息をしていない|力尽きた|師匠にも|消えていた/.test(line.text))cab.classList.add("story-sorrow");
 }
 function showDialogue(){
- const line=dialogue.lines[dialogue.i];if(campaign===3&&phase===4)kStoryCue(line);if(campaign>=4)laterStoryCue(line);$("storyChapter").textContent=dialogue.chapter;$("storySpeaker").textContent=line.speaker;
+ const line=dialogue.lines[dialogue.i];if(campaign===3&&phase===5)kStoryCue(line);if(campaign>=4)laterStoryCue(line);$("storyChapter").textContent=dialogue.chapter;$("storySpeaker").textContent=line.speaker;
  storyPresentation(line);$("storyNext").textContent=dialogue.i===dialogue.lines.length-1?"進む":"次へ";
  const cv=$("storyFace"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.clearRect(0,0,cv.width,cv.height);
  rect(c,0,0,72,80,"#29394e");let id=charIds[line.speaker];if(id){drawFighter(c,id,36,id==="boss"?178:167,1,"idle",0,1.57)}
@@ -889,7 +887,7 @@ function nextDialogue(skip=false){
  if(skip||++dialogue.i>=dialogue.lines.length){const after=dialogue.after;dialogue=null;$("storyPanel").hidden=true;after();return}
  showDialogue()
 }
-function canonCharacter(c,n){return ({1:[0,0,0],2:[0,1,1,3,0],3:[0,0,0,0],4:[0,1,2,3,0],5:[1,0,0,0]}[c]||[0])[n-1]??0;}
+function canonCharacter(c,n){return ({1:[0,1,2,3],2:[0,1,1,3,0],3:[0,1,2,3,0],4:[0,1,2,3,0],5:[1,0,0,0]}[c]||[0])[n-1]??0;}
 function selection(){
  selected=canonCharacter(campaign,1);$("storyToggle").checked=true;
  if(campaign===5&&!season4Clear||campaign===4&&!season3Clear||campaign===3&&!season2Clear||campaign===2&&!season1Clear)campaign=1;if(campaign===2&&selected===2)selected=0;chooseUI();setScreens("select");$("newGameNotice").hidden=!checkpoint; $("selectDifficulty").textContent=$("difficulty").value.toUpperCase();for(const k of Object.keys(keys))input(k,false);pressed={};document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");mode="select";prepare();chooseUI();updateThirdUI();$("settingsPanel").hidden=true;settingsResume=false;$("helpPanel").hidden=true;helpResume=false;$("storyPanel").hidden=true;$("difficulty").disabled=false;$("storyToggle").disabled=true;if(campaign>=2)$("storyToggle").checked=true;
@@ -910,16 +908,17 @@ function beginSection(cp){
  if(cp){selected=canonCharacter(campaign,cp.section);$("difficulty").value=cp.difficulty;$("storyToggle").checked=true;storyEnabled=true;chooseUI()}
  setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");
  for(const k of Object.keys(keys))input(k,false);pressed={};prepare();storyEnabled=true;
- if(cp){phase=cp.section;b.hp=phase===1?b.max:Math.ceil(b.max*(phase===2?.65:.32))-1;p.revived=cp.revived===true&&p.id==="fighter2";clock=120}
+ if(cp){phase=cp.section;b.hp=Math.ceil(b.max*([1,.76,.52,.28][phase-1]||1));p.revived=cp.revived===true&&p.id==="fighter2";clock=120}
  else saveCheckpoint(1);
  $("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);$("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
  if(storyEnabled){
-  const lines=phase===1?[...introStory,{speaker:p.name,text:"「"+p.def.quote+"」"}]:phase===2?phase2Story:phase3Story;
+  const lines=phase===1?[...introStory,{speaker:p.name,text:"「"+p.def.quote+"」"}]:phase===2?phase2Story:phase===3?phase3Story:[{speaker:p.name,text:"俺も戦う。ここは任せてくれ！"}];
   startDialogue(lines,sectionNames[phase],continueFight)
  }else continueFight();
  setLog(cp?"第"+phase+"幕から再挑戦！":p.name+"「"+p.def.quote+"」");
 }
 function retrySection(){
+ if(earlyBattle){earlyBattle.retry();return;}
  if(portraitBlocked())return;
  if(checkpoint&&checkpoint.character===selected&&checkpoint.difficulty===$("difficulty").value)beginSection(checkpoint);
  else play();
@@ -928,12 +927,12 @@ function retrySection(){
 function pauseGame(){if(mode!=="fight")return;for(const k of Object.keys(keys))input(k,false);pressed={};mode="paused";$("pause").textContent="▶";$("battleState").textContent="一時停止";overlay(true,"PAUSE","対戦を一時停止しました。","再開",true)}
 function togglePause(){if(mode==="fight")pauseGame();else if(mode==="paused"&&!portraitBlocked()){requestAnimationFrame(applyLayout);mode="fight";$("pause").textContent="Ⅱ";$("battleState").textContent="対戦中";overlay(false);announce("FIGHT!")}}
 function end(win,timeout=false){
- if(mode!=="fight")return;if(win&&campaign>=4){advanceLaterSeason();return}if(win&&campaign===3){finishKBattle();return}if(win&&campaign===2){nextSeasonSection();return}
+ if(mode!=="fight")return;if(earlyBattle){const e=earlyBattle;if(win){earlyBattle=null;chapterOneActive=true;startVictory(e.after);}else{mode="result";result="lose";overlay(true,"YOU LOSE","この戦闘から再挑戦できます。","再挑戦",true);}return;}if(win&&campaign>=4){advanceLaterSeason();return}if(win&&(campaign===1||campaign===3)&&phase<4){advanceRelay();return}if(win&&campaign===3){finishKBattle();return}if(win&&campaign===2){nextSeasonSection();return}
  mode="result";result=win?"win":"lose";for(const k of Object.keys(keys))input(k,false);pressed={};
  const showResult=()=>{
   mode="result";$("storyPanel").hidden=true;$("battleState").textContent=win?"勝利":"敗北";$("stateDot").style.background=win?"#78e1b8":"#f38585";
   $("overlayStats").textContent="残り時間 "+Math.ceil(clock)+"秒 / 累計勝利 "+bestWins+"回";$("overlayStats").style.cssText="font-size:11px;color:#bac9e0;margin-bottom:10px;";
-  overlay(true,win?"一番好き。":timeout?"TIME UP":"YOU LOSE",win?"この場所を守り抜いた！":("第"+phase+"幕の開始地点から再挑戦できます。"),win?"第2期へ":"第"+phase+"幕から再挑戦",true);
+  overlay(true,win?"一番好き。":timeout?"TIME UP":"YOU LOSE",win?"この場所を守り抜いた！":("第"+phase+"幕の開始地点から再挑戦できます。"),win?"第2章へ":"第"+phase+"幕から再挑戦",true);
  };
  if(win){unlockSeason2();clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}setLog("バルグーノ「……お前たち」");startVictory(()=>{if(storyEnabled)startDialogue(endingStory,"最終幕　一番好き",showResult);else showResult()});return
  }else{announce(timeout?"TIME UP":"DEFEAT");setLog(b.name+"「もう終わりだ」");sound(100,.4,"triangle",.05)}
@@ -941,7 +940,7 @@ function end(win,timeout=false){
 }
 
 function drawCards(){const el=$("cards");el.innerHTML="";roster.forEach((r,i)=>{let button=document.createElement("button");button.className="char-card"+(i===selected?" selected":"");button.setAttribute("aria-pressed",String(i===selected));button.innerHTML='<canvas class="portrait" width="96" height="80" aria-hidden="true"></canvas><span class="pick">1P</span><div class="char-caption"><b>'+r.name+'</b><small>'+r.role+'</small></div>';el.append(button);const cv=button.querySelector("canvas"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;for(let y=0;y<80;y++){rect(c,0,y,96,1,rgba(r.color,.08+y*.0016))}for(let x=-40;x<160;x+=14)stripe(c,[x,0],[x-30,80],1,rgba(r.color,.15));ellipse(c,48,90,28,9,rgba(r.color,.3));drawFighter(c,r.id,48,188,1,"idle",0,1.65);for(let y=0;y<80;y+=4)rect(c,0,y,96,1,"#10172912");button.addEventListener("click",()=>{if(true)return;selected=i;chooseUI();selection()})})}
-function chooseUI(){const r=campaign>=4&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
+function chooseUI(){const r=(earlyBattle||campaign>=4)&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
  $("buttonSkill1").textContent=r.skills[0][0];$("buttonSkill2").textContent=r.skills[1][0];$("buttonSkill2Key").textContent=r.id==="fighter2"?"自動":keyLabel(settings.keys.u);
  $("abilityTip").textContent=({fighter1:"寝落ち中は行動できません。能力1で起きられます。一番好きはダメージではなく反撃の機会を作ります。",fighter2:"残りHPが少ないほど攻撃が強くなります。もう一度は1戦につき1回、自動で発動します。",fighter3:"予測が表示されたら移動・ジャンプ・ガードで対処。「それ、借りるね」は攻撃力を借りる能力。8秒間の強化中に反撃しましょう。",fighter4:"泥沼は敵味方とも影響します。ジャンプで抜け、敵の腕に触れられる距離で価値を奪いましょう。"})[r.id];
  $("selectedName").textContent=r.full;$("roleLabel").textContent=r.role;for(let i=0;i<2;i++){$("skill"+(i+1)).textContent=r.skills[i][0];$("desc"+(i+1)).textContent=r.skills[i][1];$("cost"+(i+1)).textContent=typeof r.skills[i][2]==="number"?"SP "+r.skills[i][2]:r.skills[i][2];}$("cost2").previousElementSibling.previousElementSibling.textContent=r.id==="fighter2"?"AUTO":keyLabel(settings.keys.u);refreshKeyLabels();updateThirdUI();if(campaign>=4)updateLaterAbilityUI(r);else resetAbilityLocks();document.querySelectorAll(".char-card").forEach((e,i)=>{e.classList.toggle("selected",i===selected);e.setAttribute("aria-pressed",String(i===selected))})}
@@ -1072,11 +1071,11 @@ function drawVictoryEffects(){let t=clearTimer;for(let i=0;i<36;i++){let x=(i*71
 
 
 const CHECKPOINT_KEY="ichiban-fighters-checkpoint-v1";
-const sectionNames={1:"第1幕　いつもの日常",2:"第2幕　4人の連携",3:"第3幕　最後の一撃"};
+const sectionNames={4:"第4幕　松浦の戦い",1:"第1幕　いつもの日常",2:"第2幕　4人の連携",3:"第3幕　最後の一撃"};
 let checkpoint=null,checkpointStored=true;
 function readCheckpoint(){
  try{const raw=localStorage.getItem(CHECKPOINT_KEY);if(!raw)return;let cp=JSON.parse(raw);
- cp.campaign=[2,3,4,5].includes(cp.campaign)?cp.campaign:1;if(Number.isInteger(cp.character)&&roster[cp.character]&&(cp.campaign===1?[1,2,3]:cp.campaign===4?[1,2,3,4,5]:cp.campaign===3||cp.campaign===5?[1,2,3,4]:[1,2,3,4,5]).includes(cp.section)&&(cp.campaign===1||cp.campaign===2&&season1Clear&&cp.character!==2||cp.campaign===3&&season2Clear||cp.campaign===4&&season3Clear||cp.campaign===5&&season4Clear)&&["easy","normal","hard"].includes(cp.difficulty)&&typeof cp.story==="boolean"&&typeof cp.revived==="boolean")checkpoint=cp
+ cp.campaign=[2,3,4,5].includes(cp.campaign)?cp.campaign:1;if(Number.isInteger(cp.character)&&roster[cp.character]&&(cp.campaign===1?[1,2,3,4]:cp.campaign===4?[1,2,3,4,5]:cp.campaign===3?[1,2,3,4,5]:cp.campaign===5?[1,2,3,4]:[1,2,3,4,5]).includes(cp.section)&&(cp.campaign===1||cp.campaign===2&&season1Clear&&cp.character!==2||cp.campaign===3&&season2Clear||cp.campaign===4&&season3Clear||cp.campaign===5&&season4Clear)&&["easy","normal","hard"].includes(cp.difficulty)&&typeof cp.story==="boolean"&&typeof cp.revived==="boolean")checkpoint=cp
  }catch{checkpointStored=false}
 }
 function saveCheckpoint(section){
@@ -1090,7 +1089,7 @@ function setScreens(screen){
 }
 function updateMenu(){
  $("menuContinue").disabled=!checkpoint;$("menuSeason2").disabled=!season1Clear;$("season2Lock").textContent=season1Clear?(season2Clear?"CLEAR":"▶"):"LOCK";$("menuSeason3").disabled=!season2Clear;$("season3Lock").textContent=season2Clear?(season3Clear?"CLEAR":"▶"):"LOCK";$("menuSeason4").disabled=!season3Clear;$("season4Lock").textContent=season3Clear?(season4Clear?"CLEAR":"▶"):"LOCK";$("menuSeason5").disabled=!season4Clear;$("season5Lock").textContent=season4Clear?(season5Clear?"CLEAR":"▶"):"LOCK";
- $("saveInfo").textContent=checkpoint?roster[checkpoint.character].full+" ／ "+checkpoint.difficulty.toUpperCase()+" ／ 第"+(checkpoint.campaign||1)+"期 "+(checkpoint.campaign===4?season4Names[checkpoint.section]:checkpoint.campaign===5?season5Names[checkpoint.section]:checkpoint.campaign===3?season3Names[checkpoint.section]:checkpoint.campaign===2?season2Names[checkpoint.section]:sectionNames[checkpoint.section])+(checkpointStored?"":"（この起動中のみ保存）"):"セーブデータがありません";
+ $("saveInfo").textContent=checkpoint?roster[checkpoint.character].full+" ／ "+checkpoint.difficulty.toUpperCase()+" ／ 第"+((checkpoint.campaign||1)+2)+"章 "+(checkpoint.campaign===4?season4Names[checkpoint.section]:checkpoint.campaign===5?season5Names[checkpoint.section]:checkpoint.campaign===3?season3Names[checkpoint.section]:checkpoint.campaign===2?season2Names[checkpoint.section]:sectionNames[checkpoint.section])+(checkpointStored?"":"（この起動中のみ保存）"):"セーブデータがありません";
 }
 function stopToScreen(screen){
  for(const k of Object.keys(keys))input(k,false);pressed={};mode=screen;dialogue=null;clearAfter=null;clearTimer=0;skillFx=[];fx=[];zones=[];
@@ -1099,7 +1098,7 @@ function stopToScreen(screen){
  $("difficulty").disabled=false;$("storyToggle").disabled=false;document.querySelectorAll(".char-card").forEach(x=>x.disabled=false);
  setScreens(screen);updateMenu();
 }
-function mainMenu(){stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu()}
+function mainMenu(){earlyBattle=null;chapterOneActive=false;stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu()}
 function quitGame(){
  stopToScreen("quit");$("quitInfo").textContent=(checkpoint?(checkpointStored?"途中データは保存済みです。":"この起動中の途中データは保持されています。"):"保存途中のゲームはありません。")+" ブラウザーのタブを閉じて終了できます。";
 }
@@ -1108,7 +1107,7 @@ function drawMenuArt(){
  for(let i=0;i<4;i++){const px=80+i*68;ellipse(c,px,227,19,4,rgba("#172332",.45));drawFighter(c,roster[i].id,px,229,1,"idle",0,.81)}
  ellipse(c,382,228,29,5,rgba("#172332",.5));drawFighter(c,"boss",382,229,-1,"idle",0,1.18);
 }
-$("menuNew").addEventListener("click",()=>startCampaign(1));$("menuSeason2").addEventListener("click",()=>startCampaign(2));$("menuSeason3").addEventListener("click",()=>startCampaign(3));$("menuSeason4").addEventListener("click",()=>startCampaign(4));$("menuSeason5").addEventListener("click",()=>startCampaign(5));$("cosmicMenu").addEventListener("click",mainMenu);$("cosmicTrigger").addEventListener("click",resolveCosmic);
+$("menuOld").addEventListener("click",()=>startCampaign(1));$("menuSeason2").addEventListener("click",()=>startCampaign(2));$("menuSeason3").addEventListener("click",()=>startCampaign(3));$("menuSeason4").addEventListener("click",()=>startCampaign(4));$("menuSeason5").addEventListener("click",()=>startCampaign(5));$("cosmicMenu").addEventListener("click",mainMenu);$("cosmicTrigger").addEventListener("click",resolveCosmic);
 $("menuContinue").addEventListener("click",()=>{if(checkpoint)beginSection(checkpoint)});
 $("menuQuit").addEventListener("click",quitGame);$("quitReturn").addEventListener("click",mainMenu);
 $("selectBack").addEventListener("click",mainMenu);$("menuHelp").addEventListener("click",openHelp);
@@ -1168,8 +1167,8 @@ for(let i=0;i<6;i++)rect(c,0,207+i*i*2,W,1,"#73748c");rect(c,6,210,468,2,"#898ba
 function drawAwakeningCutscene(index){
  if(index>=6)drawFlowers({x:208,radius:58});
  storyActor(ctx,"fighter1",70,FLOOR,1,"idle",0,.83);
- if(index>=4){drawSixArms({x:135,action:null},FLOOR);dotRing(135,FLOOR-52,35,47,rgba("#ffd399",.65),36,lastTime*.002)}
- storyActor(ctx,"fighter2",135,FLOOR,1,"idle",0,1);
+ if(index>=4){dotRing(135,FLOOR-52,35,47,rgba("#ffd399",.65),36,lastTime*.002)}
+ storyActor(ctx,"fighter2",135,FLOOR,1,"idle",0,1,index>=4);
  storyActor(ctx,"fighter4",210,FLOOR,1,"idle",0,.9);
  storyActor(ctx,"fighter3",256,FLOOR,1,"ko",0,.70);
  storyActor(ctx,"memory",365,FLOOR,-1,"idle",0,.85);storyActor(ctx,"space",420,FLOOR,-1,"idle",0,.85)
@@ -1185,7 +1184,7 @@ function drawCosmicSky(){
 }
 function updateThirdUI(){
  if(campaign>=4){updateLaterThirdUI();return}
- const def=campaign===3&&phase===4&&mode!=="select"?roster[0]:roster[selected],skill=thirdSkills[def?.id],visible=campaign>=2&&!!skill,awake=visible&&(campaign===3&&mode==="select"||p?.id===def.id&&p?.awakened&&!p?.abilitiesLost);
+ const def=campaign===3&&phase===5&&mode!=="select"?roster[0]:roster[selected],skill=thirdSkills[def?.id],visible=campaign>=2&&!!skill,awake=visible&&(campaign===3&&mode==="select"||p?.id===def.id&&p?.awakened&&!p?.abilitiesLost);
  $("thirdButton").hidden=!visible;$("thirdButton").disabled=!awake;$("buttonSkill3").textContent=awake?skill[0]:"未覚醒";$("skill3Info").hidden=!visible;$("skill3").textContent=awake?skill[0]:"第3の能力（未覚醒）";$("desc3").textContent=awake?skill[1]:"ストーリー中に覚醒すると使用できるようになります。";$("cost3").textContent=awake?"SP "+skill[2]:"LOCK";
 }
 function activateThird(){
@@ -1241,11 +1240,11 @@ function tickCosmic(dt){
 }
 function finishSeason2(){
  season2Clear=true;try{localStorage.setItem("ichiban-fighters-season2-clear","1")}catch{}clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
- const show=()=>{result="win";mode="result";$("storyPanel").hidden=true;$("battleState").textContent="第2期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第2期　もう一つの世界　完";overlay(true,"一番好き。","4人と新宇宙を守り抜いた。","第3期へ",true)};
+ const show=()=>{result="win";mode="result";$("storyPanel").hidden=true;$("battleState").textContent="第2章クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第2章　もう一つの世界　完";overlay(true,"一番好き。","4人と新宇宙を守り抜いた。","第3章へ",true)};
  startVictory(()=>startDialogue(s2Ending,"最終話　いつもの日常",show));$("clearSubtitle").textContent="新宇宙の崩壊を阻止";
 }
 
-const season3Names={1:"第1幕　K",2:"第2幕　因果掌握",3:"第3幕　完全観測",4:"最終幕　まだ終わっていない"};
+const season3Names={5:"最終幕　まだ終わっていない",1:"第1幕　K",2:"第2幕　因果掌握",3:"第3幕　完全観測",4:"第4幕　松浦の戦い"};
 const s3Story={
 1:[
 {speaker:"ナレーション",scene:"classroom",text:"午前10時30分。とある高専。いつも通りの朝、4人はまた笑い合っていた。"},
@@ -1303,22 +1302,23 @@ const s3Ending=[
 {speaker:"ナレーション",text:"帰る場所はない。それでも、進む道はある。4人の物語はまだ続いていく。"}
 ];
 function startSeason3(n,cp){
- if(!season2Clear||portraitBlocked())return;campaign=3;storyEnabled=true;n=clamp(Number(n)||1,1,4);kRuin=kGone=cosmicResolved=false;cosmicTime=0;$("cosmicPanel").hidden=true;
+ if(!season2Clear||portraitBlocked())return;campaign=3;storyEnabled=true;n=clamp(Number(n)||1,1,5);kRuin=kGone=cosmicResolved=false;cosmicTime=0;$("cosmicPanel").hidden=true;
  if(cp){$("difficulty").value=cp.difficulty}selected=canonCharacter(campaign,n);$("storyToggle").checked=true;
  setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
- p=makeFighter(roster[n===4?0:selected],n===4?112:125,1);p.awakened=!!thirdSkills[p.id];p.revived=!!cp?.revived&&p.id==="fighter2";
+ p=makeFighter(roster[n===5?0:selected],n===5?112:125,1);p.awakened=!!thirdSkills[p.id];p.revived=!!cp?.revived&&p.id==="fighter2";
  b=makeFighter(kDef,354,-1,$("difficulty").value);
- if(n===2||n===3)b.hp=Math.ceil(b.max*(n===2?.65:.32))-1;
+ if(n>=2&&n<=4)b.hp=Math.ceil(b.max*[1,.76,.52,.28][n-1]);
  if(n===3)b.observing=true;
- if(n===4)b.hp=0;
+ if(n===5)b.hp=0;
  saveCheckpoint(n);chooseUI();$("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);
  $("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
- startDialogue(s3Story[n],season3Names[n],()=>{if(n===4){b.hp=b.max;kRuin=true;startCosmic();return}if(n===3)b.observing=true;continueFight()});setLog(season3Names[n]);
+ startDialogue(n===5?s3Story[4]:n===4?[{speaker:p.name,text:"次は俺が相手だ！"}]:s3Story[n],season3Names[n],()=>{if(n===5){b.hp=b.max;kRuin=true;startCosmic();return}if(n===3)b.observing=true;continueFight()});setLog(season3Names[n]);
 }
+function advanceRelay(){const n=phase+1,c=campaign;selected=canonCharacter(c,n);saveCheckpoint(n);const cp={...checkpoint};startVictory(()=>c===1?beginSection(cp):startSeason3(n,cp));}
 function finishKBattle(){
  season3Clear=true;try{localStorage.setItem("ichiban-fighters-season3-clear","1")}catch{}
  bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
- saveCheckpoint(4);const cp={...checkpoint};startVictory(()=>startSeason3(4,cp));
+ saveCheckpoint(5);const cp={...checkpoint};startVictory(()=>startSeason3(5,cp));
 }
 function kStoryCue(line){
  document.querySelector(".cabinet").dataset.kEvent=line.event||"";
@@ -1338,7 +1338,7 @@ function drawKRuinAllies(){
 }
 function finishSeason3(){
  kRuin=true;p.abilitiesLost=true;updateThirdUI();
- startDialogue(s3Ending,"最終話　まだ終わっていない",()=>{kGone=true;clearCheckpoint();result="win";mode="result";$("storyPanel").hidden=true;$("battleState").textContent="第3期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第3期『K』 完";overlay(true,"まだ終わっていない。","Kとの戦闘には勝利した。4人の物語は続いていく。","第4期へ",true)})
+ startDialogue(s3Ending,"最終話　まだ終わっていない",()=>{kGone=true;clearCheckpoint();result="win";mode="result";$("storyPanel").hidden=true;$("battleState").textContent="第3章クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第3章『K』 完";overlay(true,"まだ終わっていない。","Kとの戦闘には勝利した。4人の物語は続いていく。","第4章へ",true)})
 }
 
 const season4Names={1:"第1幕　高瀬の特訓",2:"第2幕　上村の特訓",3:"第3幕　今村の特訓",4:"第4幕　松浦の特訓",5:"最終幕　突然の訪問者"};
@@ -1385,7 +1385,7 @@ const s4Story={
 {speaker:"松浦",text:"絶対に許さない……。"},
 {speaker:"今村",text:"師匠を……よくも……。"},
 {speaker:"高瀬",text:"お前だけは、絶対に許さない。"},
-{speaker:"ナレーション",text:"4人の怒りは限界を超えた。――第4期 完――"}
+{speaker:"ナレーション",text:"4人の怒りは限界を超えた。――第4章 完――"}
 ]};
 const s5Story={
 1:[
@@ -1435,7 +1435,7 @@ const s5Story={
 {speaker:"松浦",scene:"classroom",text:"絶対に忘れない。"},
 {speaker:"高瀬",scene:"classroom",text:"疲れた……眠い。"},
 {speaker:"上村",scene:"classroom",text:"おい、もう寝るのかよ！"},
-{speaker:"ナレーション",scene:"classroom",text:"窓から差し込む夕日が教室を照らしていた。4人は、もう一度日常を取り戻した。――第5期 完――"}
+{speaker:"ナレーション",scene:"classroom",text:"窓から差し込む夕日が教室を照らしていた。4人は、もう一度日常を取り戻した。――第5章 完――"}
 ]};
 const trainingStory={1:[...s4Story[1].slice(0,-1),...s4Story[2].slice(8,12),{speaker:"ナレーション",text:"高瀬の特訓。直接放射を試し、師匠の体力を55%以下にしよう。"}],2:[...s4Story[2].slice(0,2),{speaker:"ナレーション",text:"上村の特訓。六本腕で攻撃と防御を両立しよう。師匠の体力を55%以下にせよ。"}],3:[...s4Story[2].slice(4,8),{speaker:"ナレーション",text:"今村の特訓。透過を使いこなし、師匠の体力を55%以下にせよ。"}],4:[{speaker:"ビーンズ師匠",text:"松浦、開花と沈むを同時に維持しろ。花と泥で相手の動きを封じるんだ。"},{speaker:"松浦",text:"二つの能力を重ねる……やってみる。"},{speaker:"ナレーション",text:"松浦の特訓。師匠の体力を55%以下にせよ。"}],5:s4Story[3]};
 function resetAbilityLocks(){for(const k of ["l","u"]){const el=document.querySelector('.control[data-key="'+k+'"]');if(el)el.disabled=false}}
@@ -1444,7 +1444,7 @@ function updateLaterAbilityUI(r){
  const selecting=mode==="select",locked=r.id==="fighter1"&&(selecting?campaign>=4:!!p?.abilitiesLost);
  if(locked){for(let i=0;i<2;i++){const el=document.querySelector('.control[data-key="'+(i===0?"l":"u")+'"]');if(el)el.disabled=true;$("buttonSkill"+(i+1)).textContent="能力喪失";$("desc"+(i+1)).textContent="型が壊れ、現在は発動できません。";$("cost"+(i+1)).textContent="LOCK"}}
  if(r.id==="fighter1")$("abilityTip").textContent=locked?"旧能力は使えない。直接放射の習得後は能力3キーで技術を使用できる。":"寝落ち、一番好き、一番好き・極を組み合わせよう。『それはない』の型は戻っていません。";
- if(r.id==="fighter2"){const el=document.querySelector('.control[data-key="u"]');if(el)el.disabled=true;$("buttonSkill2").textContent="使用済み";$("desc2").textContent="第1期で消費したため、第4期以降は再発動できない。";$("cost2").textContent="使用済";$("abilityTip").textContent="修業後の六本腕はガード時の被害を減らし、強攻撃で拘束もできる。"}
+ if(r.id==="fighter2"){const el=document.querySelector('.control[data-key="u"]');if(el)el.disabled=true;$("buttonSkill2").textContent="使用済み";$("desc2").textContent="第1章で消費したため、第4章以降は再発動できない。";$("cost2").textContent="使用済";$("abilityTip").textContent="修業後の六本腕はガード時の被害を減らし、強攻撃で拘束もできる。"}
  if(r.id==="fighter4")$("abilityTip").textContent="修業後は開花と沈むを同時使用可能。花の中で沈むを発動すると追加ダメージと拘束。";
  if(r.id==="fighter3")$("abilityTip").textContent="一手先で攻撃を予測し、透過で回避。透過中は攻撃も他の能力も使えないので再入力で解除しよう。";
 }
@@ -1513,7 +1513,7 @@ function completeLaterSeason(which){
  try{localStorage.setItem("ichiban-fighters-season"+which+"-clear","1")}catch{}
  clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
  mode="result";result="win";$("storyPanel").hidden=true;$("battleState").textContent="第"+which+"期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第"+which+"期 "+(which===4?"『修業』":"『覚醒』")+" 完";
- overlay(true,which===4?"師匠の教えを胸に。":"ここが一番好き。",which===4?"受け継いだ力で、Kに挑む。":"Kを倒し、4人の日常を取り戻した。",which===4?"第5期へ":"タイトルへ戻る",true)
+ overlay(true,which===4?"師匠の教えを胸に。":"ここが一番好き。",which===4?"受け継いだ力で、Kに挑む。":"Kを倒し、4人の日常を取り戻した。",which===4?"第5章へ":"タイトルへ戻る",true)
 }
 function laterStoryCue(line){
  document.querySelector(".cabinet").dataset.kEvent=line.event?"special":"";
@@ -1541,6 +1541,89 @@ function drawFinalScene(){
  if(phase===4){for(let i=0;i<4;i++)storyActor(ctx,roster[i].id,75+i*86,FLOOR,1,"idle",lastTime*.001,.85);return}
  storyActor(ctx,"beans",25,FLOOR-8,1,"ko",0,.63);for(let i=0;i<3;i++)storyActor(ctx,["fighter2","fighter3","fighter4"][i],65+i*45,FLOOR-5,1,"ko",0,.59);
 }
+
+let chapterOneActive=false, earlyBattle=null;
+const chapterOneEpisodes=[
+["第1話　群馬高専",`ナレーション|群馬高専には、奇妙な噂がある。――この学校には、「能力者」がいる。
+友人|陽太、起きろ。授業始まってるぞ。
+髙木陽太|一番好き。寝ること。
+ナレーション|十八歳。明るく誰とでも話せる陽太は、何よりよく寝る。
+ナレーション|――ドンッ！！ 校舎全体が揺れた。
+植村|今日から、この学校は俺のものだ。
+髙木陽太|何言ってんの？
+植村|俺は、この学校で一番強い。
+髙木陽太|へえ。別に怖くない。
+ナレーション|植村が拳を振るう。陽太は無意識に避け続ける。
+植村|俺は――負けるほど強くなる！
+ナレーション|能力『かませ犬』。追い詰められるほど力が増幅する。陽太は壁に吹き飛ばされた。
+髙木陽太|……眠い。戦うの疲れた。
+ナレーション|陽太は眠った。植村の拳が止まる。
+髙木陽太|なんか、スッキリした。この場所……一番好きかも。
+ナレーション|教室のすべてが陽太にとって最も都合のいい状態になる。植村は窓を突き破り校庭へ落下した。
+今井|そう簡単にはいかないよ。次は僕だ。君の能力を見せてもらう。`],
+["第2話　テクニシャン",`ナレーション|今井は強いというより――上手かった。ペンや定規が陽太を襲う。
+今井|どう？
+髙木陽太|めっちゃ嫌。
+ナレーション|『それ、借りるね』。触れた物体の役割を別の物体に移す。『一手先』は相手が次に決めた行動を読む。
+今井|君は僕に勝てない。
+髙木陽太|……じゃあ、寝るわ。
+今井|戦闘中に寝るなよ。
+ナレーション|眠った陽太の身体は勝手に攻撃を避ける。次の行動を決める意思がないため、今井には読めない。
+髙木陽太|……一番好き。起きた。
+今井|君の能力は――！
+ナレーション|その瞬間、校舎の床が溶け、黒い液体が広がる。
+松澤|二人とも、楽しそうだな。俺も混ぜろよ。`],
+["第3話　ヘドロ",`ナレーション|松澤は触れたものの価値を奪う。鉄もコンクリートも泥になる。
+松澤|沈め。
+ナレーション|陽太と今井の身体が床に沈む。
+松澤|この学校全部を泥にしてやる。
+髙木陽太|この泥……一番好きじゃない。
+松澤|だったら死ね。
+髙木陽太|……寝る。
+ナレーション|沈下が止まった。『寝落ち』。眠りに落ちた瞬間、自分に向けられていた一つの現象を無かったことにする。
+髙木陽太|なんか、助かった。
+植村|俺も混ぜろ。さっきの借りを返す。
+黒田|全員集合か。じゃあ、ここからが本番だ。`],
+["第4話　能力者",`ナレーション|黒田の『欠席』は自分を存在しないものとして扱わせる。『出席』は認識させた存在を強制的に戦場へ引きずり込む。
+黒田|全員、戦え。
+ナレーション|――ドンッ！！ 校舎が崩れた。植村VS今井。松澤VS黒田。
+髙木陽太|何で俺まで戦ってんだよ！
+今井|君……自分の能力、本当に知らないの？
+髙木陽太|うん。分かんない。
+今井|君自身が、自分の能力を一番理解してない。
+髙木陽太|俺さ、この学校、一番好きなんだよね。
+黒田|まずい。
+ナレーション|階段、廊下、教室、窓。学校全体が陽太のための武器へ変わる。
+今井|髙木陽太が『一番好き』と思ったものは――全部、陽太の味方になる。`],
+["最終話　「一番好き」",`ナレーション|群馬高専は崩壊していた。植村、今井、松澤は倒れ、黒田だけが立っていた。
+黒田|お前は、自分が何をしたのか分かっているのか？
+髙木陽太|分かんない。
+ナレーション|黒田は『欠席』で陽太を消そうとする。しかし陽太は消えない。
+髙木陽太|だって、俺、ここが一番好きだから。
+ナレーション|黒田の能力が崩れる。黒田が最後の攻撃を放つ。
+髙木陽太|もう疲れた。寝る。
+ナレーション|そして、すべてが終わった。陽太は眠っていた。
+今井|……陽太？ おい、陽太。
+髙木陽太|……一番好き。
+ナレーション|それが最後の言葉だった。翌朝、群馬高専には誰もいなかった。戦闘の記録も能力者の存在も消されていた。
+ナレーション|ただ一つ、教室の机の上にノートが残っていた。
+ナレーション|『俺は、ここが一番好きだった。』
+ナレーション|そして、陽太が目を覚ますことは――二度となかった。`]];
+Object.assign(charIds,{"髙木陽太":"fighter1","植村":"fighter2","今井":"fighter3","松澤":"fighter4"});
+function startChapterOne(){if(portraitBlocked())return;campaign=1;selected=0;prepare();chapterOneActive=true;setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");function episode(i){if(i>=chapterOneEpisodes.length){chapterOneActive=false;mainMenu();return}const [name,raw]=chapterOneEpisodes[i];const lines=raw.split("\n").map(row=>{const [speaker,text]=row.split("|");return {speaker,text,scene:i<3||i===4&&text.includes("ノート")?"classroom":"school"}});earlyStory(1,i,lines,"第1章　"+name,()=>episode(i+1));}episode(0);}
+
+
+const chapterTwoEpisodes=[["第1話　眠り続ける男", "ナレーション|あの戦いから十年。陽太は眠り続けていた。植村は群馬高専の教師になった。\n山内|はいどうも、山内です！ 今日も群馬高専の面白いところを――\n植村|山内。撮影禁止だ。撮るな。\n山内|本当に昔、この学校で能力者同士が戦ってたんですか？ 陽太先輩ってどんな人だったんです？\n植村|寝てばっかりだった。あと――強かった。\nナレーション|校舎の電気が一瞬消えた。\n植村|全員、教室に戻れ。\n神谷|十年か。まだ残ってるんだな。十年前の続きを始める。"], ["第2話　覚醒具", "植村|最近、能力者同士の戦闘が増えている。\n清水|何が起きてるんですか？\n中島|十年前みたいに？\n植村|同じではない。これは覚醒具だ。元々持っている能力とは別の能力を発現させる道具だ。\n浦野|つまり第三の能力！\n植村|違う。道具によって発現する、別系統の能力だ。\n山内|誰でも使えるんですか？\n植村|分からない。適合すれば能力が発現する。\nナレーション|その夜、神谷は地下で十年前の写真を見ていた。\n神谷|黒田。ようやく、俺たちの時代を終わらせられる。"], ["第3話　黒田の死", "ナレーション|陽太が眠った後、植村は戦いを終え、今井は能力者について調べ始め、松澤は花屋になった。黒田だけは戦い続けた。\n黒田|まだ終わってない。陽太が眠っただけだ。\nナレーション|事件から三年後、黒田は神谷と戦った。\n神谷|お前はまだ、最強にこだわってるのか？\n黒田|当然だ。\nナレーション|『欠席』と『出席』を使う黒田。しかし神谷に敗れた。\n黒田|……陽太には、まだ、終わってないって伝えろ。"], ["第4話　新しい能力者", "植村|全員下がれ。\n神谷|植村。久しぶりだな。黒田以来か。\n植村|その名前を出すな。\n神谷|これが、今の能力者だ。\nナレーション|神谷は黒い腕輪を装着した。覚醒具の能力『反射』。植村の拳が戻ってくる。"], ["第5話　植村", "植村|俺も十年前のままじゃない。\nナレーション|反射で吹き飛ばされても、植村は立ち上がる。『かませ犬』で能力が上昇する。\n植村|負けそうになってからが強いんだよ。\nナレーション|『最後の一発』。受けた攻撃を一度だけ再現する。\n植村|一発だけだ。だから――絶対に外さない。\n神谷|面白い。だが、俺にはまだある。\n山内|先生、俺たちも戦います。\n植村|……来い。"], ["第6話　Vlogの山内", "山内|はいどうも、山内です！ 『Vlog』！\nナレーション|撮影した植村の戦闘を再現。『切り抜き』で神谷の攻撃の瞬間を消す。\n清水|それ、本当に面白いと思ってる？\nナレーション|『冷笑』で能力を弱め、『温度差』で勢いを奪う。\n中島|『吸収』！ 『返還』！\nナレーション|熱を吸収し、熱と硬さを組み合わせて攻撃する。\n浦野|チャージ完了！ 『オーバーチャージ』！\nナレーション|電気、熱、衝撃、光を蓄積した一撃が神谷を吹き飛ばす。\n神谷|面白い。だが、まだ一人足りない。\n植村|……陽太。"], ["第7話　花屋", "松澤|……また戦ったのか。十年前と同じだな。\n植村|今度は、陽太を巻き込ませない。\n松澤|これを持っていけ。陽太の左足首だ。\nナレーション|十年前に切断された左足首。『一番好き』の残滓。\n植村|能力は？\n松澤|攻撃を無効化する。普通の武器だと思うなよ。"], ["第8話　左足首", "ナレーション|神谷が新世代の能力者たちを連れて現れた。植村たちは追い詰められる。\n植村|お前は黒田を殺した。その続きは俺が終わらせる。\nナレーション|今井が左足首を腕に固定して飛び込む。攻撃が消えた。\n今井|『それ、借りるね』。十年経っても、お前は陽太だな。"], ["第9話　今井の覚醒具", "今井|覚醒具。\nナレーション|古い眼鏡をかける。『空読』は危険な場所を視認する能力。『一手先』で相手の意図を読み、左足首で防ぎ、役割を移す。\n今井|これで十分だ。"], ["第10話　眠りの場所", "ナレーション|小さな部屋。陽太は十年間眠り続けていた。\n今井|陽太。十年だぞ。植村は先生になった。松澤は花屋だ。\n髙木陽太|……眠い。\n今井|そうか。じゃあ、もう少し寝ろ。\nナレーション|部屋の外から爆発音。\n神谷|見つけた。髙木陽太。十年前から変わっていない。それを返せ。\n今井|嫌だね。\n神谷|その武器は、陽太の『一番好き』の一部だ。それを本人に戻せば――\n今井|やめろ！"], ["第11話　一番好き", "ナレーション|植村、松澤、今井、山内、清水、中島、浦野。全員が戦う。\n神谷|十年前の続きを終わらせる。\nナレーション|今井は左足首で何度も攻撃を無効化するが、限界が来る。\n今井|……重いな。\n植村|交代だ。陽太の武器を借りる。\nナレーション|攻撃を無効化しながら進む植村。『かませ犬』でさらに強くなり、神谷を殴り飛ばす。\n植村|これが……陽太の力か。"], ["最終話　一番好き", "ナレーション|神谷が倒れ、覚醒具が外れる。陽太はまだ眠っている。\n植村|……起きろよ。\n山内|先生、これ、撮ってもいいですか？\n植村|……ああ。\n髙木陽太|……ん。ここどこ？\n植村|群馬高専だ。\n髙木陽太|そっか。みんな？ 十年ぶり。俺の左足、どうした？\n今井|お前のだ。\n髙木陽太|……使ってた？ 誰が？\n植村|俺たちが。\n髙木陽太|十年間、ありがとな。\nナレーション|左足首がわずかに動く。中島だけが陽太を見つめていた。\n中島|……腹減った。すごく腹が減った。\n山内|なんだよ急に！\nナレーション|『吸収』。床、壁、空気、光、音が中島の身体へ吸収される。\n植村|何してる！\n今井|やめろ！ 中島！\n中島|……腹減った。\n髙木陽太|中島。それ、一番好き？\n中島|分からない。\nナレーション|世界そのものを吸収した。音も光も時間も消えた。ただ中島だけが残っていた。\n中島|……まだ腹減ってる。\nナレーション|中島自身も吸収した。世界から最後の存在が消えた。――完。"]];
+Object.assign(P,{yamauchi:{...P.fighter1,coat:"#dedede",coatHi:"#ffffff",h:.96},shimizu:{...P.fighter2,coat:"#222329",coatHi:"#494950",w:.92,h:.97},nakajima:{...P.fighter3,coat:"#222329",coatHi:"#44454b",w:1.48,h:1.02},urano:{...P.fighter4,coat:"#25252a",pants:"#25252a"},kamiya:{...P.k,h:1.13},kuroda:{...P.k}});
+Object.assign(charIds,{"山内":"yamauchi","清水":"shimizu","中島":"nakajima","浦野":"urano","神谷":"kamiya","黒田":"kuroda"});
+function startChapterTwo(){if(portraitBlocked())return;campaign=1;selected=0;prepare();chapterOneActive=true;setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");function episode(i){if(i>=chapterTwoEpisodes.length){mainMenu();return}const [name,raw]=chapterTwoEpisodes[i];const lines=raw.split("\n").map(row=>{const [speaker,text]=row.split("|");return {speaker,text,scene:[0,1,3,4,5,8,9,10,11].includes(i)?"classroom":"school",chapterTwo:true}});earlyStory(2,i,lines,"第2章　"+name,()=>episode(i+1));}episode(0);}
+
+
+const earlyNames={fighter1:"髙木陽太",fighter2:"植村",fighter3:"今井",fighter4:"松澤",kuroda:"黒田",kamiya:"神谷",yamauchi:"山内",shimizu:"清水",nakajima:"中島",urano:"浦野"};
+const earlySkills={yamauchi:["Vlog","切り抜き"],shimizu:["冷笑","温度差"],nakajima:["吸収","返還"],urano:["チャージ","オーバーチャージ"],kuroda:["欠席","出席"]};
+function earlyDef(id,enemy=false){const base=roster.find(r=>r.id===id);let def=base?{...base}:{id,hp:105,speed:100,color:"#c4b7ec",role:"能力者",quote:"",earlySkills:true,skills:(earlySkills[id]||["防御","反撃"]).map((n,i)=>[n,i?"遠隔反撃":"一時的な防御と弱体化",25])};return {...def,name:earlyNames[id],full:earlyNames[id],...(enemy?{hp:id==="kamiya"?135:100,kind:id==="kamiya"||id==="kuroda"?"space":id==="fighter3"?"memory":"beans"}:{})};}
+function earlyStory(ch,i,lines,title,after){const fights=ch===1?[[["fighter1","fighter2"]],[["fighter1","fighter3"]],[["fighter1","fighter4"]],[["fighter2","fighter3"],["fighter4","kuroda"]],[["fighter1","kuroda"]]][i]:({4:[["fighter2","kamiya"]],5:[["yamauchi","kamiya"],["shimizu","kamiya"],["nakajima","kamiya"],["urano","kamiya"]],8:[["fighter3","kamiya"]],10:[["fighter3","kamiya"],["fighter2","kamiya"]]}[i]);if(!fights)return startDialogue(lines,title,after);const cut=Math.max(1,Math.floor(lines.length*.45));startDialogue(lines.slice(0,cut),title,()=>{function next(j){if(j>=fights.length){chapterOneActive=true;startDialogue(lines.slice(cut),title,after);return;}const [a,z]=fights[j];function retry(){selected=Math.max(0,roster.findIndex(r=>r.id===a));prepare();chapterOneActive=false;earlyBattle={retry,after:()=>next(j+1)};p=makeFighter(earlyDef(a),125,1);b=makeFighter(earlyDef(z,true),354,-1,$("difficulty").value);phase=4;continueFight();setLog(p.name+" VS "+b.name);}retry();}next(0);});}
+
 loadCampaignProgress();readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
 initSettings();drawCards();chooseUI();drawMenuArt();mainMenu();requestAnimationFrame(frame);
 
