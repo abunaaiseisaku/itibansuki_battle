@@ -329,7 +329,7 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 <section class="menu-screen" id="menuScreen" aria-label="タイトルメニュー">
  <div class="menu-art"><canvas id="menuCanvas" width="480" height="270" aria-hidden="true"></canvas><div class="menu-title"><h1>一番好き</h1><p>－ 新宇宙編 －</p></div></div>
  <div class="menu-body"><h2>メインメニュー</h2><div class="menu-difficulty"><label for="difficulty">難易度設定 <select id="difficulty"><option value="easy">EASY</option><option selected value="normal">NORMAL</option><option value="hard">HARD</option></select></label></div>
- <button id="menuAnother" class="menu-action primary">アナザーストーリー<span>IF ▶</span></button><button id="menuAnotherContinue" class="menu-action" hidden>IFの続きから<span id="anotherResumeLabel">▶</span></button>
+ <button id="menuAnother" class="menu-action primary" disabled>アナザーストーリー<span id="anotherLock">第5章クリアで解放</span></button><button id="menuAnotherContinue" class="menu-action" hidden>IFの続きから<span id="anotherResumeLabel">▶</span></button>
  <button id="menuOld" class="menu-action primary">第1章「バルグーノ」<span>▶</span></button><button id="menuSeason2" class="menu-action menu-season2" disabled>第2章「もう一つの世界」<span id="season2Lock">LOCK</span></button><button id="menuSeason3" class="menu-action menu-season2" disabled>第3章「K」<span id="season3Lock">LOCK</span></button><button id="menuSeason4" class="menu-action menu-season2" disabled>第4章「修業」<span id="season4Lock">LOCK</span></button><button id="menuSeason5" class="menu-action menu-season2" disabled>第5章「覚醒」<span id="season5Lock">LOCK</span></button><button id="menuContinue" class="menu-action" disabled>途中から始める<span>▶</span></button>
  <p class="save-info" id="saveInfo">セーブデータがありません</p>
  <button id="menuQuit" class="menu-action">ゲームを終わる<span>×</span></button>
@@ -1737,13 +1737,17 @@ function loadAnother(){
  try{const cp=JSON.parse(localStorage.getItem(ANOTHER_KEY)||"null");if(cp&&Number.isInteger(cp.character)&&roster[cp.character]&&Number.isInteger(cp.stage)&&anotherStages[cp.stage]&&["easy","normal","hard"].includes(cp.difficulty))anotherCheckpoint=cp;
  anotherCleared=JSON.parse(localStorage.getItem(ANOTHER_CLEAR_KEY)||"{}")||{}}catch{}
 }
+function anotherUnlocked(){return DEBUG_ALL||season5Clear}
 function updateAnotherMenu(){
- $("menuAnotherContinue").hidden=!anotherCheckpoint;
- $("menuAnotherContinue").disabled=!anotherCheckpoint;
+ const unlocked=anotherUnlocked();
+ $("menuAnother").disabled=!unlocked;
+ $("anotherLock").textContent=unlocked?"IF ▶":"第5章クリアで解放";
+ $("menuAnotherContinue").hidden=!unlocked||!anotherCheckpoint;
+ $("menuAnotherContinue").disabled=!unlocked||!anotherCheckpoint;
  if(anotherCheckpoint)$("anotherResumeLabel").textContent=roster[anotherCheckpoint.character].name+" / "+(anotherCheckpoint.stage+1)+"・"+anotherStages[anotherCheckpoint.stage].title;
 }
 function enterAnother(){
- if(portraitBlocked())return;
+ if(!anotherUnlocked()||portraitBlocked())return;
  anotherMode=true;anotherStage=0;campaign=1;selected=anotherCheckpoint?.character??0;
  selection();
 }
@@ -1762,7 +1766,7 @@ function saveAnother(){
  try{localStorage.setItem(ANOTHER_KEY,JSON.stringify(anotherCheckpoint))}catch{}
 }
 function startAnotherStage(n,hero=selected,difficulty=$("difficulty").value,revivalSpent=false){
- if(portraitBlocked()||!anotherStages[n]||!roster[hero])return;
+ if(!anotherUnlocked()||portraitBlocked()||!anotherStages[n]||!roster[hero])return;
  anotherMode=true;anotherStage=n;selected=hero;storyEnabled=true;
  const stage=anotherStages[n];campaign=stage.chapter;earlyBattle=null;chapterOneActive=false;
  kRuin=campaign===4||campaign===5;kGone=false;cosmicResolved=false;s4MentorDown=s4KArrived=s5Restored=false;s5RestoreProgress=0;
