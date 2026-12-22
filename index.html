@@ -306,6 +306,30 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 @media(orientation:landscape) and (max-height:490px){.if-unlock-card{max-height:calc(100dvh - 12px);padding:8px 14px}.if-unlock-intro{margin:0 0 2px;font-size:11px}.if-unlock-card h2{font-size:clamp(23px,4.5vh,38px);margin:3px 0}.if-unlock-status{font-size:18px;margin:0 0 2px}.if-unlock-line{margin:4px auto}.if-unlock-desc{font-size:12px;line-height:1.45;margin:4px auto 6px}.if-unlock-roster{margin:4px 0 7px;gap:5px}.if-unlock-hero{padding:3px}.if-unlock-hero canvas{height:41px}.if-unlock-hero strong{margin:0;font-size:12px}.if-unlock-hero small{font-size:10px}.if-unlock-actions{gap:7px}.if-unlock-actions button{min-height:34px;padding:5px 12px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.if-unlock-scene::before,.if-unlock-card,.if-unlock-card *{animation:none!important}}
 
+
+/* IF cinematic: captions get their own panel so moving characters stay visible. */
+.cabinet.playing[data-if-story="1"][data-mode="story"] .arena{display:grid!important;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;justify-content:center;gap:8px;padding:8px;background:#101729;overflow:hidden;touch-action:pan-y}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .playfield{width:100%!important;height:auto!important;aspect-ratio:16/9;transform:none!important;min-width:0;border:1px solid #62728d;align-self:center}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-panel{position:relative!important;inset:auto!important;max-height:calc(var(--visible-h,100dvh) - 88px)!important;min-height:0!important;align-self:stretch;width:100%;display:flex;flex-direction:column;justify-content:center;overflow:auto;padding:clamp(9px,2vw,20px)!important;gap:9px!important;border:1px solid #7286a3!important;background:linear-gradient(145deg,#162239,#101725)!important;touch-action:pan-y}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-panel .story-face{width:72px;height:80px;align-self:flex-start;flex:none}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-content{flex:1;gap:7px}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-speaker{font-size:clamp(14px,2vw,22px);color:#c6e8ee}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-line{font-size:clamp(12px,1.5vw,18px);line-height:1.63;min-height:42px;flex:1}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-chapter{font-size:clamp(9px,1.05vw,11px);letter-spacing:.02em}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-actions{margin-top:8px;gap:5px;justify-content:flex-end}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .story-actions button{min-height:32px;font-size:11px;padding:5px 10px}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .stage-top{margin:0}
+.cabinet.playing[data-if-story="1"][data-mode="story"] .skill-banner{top:5%;bottom:auto;transform:translateX(-50%)}
+@media(orientation:landscape) and (max-height:490px){
+ .cabinet.playing[data-if-story="1"][data-mode="story"] .arena{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:5px;padding:4px;height:100%;align-content:center}
+ .cabinet.playing[data-if-story="1"][data-mode="story"] .story-panel{padding:7px!important;gap:5px!important;max-height:calc(var(--visible-h,100dvh) - 55px)!important;justify-content:flex-start}
+ .cabinet.playing[data-if-story="1"][data-mode="story"] .story-panel .story-face{width:43px;height:47px}
+ .cabinet.playing[data-if-story="1"][data-mode="story"] .story-content{gap:4px}
+ .cabinet.playing[data-if-story="1"][data-mode="story"] .story-line{font-size:clamp(11px,3.3vh,15px);line-height:1.45}
+ .cabinet.playing[data-if-story="1"][data-mode="story"] .story-actions button{min-height:28px;font-size:10px;padding:3px 6px}
+}
+@media(orientation:portrait),(max-width:540px){.cabinet.playing[data-if-story="1"][data-mode="story"] .arena{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);overflow:auto;align-content:start}.cabinet.playing[data-if-story="1"][data-mode="story"] .story-panel{max-height:40dvh!important}.cabinet.playing[data-if-story="1"][data-mode="story"] .story-panel .story-face{width:55px;height:65px}}
+
 </style>
 
 <style>
@@ -848,6 +872,7 @@ function storyActor(c,id,x,y,face=1,pose="idle",anim=0,scale=1,six=false){
 }
 
 function render(dt){ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0?Math.round(rnd(-shake,shake)):0,sy=shake>0?Math.round(rnd(-shake,shake)/2):0;ctx.save();ctx.translate(sx,sy);let line=mode==="story"&&dialogue?dialogue.lines[dialogue.i]:null,inside=line&&line.scene==="classroom",awakeningCut=campaign===2&&mode==="story"&&phase===3&&dialogue?.lines===s2Story[3];
+ if(anotherMode&&line){drawAnotherCinematic(line)}else{
  ctx.drawImage(inside?classroom:campaign===2&&phase<5?voidRoom:campaign===1&&!chapterOneActive&&!earlyBattle&&!(mode==="story"&&dialogue?.lines===endingStory&&dialogue.i>=3)?bg:schoolClean,0,0);if(campaign===3&&kRuin&&!inside)drawKRuins();if(campaign>=4&&!inside){if(campaign!==5||!s5Restored)drawTrainingGround();else if(s5RestoreProgress<1.4){s5RestoreProgress=Math.min(1.4,s5RestoreProgress+dt);drawTrainingGround();const reveal=Math.ceil(W*s5RestoreProgress/1.4);if(reveal>0)ctx.drawImage(schoolClean,0,0,reveal,H,0,0,reveal,H)}}if(campaign===2&&phase===5&&!inside)drawCosmicSky();
  if(line?.chapterTwo){const ids=[charIds[line.speaker],...((dialogue.lines.slice(Math.max(0,dialogue.i-3),dialogue.i).reverse()).map(v=>charIds[v.speaker]))].filter(Boolean);const cast=[...new Set(ids)];for(let i=0;i<cast.length;i++)storyActor(ctx,cast[i],W/2+(i-(cast.length-1)/2)*85,194,i%2?-1:1,"idle",lastTime*.001,.85);if(/最後の存在が消えた|中島自身も吸収/.test(line.text)){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H)}}else if(inside){for(let i=0;i<roster.length;i++){let x=82+i*102;ellipse(ctx,x,194,17,3,"#6d675c");storyActor(ctx,roster[i].id,x,194,i<2?1:-1,"idle",lastTime*.001,.77)}}
  if(!inside){
@@ -870,9 +895,10 @@ function render(dt){ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0
  if(a.ward>0&&a.id==="fighter1"){ctx.fillStyle="#c8faff";ctx.font="bold 9px monospace";ctx.fillText("Z",a.x+18,y-103);ctx.fillText("z",a.x+25,y-112)}
  if(a.borrowDown>0){for(let i=0;i<5;i++)rect(ctx,a.x-22+i*10,y-100+(i%2)*5,3,3,rgba("#a8a6ba",.75))}if(a.weak>0){for(let i=0;i<4;i++)rect(ctx,a.x+a.face*(15+i%2*3),y-50+i*4,3,5,"#8b7299")};if(a.bound>0||a.stun>0&&a.root>0){rect(ctx,a.x-10,y-110,3,3,"#cda2ff");rect(ctx,a.x+7,y-106,3,3,"#cda2ff")}
  }
- if(awakeningCut)drawAwakeningCutscene(dialogue.i);if(anotherMode&&mode==="story"&&line){const other=charIds[line.speaker]||(["cosmic","restore","recover","cancelMisfire","extreme"].includes(line.ifEvent)?"fighter1":null);if(other&&other!==p.id&&other!==(b.def.sprite||b.id))storyActor(ctx,other,219,FLOOR,1,"idle",lastTime*.001,.78);}
+ if(awakeningCut)drawAwakeningCutscene(dialogue.i);
  if(!anotherMode&&mode==="story"){if(campaign===3&&kRuin)drawKRuinAllies();if(campaign===4&&phase===5)drawMentorScene();if(campaign===5)drawFinalScene();}
  } // arena characters and terrain
+ } // non-IF or battle rendering
  for(let f of fx){let prog=1-f.ttl/f.max;if(f.kind==="borrow"){let xx=f.x+(f.to-f.x)*prog,yy=f.y-Math.sin(prog*Math.PI)*37;stripe(ctx,[xx-8,yy+2],[xx+8,yy-2],4,"#d1e0e0");stripe(ctx,[xx-8,yy],[xx+8,yy-4],1,"#f5fff5");rect(ctx,xx-10,yy-3,2,2,f.color)}
  else if(f.kind==="ring"||f.kind==="ground"||f.kind==="mud"||f.kind==="collapse"){let rad=f.rad*(.4+.8*prog);let ry=f.kind==="ring"?rad*.7:rad*.15;ctx.globalAlpha=Math.max(0,f.ttl/f.max);for(let i=0;i<42;i++){let ang=i/42*Math.PI*2;rect(ctx,f.x+Math.cos(ang)*rad,f.y+Math.sin(ang)*ry,2,2,f.color)}if(f.kind==="collapse"||f.kind==="mud"){for(let i=0;i<15;i++){let ang=i/15*Math.PI*2;stripe(ctx,[f.x,f.y],[f.x+Math.cos(ang)*rad,f.y+Math.sin(ang)*ry],1,f.color)}}ctx.globalAlpha=1}
  else if(f.kind==="text"){ctx.globalAlpha=Math.min(1,f.ttl*4);ctx.textAlign="center";ctx.font="bold 11px monospace";ctx.lineWidth=3;ctx.strokeStyle="#27253b";ctx.strokeText(f.text,Math.round(f.x),Math.round(f.y));ctx.fillStyle=f.color;ctx.fillText(f.text,Math.round(f.x),Math.round(f.y));ctx.textAlign="start";ctx.globalAlpha=1}
@@ -916,6 +942,7 @@ const endingStory=[
 ];
 const charIds={"高瀬":"fighter1","上村":"fighter2","今村":"fighter3","松浦":"fighter4","バルグーノ":"boss","追憶の能力者":"memory","空間系能力者":"space","K":"k","ビーンズ師匠":"beans","ビーンズ":"beans"};
 function startDialogue(lines,chapter,after){
+ const shell=document.querySelector(".cabinet");if(anotherMode){shell.dataset.ifStory="1";$("arena").append($("storyPanel"))}else{delete shell.dataset.ifStory;$("playfield").append($("storyPanel"))}
  $("storySkip").hidden=!season5Clear; $("storySkip").style.display=season5Clear?"":"none";
  dialogue={lines,i:0,chapter,after};delete document.querySelector(".cabinet").dataset.kEvent;mode="story";$("callout").classList.remove("show");$("skillBanner").classList.remove("show");
  $("storyPanel").hidden=false;$("overlay").classList.add("hidden");$("forecast").hidden=true;
@@ -961,7 +988,7 @@ function selection(){
  setLog(p.name+"「"+p.def.quote+"」")
 }
 function continueFight(){
- mode="fight";chooseUI();updateThirdUI();requestAnimationFrame(applyLayout);$("storyPanel").hidden=true;$("battleState").textContent="対戦中";$("pause").textContent="Ⅱ";overlay(false);announce("FIGHT!");sound(490,.23,"triangle",.05)
+ delete document.querySelector(".cabinet").dataset.ifStory;$("playfield").append($("storyPanel"));mode="fight";chooseUI();updateThirdUI();requestAnimationFrame(applyLayout);$("storyPanel").hidden=true;$("battleState").textContent="対戦中";$("pause").textContent="Ⅱ";overlay(false);announce("FIGHT!");sound(490,.23,"triangle",.05)
 }
 function play(){
  if(portraitBlocked())return;
@@ -1157,6 +1184,7 @@ function updateMenu(){
  $("saveInfo").textContent=checkpoint?roster[checkpoint.character].full+" ／ "+checkpoint.difficulty.toUpperCase()+" ／ 第"+(checkpoint.campaign||1)+"章 "+(checkpoint.campaign===4?season4Names[checkpoint.section]:checkpoint.campaign===5?season5Names[checkpoint.section]:checkpoint.campaign===3?season3Names[checkpoint.section]:checkpoint.campaign===2?season2Names[checkpoint.section]:sectionNames[checkpoint.section])+(checkpointStored?"":"（この起動中のみ保存）"):"セーブデータがありません";
 }
 function stopToScreen(screen){
+ delete document.querySelector(".cabinet").dataset.ifStory;$("playfield").append($("storyPanel"));
  $("anotherUnlockScene").hidden=true;
  for(const k of Object.keys(keys))input(k,false);pressed={};mode=screen;dialogue=null;clearAfter=null;clearTimer=0;skillFx=[];fx=[];zones=[];
  $("clearScene").hidden=true;$("cosmicPanel").hidden=true;$("storyPanel").hidden=true;$("helpPanel").hidden=true;$("settingsPanel").hidden=true;helpResume=false;settingsResume=false;settingsDraft=null;captureKey=null;$("callout").classList.remove("show");$("skillBanner").classList.remove("show");
@@ -1786,7 +1814,362 @@ const anotherRoutes=[
  [["ナレーション","花の領域がKを逃がさなかった。松浦は花の種に残した故郷の価値を地面へ移し、高瀬の現実改変が芽吹かせた。失われた街は緑に覆われた新しい街として戻った。",null,"restore"],["松浦","師匠にも、見せたかったな。"],["ナレーション","四人は校庭の一角に花を植えた。それは師匠の教えを忘れないための花だった。"],["松浦","今度の放課後、みんなで飯に行こうぜ。","classroom"]]
  ]}
 ];
-function routeLines(rows){return rows.map(([speaker,text,scene,ifEvent])=>({speaker,text,...(scene?{scene}:{}),...(ifEvent?{ifEvent}:{} )}))}
+function routeLines(rows,part="before"){return rows.map(([speaker,text,scene,ifEvent,ifShot,ifActor])=>({speaker,text,ifPart:part,...(scene?{scene}:{}),...(ifEvent?{ifEvent}:{}),...(ifShot?{ifShot}:{}),...(ifActor?{ifActor}:{})}))}
+ // Additional original IF scenes. A fixed player character fights; the whole cast
+// takes part in the narrative, using only their own abilities.
+const IF_OPENINGS=[
+ [
+ ["上村","おい、陽太。今日に限って自分で起きたのか？","classroom"],
+ ["高瀬","なんか変な夢を見た。みんながいなくなる夢。","classroom"],
+ ["今村","夢ならよかった。今日は四人で帰ろう。","classroom"],
+ ["松浦","約束な。ラーメン、俺が店決めるから。","classroom"]
+ ],
+ [
+ ["上村","陽太、起きろ！ また授業中に寝てるぞ！","classroom"],
+ ["高瀬","……起きてるって。","classroom", "sleep"],
+ ["松浦","上村って面倒見いいよな。","classroom"],
+ ["今村","本人は認めないだろうけどね。","classroom"],
+ ["上村","うるせえ。全員、昼飯行くぞ。","classroom"]
+ ],
+ [
+ ["今村","黒縁眼鏡の夢を見た。見たこともない教室にいたんだ。","classroom"],
+ ["松浦","なんだそれ。未来でも見えたのか？","classroom"],
+ ["高瀬","夢なら俺の専門だよ。","classroom"],
+ ["上村","まずお前は起きろ。今村、何かあったら教えろよ。","classroom"]
+ ],
+ [
+ ["松浦","今日、帰りに花屋の前通らない？ なんとなく気になるんだ。","classroom"],
+ ["今村","珍しいね。昔から花が好きだった？","classroom"],
+ ["松浦","分かんねえ。でも、何か大事な気がする。","classroom"],
+ ["上村","いいけどその前に飯な！","classroom"],
+ ["高瀬","賛成。ラーメン。","classroom"]
+ ]
+];
+// For each protagonist and each battle: new pre-battle and post-battle story beats.
+const IF_ADDITIONS=[
+ [ // 高瀬
+  {pre:[
+   ["今村","右手を上げたら地面が壊れる。次の動きは右だ！",null,"read"],
+   ["松浦","右側の地面なら俺が沈ませる。陽太、前だけ見てろ！",null,"sink"],
+   ["上村","陽太の横には俺がいる。ここから先は通さねえ！",null,"strike"],
+   ["高瀬","ありがと。……この場所、壊させない。",null,"favor"]
+  ],post:[
+   ["今村","消えた……転移したのか？ いや、能力の痕跡がない。",null,"vanish", "group"],
+   ["松浦","もういいって。まず、全員無事か？",null,null,"group"],
+   ["上村","お前が真っ先に動くとはな。ちょっと見直したぜ。",null,null,"group"],
+   ["高瀬","で、ラーメン行く？","classroom"],
+   ["今村","学校が直ってからね。","classroom"]
+  ]},
+  {pre:[
+   ["今村","待て、眼鏡の向こうに旧宇宙の僕がいる。……うわっ！",null,"capture","prison"],
+   ["上村","今村！ くそ、手が届かねえ！",null,"dash","prison"],
+   ["松浦","壁が歪んでる。追憶の能力者を止めてから、通路を探そう。",null,"steal","prison"]
+  ],post:[
+   ["上村","扉の向こうにいる。今村！ 返事しろ！",null,"dash","prison"],
+   ["今村","……来るな。こいつら、能力の発現を狙ってる。",null,null,"prison"],
+   ["松浦","今村が待ってる。俺たちは迷わない。",null,null,"prison"]
+  ]},
+  {pre:[
+   ["上村","腕が増えた……だったら、全部使って今村を守る！",null,"six","prison"],
+   ["松浦","咲け。敵の転移を遅らせる。",null,"bloom","prison"],
+   ["今村","……俺のことはいい。みんなだけでも……。",null,null,"prison"],
+   ["高瀬","そんなこと言わないで。みんなで帰るんだ。",null,"dash","prison"]
+  ],post:[
+   ["上村","今村の手が……温かい！",null,"rescue","group"],
+   ["今村","……何で泣いてるんだ？",null,null,"group"],
+   ["松浦","無事でよかった。ほんと、それだけだ。",null,null,"group"],
+   ["高瀬","もう誰も、一人にしない。","classroom"]
+  ]},
+  {pre:[
+   ["松浦","あいつの能力の精度を落とす。開花！",null,"bloom"],
+   ["今村","因果掌握が切れるまで待つんだ！",null,"read"],
+   ["上村","なら俺が止める。陽太、隙を逃すな！",null,"six"],
+   ["高瀬","四人で、絶対に帰ろう。",null,"favor"]
+  ],post:[
+   ["松浦","……陽太、俺たち生きてるのか？",null,null,"ruin"],
+   ["今村","君の能力の型が消えた。無理はするな。",null,null,"ruin"],
+   ["上村","今度は俺たちが守る。立てるか？",null,"rescue","ruin"],
+   ["高瀬","うん。帰る場所、また作ろう。",null,null,"ruin"]
+  ]},
+  {pre:[
+   ["今村","放射する量を変えてみて。反応を記録する。",null,"read","mentor"],
+   ["松浦","俺の花で周囲を弱めておく。安全な場所で試そう。",null,"bloom","mentor"],
+   ["上村","もし何か飛んできても俺が受け止める。",null,"guard","mentor"],
+   ["高瀬","じゃあ……直接放射。少しだけ。",null,"radiation","mentor"]
+  ],post:[
+   ["ビーンズ師匠","今村、読んだ先に動け。",null,null,"mentor"],
+   ["今村","『透過』……攻撃をすり抜ける！",null,"ghost","mentor"],
+   ["上村","おお！ 俺も腕の役割を切り替えてみる。",null,"six","mentor"],
+   ["松浦","次は花と泥の組み合わせだ。",null,"bloom","mentor"],
+   ["高瀬","全員、少しずつ強くなってるんだな。",null,null,"group"]
+  ]},
+  {pre:[
+   ["上村","師匠！ ……くそっ！",null,"mentorDown"],
+   ["松浦","感情のまま突っ込むな。俺が足場を作る。",null,"bloom"],
+   ["今村","次は正面。僕がすり抜けて、気を引く。",null,"ghost"],
+   ["上村","俺が拘束する！ 陽太、今だ！",null,"six"]
+  ],post:[
+   ["松浦","陽太、俺たちの声、聞こえるか？",null,null,"group"],
+   ["今村","直接放射を止めよう。今は休んでいい。",null,null,"group"],
+   ["高瀬","……夢の中に、みんながいた。",null,"sleep","dream"]
+  ]},
+  {pre:[
+   ["上村","起きろ、陽太。お前が一番好きなやつらだぞ。",null,"rescue","group"],
+   ["今村","Kの不発弾は、型が成立しないことで生まれる。",null,"read"],
+   ["松浦","花で能力の精度を落とす。あいつの逃げ道は俺が塞ぐ！",null,"bloom"],
+   ["上村","六本腕で押さえた。今だ、陽太！",null,"six"]
+  ],post:[
+   ["今村","この扉の向こうにも教室がある。……旧宇宙の記録だ。","classroom"],
+   ["松浦","二つの世界を無理に一つにしなかったんだな。","classroom"],
+   ["上村","でも、俺たちがいるのはここだ。","classroom"],
+   ["高瀬","うん。四人いる、この場所が一番好き。","classroom"]
+  ]}
+ ],
+ [ // 上村
+  {pre:[
+   ["今村","転移先は上村の背後だ。振り向いて！",null,"read"],
+   ["松浦","足を止める。『沈む』！",null,"sink"],
+   ["高瀬","上村に届く攻撃だけ……寝落ち。",null,"sleep"],
+   ["上村","助かった。みんなの分まで、ぶん殴ってやる！",null,"strike"]
+  ],post:[
+   ["今村","一人で倒したわけじゃないよ。",null,null,"group"],
+   ["松浦","そうだぞ。調子に乗んなよ。",null,null,"group"],
+   ["高瀬","お腹すいた。","classroom"],
+   ["上村","はいはい、今日は俺が連れてく。","classroom"]
+  ]},
+  {pre:[
+   ["高瀬","待って。俺も行く。",null,"dash","prison"],
+   ["松浦","俺が壁の価値を奪って通路を開ける。",null,"steal","prison"],
+   ["今村","上村、無茶するな。罠だぞ！",null,null,"prison"],
+   ["上村","バカ、仲間置いて帰れるか。",null,null,"prison"]
+  ],post:[
+   ["高瀬","さっきの攻撃、ぎりぎりだったね。",null,null,"group"],
+   ["松浦","追憶を止めた。今なら奥に行ける。",null,"steal","prison"],
+   ["上村","今村、あと少しだ。",null,null,"prison"]
+  ]},
+  {pre:[
+   ["松浦","俺の周りに花が……『開花』！",null,"bloom","prison"],
+   ["高瀬","今村がいる方に道を残す。『一番好き』。",null,"favor","prison"],
+   ["今村","……お前ら、絶対に勝手に死ぬなよ。",null,null,"prison"],
+   ["上村","新しい腕で守って、捕まえて、殴る！",null,"strike","prison"]
+  ],post:[
+   ["松浦","無事か、今村！？",null,"rescue","group"],
+   ["高瀬","空が崩れるのも、今度は止められた。",null,"cosmic","group"],
+   ["今村","上村……お前の六本の腕、見せてくれない？","classroom"],
+   ["上村","なんだよ、珍しいな。全員、戻ってこれてよかった。","classroom"]
+  ]},
+  {pre:[
+   ["今村","完全観測が始まる。腕の使い方を変え続けて。",null,"read"],
+   ["松浦","花で敵の動きを鈍らせる。",null,"bloom"],
+   ["高瀬","攻撃が来たら、俺が好きな状態にする。",null,"favor"],
+   ["上村","お前らの力、全部借りるぜ。",null,"six"]
+  ],post:[
+   ["今村","上村の腕が……戻った！",null,"rescue","ruin"],
+   ["高瀬","お前が死ぬなんて、認めない。",null,null,"ruin"],
+   ["松浦","街は戻らなかった。でも、俺たちは四人だ。",null,null,"ruin"],
+   ["上村","今度は俺が誰も失わないようにする。",null,"guard","ruin"]
+  ]},
+  {pre:[
+   ["松浦","俺の花で師匠を鈍らせる。",null,"bloom","mentor"],
+   ["今村","右腕の攻撃を読む。今、左に回って。",null,"read","mentor"],
+   ["高瀬","守る腕と殴る腕、役割が違って見えるね。",null,null,"mentor"],
+   ["ビーンズ師匠","考えている間に殴られるぞ。切り替えろ。",null,"pressure","mentor"]
+  ],post:[
+   ["上村","師匠……守りながら戦えるって、こういうことか。",null,null,"mentor"],
+   ["今村","僕も第三の力を覚えた。『透過』。",null,"ghost","mentor"],
+   ["松浦","全員で囲めば、次はKにも届くかもしれない。",null,null,"group"],
+   ["高瀬","直接放射も、少しだけ使えるようになった。",null,"radiation","mentor"]
+  ]},
+  {pre:[
+   ["今村","師匠、息がある！ 上村、受け止めたのか？",null,"mentorSave"],
+   ["松浦","移動できる足場を作る。師匠を後ろへ！",null,"sink"],
+   ["高瀬","師匠を任せて。上村、今までの修業だよ。",null,"rescue"],
+   ["上村","二本で師匠を守って、残りでKを押さえる！",null,"six"]
+  ],post:[
+   ["ビーンズ師匠","……上村。守るために使った腕を、忘れるな。",null,null,"mentorAlive"],
+   ["今村","師匠が生きてる。これは僕たちの勝機だ。",null,null,"group"],
+   ["松浦","もう少し頑張ろうぜ。",null,"bloom","group"]
+  ]},
+  {pre:[
+   ["松浦","花の領域を広げた。Kの逃げ先を制限する！",null,"bloom"],
+   ["今村","不発弾の準備、読んだ。上村、少し耐えて！",null,"read"],
+   ["ビーンズ師匠","防御と拘束の役割を切り替えろ！",null,"pressure","mentorAlive"],
+   ["上村","了解だ、師匠。高瀬、今ならいける！",null,"six"]
+  ],post:[
+   ["松浦","師匠、こっちの花壇も見てくださいよ。","classroom"],
+   ["高瀬","師匠がいて、みんなもいる。良かった。","classroom"],
+   ["ビーンズ師匠","まずは遅刻をなくせ。","classroom"],
+   ["上村","ほら陽太、師匠にも言われてるぞ！","classroom"]
+  ]}
+ ],
+ [ // 今村
+  {pre:[
+   ["上村","転移するなら俺がどこまでも追う！",null,"strike"],
+   ["松浦","逃げ先は沈ませた。今村、次は？",null,"sink"],
+   ["高瀬","今村のために都合のいい場所にする。",null,"favor"],
+   ["今村","ありがとう。予測通りじゃなくても、三人がいる。",null,"read"]
+  ],post:[
+   ["上村","お前の予測、助かったぜ。",null,null,"group"],
+   ["松浦","予測しなくても腹は減るよな。",null,null,"group"],
+   ["高瀬","ラーメン行こう。","classroom"],
+   ["今村","ほら、言うと思った。","classroom"]
+  ]},
+  {pre:[
+   ["上村","今村！ 黒い穴から離れろ！",null,"dash","prison"],
+   ["今村","僕は大丈夫。眼鏡に旧宇宙の地図が映ってる。",null,"read","prison"],
+   ["松浦","その場所、壁の価値を調べれば通路を作れる！",null,"steal","prison"],
+   ["高瀬","こっちも探す。絶対に置いてかないよ。",null,null,"prison"]
+  ],post:[
+   ["今村","拘束の役割を床に移す。『それ、借りるね』！",null,"borrow","prison"],
+   ["上村","おい、今村の声がした！",null,null,"prison"],
+   ["松浦","壁の向こうだ。今村、出口は俺が作る！",null,"steal","prison"]
+  ]},
+  {pre:[
+   ["今村","自力で抜け出した。でも、まだ三人が捕まる未来が見える。",null,"read"],
+   ["高瀬","じゃあ、捕まらないように俺が状況を変える。",null,"favor"],
+   ["上村","……なんだ、この腕。今村を守りたいと思っただけなのに。",null,"six"],
+   ["松浦","俺も……花が出てる。敵を弱らせるぞ！",null,"bloom"]
+  ],post:[
+   ["上村","お前、自分で帰ってきたのかよ！",null,"rescue","group"],
+   ["松浦","助けに来たつもりだったのに。",null,null,"group"],
+   ["高瀬","全員生きてるなら、どっちでもいいよ。",null,null,"group"],
+   ["今村","うん。今度は僕がみんなを守る。","classroom"]
+  ]},
+  {pre:[
+   ["松浦","花を咲かせる。観測の精度、落ちるはずだ。",null,"bloom"],
+   ["上村","今村、何をするか決めないで動けって？",null,null],
+   ["今村","そう。僕の予測と同じように、Kも決めた行動を見ている。",null,"read"],
+   ["高瀬","じゃあ俺、寝る。",null,"sleep"]
+  ],post:[
+   ["今村","読めていたのに、止められなかった……。",null,null,"ruin"],
+   ["高瀬","全部は読めなくてもいいよ。みんな戻れた。",null,null,"ruin"],
+   ["上村","お前一人が背負うことじゃねえ。",null,"rescue","ruin"],
+   ["松浦","次は体も、力も、一緒に鍛え直そう。",null,null,"ruin"]
+  ]},
+  {pre:[
+   ["上村","今村、透けたぞ！ そのまま俺の拳も避けられるのか？",null,"strike","mentor"],
+   ["今村","攻撃中に透過して、そのままだと僕も触れられない。",null,"ghost","mentor"],
+   ["松浦","花で敵を止めた瞬間に解除すればいいんじゃね？",null,"bloom","mentor"],
+   ["高瀬","予測して、すり抜けて、みんなが隙を作る。いいね。",null,null,"mentor"]
+  ],post:[
+   ["今村","師匠、これなら予測した後に動ける。",null,"ghost","mentor"],
+   ["上村","俺も六本全部の使い方が分かってきたぜ。",null,"six","mentor"],
+   ["松浦","泥と花も、同時に出せるようになった。",null,"bloom","mentor"],
+   ["高瀬","俺は……直接放射で援護する。",null,"radiation","mentor"]
+  ]},
+  {pre:[
+   ["上村","ふざけんな、師匠を……！",null,"mentorDown"],
+   ["今村","上村、待って。正面の命令が来る。",null,"read"],
+   ["松浦","花を咲かせる。今村の予測を通す。",null,"bloom"],
+   ["高瀬","直接放射、少しずつ使う。",null,"radiation"]
+  ],post:[
+   ["上村","今村、体がもたねえぞ！",null,null,"group"],
+   ["松浦","一人でやらなくていい。俺たちだって連携できる。",null,null,"group"],
+   ["今村","ありがとう。次の一手だけは、みんなのために読む。",null,"read","group"]
+  ]},
+  {pre:[
+   ["松浦","花を広げた。Kの観測が乱れたぞ！",null,"bloom"],
+   ["上村","俺が六本の腕で押さえる！",null,"six"],
+   ["今村","次は不発弾。『一手先』で準備を確認した。",null,"read"],
+   ["高瀬","今村が見た未来、俺が変える。",null,"extreme"]
+  ],post:[
+   ["松浦","眼鏡、もうしまっていいのか？","classroom"],
+   ["今村","うん。次に何が起きるか、全部知る必要はない。","classroom"],
+   ["上村","じゃあ陽太が寝るのも、分からねえって？","classroom"],
+   ["高瀬","……あと五分。","classroom","sleep"],
+   ["今村","それだけは予測通りだね。","classroom"]
+  ]}
+ ],
+ [ // 松浦
+  {pre:[
+   ["上村","地面を沈ませたなら、俺が前に出る！",null,"strike"],
+   ["今村","次の転移先、土の色が違う場所だ！",null,"read"],
+   ["高瀬","攻撃が来たら消す。寝落ち。",null,"sleep"],
+   ["松浦","いいね。俺の足場でみんなが戦いやすくなる。",null,"sink"]
+  ],post:[
+   ["上村","地面一面泥だらけだぞ！",null,null,"group"],
+   ["松浦","ごめんって。学校の人に怒られそう。",null,null,"group"],
+   ["今村","でも、その泥がみんなを守ったんだ。","classroom"],
+   ["高瀬","次はラーメンの汁にしてよ。","classroom"],
+   ["松浦","それはない。","classroom"]
+  ]},
+  {pre:[
+   ["上村","今村を返せ！",null,"dash","prison"],
+   ["今村","ここは異空間だ。壁が本物とは限らない！",null,null,"prison"],
+   ["高瀬","松浦なら、偽物の価値を奪えるんじゃない？",null,null,"prison"],
+   ["松浦","俺が道を開く。壁の価値を奪う！",null,"steal","prison"]
+  ],post:[
+   ["今村","通路が開いた……！",null,null,"prison"],
+   ["上村","松浦、やったな！ 奥まで行こうぜ。",null,"dash","prison"],
+   ["高瀬","今村、待ってて。",null,null,"prison"]
+  ]},
+  {pre:[
+   ["上村","俺にも腕が増えた！ 六本なら、空間を塞げる。",null,"six","prison"],
+   ["今村","……花で空間の歪みがゆっくりになってる。",null,null,"prison"],
+   ["高瀬","今村が帰れる場所に変える。『一番好き』。",null,"favor","prison"],
+   ["松浦","花から泥へ。今村がいる道だけ残す。",null,"sink","prison"]
+  ],post:[
+   ["今村","松浦、花……綺麗だな。",null,"rescue","group"],
+   ["上村","のんきに花見してんじゃねえよ！",null,null,"group"],
+   ["高瀬","俺たちの宇宙も戻った。もう大丈夫。",null,"cosmic","group"],
+   ["松浦","四人がまた会えた。それが一番だな。","classroom"]
+  ]},
+  {pre:[
+   ["今村","Kの結果操作が切れる前に、足場を制限しよう。",null,"read"],
+   ["上村","六本腕で押さえ込む！",null,"six"],
+   ["高瀬","松浦の花がある場所を味方にする。",null,"favor"],
+   ["松浦","地面は俺が守る。誰も落とさない。",null,"bloom"]
+  ],post:[
+   ["今村","花が一輪も残ってない……。",null,null,"ruin"],
+   ["高瀬","ごめん。街までは戻せなかった。",null,null,"ruin"],
+   ["上村","でも、俺たちが生きてる。松浦、立てるか？",null,"rescue","ruin"],
+   ["松浦","ああ。何もない場所なら、また花を植えればいい。",null,"bloom","ruin"]
+  ]},
+  {pre:[
+   ["今村","花を出す瞬間を読んでみた。泥が先にできてもいいかもしれない。",null,"read","mentor"],
+   ["上村","俺が足を止めるから、そこから花を重ねてみろ。",null,"six","mentor"],
+   ["高瀬","直接放射で変な石が出た。これも材料になる？",null,"radiation","mentor"],
+   ["ビーンズ師匠","道を作るだけが戦いではない。三つを同時に維持しろ。",null,"pressure","mentor"]
+  ],post:[
+   ["松浦","師匠、花の中なら沈むを強く使えるようになった。",null,"bloom","mentor"],
+   ["今村","僕も『透過』を覚えた。花の外へ抜けられるよ。",null,"ghost","mentor"],
+   ["上村","俺が敵を押さえ込む。松浦が地面を変える。",null,"six","mentor"],
+   ["高瀬","俺は直接放射で援護する。",null,null,"group"]
+  ]},
+  {pre:[
+   ["上村","師匠！",null,"mentorDown"],
+   ["今村","Kの攻撃、来る。松浦、足場を崩して！",null,"read"],
+   ["高瀬","師匠と過ごした時間は、消したくない。",null,null],
+   ["松浦","師匠、見ててくれ。『開花』！",null,"bloom"]
+  ],post:[
+   ["今村","種が残った。消えた街の価値が、わずかに残っている。",null,"read","group"],
+   ["上村","それを守れば、故郷も取り戻せるのか？",null,null,"group"],
+   ["松浦","分からない。でも、陽太ならこの結果を選べるはずだ。",null,null,"group"]
+  ]},
+  {pre:[
+   ["今村","Kの移動先が乱れた！ 松浦の花が効いてる！",null,"read"],
+   ["上村","泥の上にいる。今なら拘束できるぞ！",null,"six"],
+   ["松浦","種の価値を、失われた大地に移す準備はできた。",null,"steal"],
+   ["高瀬","その種が育つ世界を、俺が一番好きにする。",null,"extreme"]
+  ],post:[
+   ["上村","すげえ、校庭に花畑ができた。",null,null,"garden"],
+   ["今村","昔とは少し違う。でも、ここも僕たちの故郷だね。",null,null,"garden"],
+   ["高瀬","俺、この場所も一番好き。",null,null,"garden"],
+   ["松浦","じゃあ、師匠の花は俺たちで育てようぜ。",null,"bloom","garden"]
+  ]}
+ ]
+];
+function composeAnotherStory(hero,n,part){
+ const base=anotherRoutes[hero][part],extra=IF_ADDITIONS[hero][n][part==="before"?"pre":"post"];
+ let rows;
+ if(part==="before"){
+  let start=base[n].slice(),where=n===6?start.findIndex(r=>r[3]==="misfire"):start.length-1;
+  if(where<0)where=Math.max(1,start.length-1);
+  rows=[...(n===0?IF_OPENINGS[hero]:[]),...start.slice(0,where),...extra,...start.slice(where)];
+ }else rows=[...base[n],...extra];
+ return routeLines(rows,part);
+}
+
 function loadAnother(){
  try{anotherUnlockSeen=localStorage.getItem(ANOTHER_UNLOCK_SEEN_KEY)==="1"}catch{}
  try{const cp=JSON.parse(localStorage.getItem(ANOTHER_KEY)||"null");if(cp&&Number.isInteger(cp.character)&&roster[cp.character]&&Number.isInteger(cp.stage)&&anotherStages[cp.stage]&&["easy","normal","hard"].includes(cp.difficulty))anotherCheckpoint=cp;
@@ -1863,33 +2246,137 @@ function startAnotherStage(n,hero=selected,difficulty=$("difficulty").value,revi
  anotherAssist=0;
  $("difficulty").disabled=true;$("storyToggle").disabled=true;$("stateDot").style.background="#fbbd7b";
  saveAnother();chooseUI();setLog("IF / "+stage.title);
- const before=routeLines(anotherRoutes[hero].before[n]);
+ const before=composeAnotherStory(hero,n,"before");
  startDialogue(before,"IF 第"+stage.chapter+"章　"+stage.title,()=>continueFight());
 }
-function anotherStoryCue(line){
- const e=line.ifEvent;if(!e)return;
- const highse=selected===0?p:makeFighter(roster[0],220,1);
- if(e==="six"){p.six=0;skillVisual(p,"six",b,"六本腕 覚醒");ring(p.x,FLOOR-55,"#ffd191",90)}
- if(e==="bloom"){skillVisual(p,"bloom",b,"開花 覚醒");drawFlowers({x:p.x,radius:55});ring(p.x,FLOOR-5,"#efb8da",90)}
- if(e==="ghost")skillVisual(p,"ghost",b,"透過");
- if(e==="cosmic"){skillVisual(highse,"cosmic",highse,"それはない");ring(highse.x,FLOOR-55,"#fff5bc",150);flash=.18}
- if(e==="recover")skillVisual(highse,"nullify",b,"寝落ち・一番好き 復活");
- if(e==="extreme")skillVisual(highse,"extreme",b,"一番好き・極");
- if(e==="revive"){b.hp=b.max;skillVisual(b,"causality",b,"因果掌握");ring(b.x,FLOOR-55,"#dcb9ff",85)}
- if(e==="blast"||e==="misfire"){skillVisual(b,"failure",p,"不発弾");ring(b.x,FLOOR-50,"#f6bab1",220);shake=9;flash=.2;if(e==="blast")kRuin=true}
- if(e==="cancelMisfire"){skillFx=skillFx.filter(f=>f.kind!=="failure");skillVisual(highse,"extreme",b,"一番好き・極");b.causal=0;flash=.16}
- if(e==="restore"){s5Restored=true;s5RestoreProgress=0;skillVisual(highse,"extreme",highse,"一番好き・極");ring(highse.x,FLOOR-55,"#fff5bd",180);flash=.22}
+// Pixel-art cinematic blocking. Story-only actors are never added to the battle engine.
+const ifEventActors={read:"fighter3",borrow:"fighter3",ghost:"fighter3",six:"fighter2",bloom:"fighter4",sink:"fighter4",steal:"fighter4",favor:"fighter1",sleep:"fighter1",radiation:"fighter1",cosmic:"fighter1",recover:"fighter1",extreme:"fighter1",cancelMisfire:"fighter1",restore:"fighter1",capture:"fighter3",pressure:"beans",mentorDown:"k",mentorSave:"fighter2",revive:"k",blast:"k",misfire:"k",vanish:"boss"};
+const ifTechniqueNames={read:"一手先",borrow:"それ、借りるね",ghost:"透過",six:"六本腕",bloom:"開花",sink:"沈む",steal:"価値を奪う",favor:"一番好き",sleep:"寝落ち",radiation:"直接放射",cosmic:"それはない",recover:"寝落ち・一番好き 復活",extreme:"一番好き・極",cancelMisfire:"一番好き・極",restore:"一番好き・極",pressure:"重圧",revive:"因果掌握",blast:"不発弾",misfire:"不発弾"};
+const ifVisualKinds={read:"read",borrow:"borrow",ghost:"ghost",six:"six",bloom:"bloom",sink:"sink",steal:"steal",favor:"favor",sleep:"nullify",radiation:"radiation",cosmic:"cosmic",recover:"nullify",extreme:"extreme",cancelMisfire:"extreme",restore:"extreme",pressure:"pressure",revive:"causality",blast:"failure",misfire:"failure"};
+function ifStoryHistory(line){return dialogue?.lines?.slice(0,dialogue.i+1)||[line]}
+function ifShotLayout(line){
+ const n=anotherStage,hero=selected,e=line.ifEvent,history=ifStoryHistory(line),had=x=>history.some(l=>l.ifEvent===x);
+ let room=line.scene==="classroom"||line.ifShot==="classroom",shot=line.ifShot||"";
+ if(!shot&&n===6&&hero===0&&line.speaker==="ナレーション"&&line.text.includes("夢の中"))shot="dream";
+ if(room)shot="classroom";
+ const post=line.ifPart==="after",rescued=had("rescue")||had("cosmic")||shot==="group";
+ const ruined=had("blast")||shot==="ruin",restored=had("restore")||shot==="garden";
+ const prison=!room&&!(hero===2&&n===1&&had("borrow")&&e!=="borrow")&&(shot==="prison"||((n===1||n===2)&&!rescued&&(!post||n===1)&&!(hero===2&&n===2)));
+ const noCombat=room||(shot==="group"&&e!=="vanish")||shot==="garden"||shot==="dream";
+ let bossId=anotherStages[n].boss.sprite||anotherStages[n].boss.id;
+ if(n===0&&had("vanish")&&e!=="vanish")bossId=null;
+ let list=[],order=[...roster.map((_,i)=>i).filter(i=>i!==hero),hero];
+ // Four classmates, arranged so the protagonist faces the active opponent.
+ for(let j=0;j<4;j++){
+  const i=order[j];let x=noCombat?73+i*109:52+j*64,y=room?194:FLOOR,pose="idle",scale=noCombat?.88:.82,face=noCombat?(i<2?1:-1):1;
+  if(room&&hero===1&&n===6&&post){x=52+i*91;scale=.76}
+  if(prison&&i===2){x=286;pose="guard";scale=.78}
+  if(prison&&i!==2){const others=order.filter(k=>k!==2);x=56+others.indexOf(i)*68}
+  if(ruined&&!had("cosmic")&&i!==0){pose="ko";x=56+i*64}
+  if(e==="cosmic"&&i!==0)pose="idle";
+  if(shot==="dream"&&i===0)pose="sleep";
+  if(shot==="garden")y=FLOOR;
+  list.push({id:roster[i].id,x,y,pose,scale,face,index:i,captive:prison&&i===2})
+ }
+ if(shot==="dream"){
+  list.push({id:"fighter1",x:355,y:FLOOR,face:-1,pose:"sleep",scale:.91,dream:true});
+  return {cast:list,shot,room,prison,ruined,restored,bossId:null};
+ }
+ if(shot==="mentor"&&n!==4&&n<5)bossId="beans";
+ if(!noCombat&&bossId){
+  const down=post&&!had("revive")&&!(n===4||n===5);
+  list.push({id:bossId,x:390,y:FLOOR,face:-1,scale:1.02,pose:down?"ko":"idle",enemy:true});
+ }
+ // Master appears in training and in the confrontation. Only the Uemura IF keeps him alive.
+ if(n===4&&noCombat&&!room&&line.speaker==="ビーンズ師匠")list.push({id:"beans",x:445,y:FLOOR,face:-1,scale:.7,pose:"idle"});
+ if(n===5&&!room){
+  list.push({id:"beans",x:305,y:FLOOR,face:-1,scale:.77,pose:hero===1?"hurt":"ko"});
+ }
+ if(n===6&&hero===1&&post&&room)list.push({id:"beans",x:434,y:194,face:-1,scale:.82,pose:"idle"});
+ if(n===6&&hero===1&&!room&&shot==="mentorAlive")list.push({id:"beans",x:310,y:FLOOR,face:-1,scale:.72,pose:"guard"});
+ if(n===6&&hero!==1&&shot==="mentorAlive")list.push({id:"beans",x:310,y:FLOOR,face:-1,scale:.72,pose:"ko"});
+ return {cast:list,shot,room,prison,ruined,restored,bossId};
 }
+function drawIfStoryBackground(layout,t,event){
+ if(layout.room){ctx.drawImage(classroom,0,0);return}
+ if(layout.shot==="garden"||layout.restored){ctx.drawImage(schoolClean,0,0);if(t<1.2&&event==="restore"){ctx.save();ctx.globalAlpha=Math.max(0,1-t/1.2);drawTrainingGround();ctx.restore()}if(layout.shot==="garden"||selected===3){drawFlowers({x:90,radius:70});drawFlowers({x:366,radius:86})}return}
+ if(layout.shot==="dream"){
+  ctx.drawImage(classroom,0,0);rect(ctx,0,0,W,H,rgba("#6554a3",.42));
+  for(let i=0;i<42;i++){let x=(i*71+17)%W,y=(i*37+lastTime*.014)%H;rect(ctx,x,y,1+i%3,1+i%3,rgba("#e0d9ff",.5))}
+  return
+ }
+ if(layout.ruined){drawKRuins();return}
+ if(anotherStage===1||anotherStage===2){ctx.drawImage(voidRoom,0,0);return}
+ if(anotherStage>=4){drawTrainingGround();return}
+ ctx.drawImage(anotherStage===0?bg:schoolClean,0,0)
+}
+function drawAnotherCinematic(line){
+ const layout=ifShotLayout(line),e=line.ifEvent||"",t=Math.max(0,(performance.now()-storyMotionStart)/1000);
+ const pulse=Math.sin(Math.PI*clamp(t/.85,0,1)),actor=line.ifActor||ifEventActors[e]||charIds[line.speaker],speaker=charIds[line.speaker];
+ drawIfStoryBackground(layout,t,e);
+ // Draw the scene's terrain effects underneath the cast.
+ if(e==="bloom"){drawFlowers({x:238,radius:Math.max(8,104*Math.min(1,t*1.8))})}
+ if(e==="sink"||e==="steal"){let rr=Math.max(8,90*Math.min(1,t*1.8));ellipse(ctx,315,FLOOR+1,rr,10,"#46374e");ellipse(ctx,315,FLOOR,rr*.88,6,"#73637e")}
+ if(layout.prison){rect(ctx,248,116,76,111,rgba("#32304c",.7));for(let k=0;k<6;k++)rect(ctx,250+k*14,115,3,113,"#9a83d2");rect(ctx,246,115,80,4,"#b8a3e4");rect(ctx,246,226,80,4,"#b8a3e4")}
+ if(e==="capture"){dotRing(286,FLOOR-26,42,18,rgba("#d2acf5",.83),48,lastTime*.003);ellipse(ctx,286,FLOOR,32,8,"#23182f")}
+ if(e==="read"){let a=layout.cast.find(a=>a.id==="fighter3");if(a){dotRing(a.x,a.y-73,34,34,"#b3ffd6",36,lastTime*.003);stripe(ctx,[a.x,a.y-72],[390,FLOOR-72],1,rgba("#b3ffd6",.7))}}
+ if(e==="restore"){for(let i=0;i<24;i++){let x=(i*83+13)%W,y=FLOOR-((i*31+t*80)%H);rect(ctx,x,y,2+i%3,2+i%3,rgba("#ffe8ba",Math.max(0,1-t/2.6)))}}
+ for(const a of layout.cast){
+  let {x,y,pose,scale,face}=a,active=a.id===actor&&!a.dream,spoken=a.id===speaker&&!a.dream,six=false;
+  if((a.id==="fighter2"&&anotherStage>=2&&["six","strike","guard","mentorSave"].includes(e)&&active)||(a.id==="fighter2"&&anotherStage>=4&&e==="misfire"))six=true;
+  if(pose!=="ko"){
+   if(active&&e==="sleep")pose="sleep";
+   else if(active&&["strike","dash","mentorSave"].includes(e)){pose=t<.18?"prep-heavy":t<.72?"heavy":"idle";x+=face*48*pulse;}
+   else if(active&&e==="rescue"){pose=t<.8?"walk":"idle";x+=face*38*pulse;}
+   else if(active&&e==="ghost"){pose="skill";x+=52*pulse}
+   else if(active&&e){pose=t<.95?"skill":"idle";}
+   else if(spoken)pose=t<.55?"skill":"idle";
+   if(["blast","misfire","pressure","mentorDown"].includes(e)&&!active&&!a.enemy&&!layout.room&&t>.2&&t<.95){pose="hurt";x-=18*pulse;y-=9*pulse}
+   if(e==="revive"&&a.enemy){pose=t<.3?"ko":"skill";y-=14*pulse}
+   if(e==="mentorSave"&&a.id==="beans"){pose="hurt";x-=12*pulse}
+  }
+  if(e==="cosmic"&&a.index!==undefined&&a.id!=="fighter1"){pose=t<.24?"ko":"idle";if(t>.24&&t<1.15)dotRing(x,y-56,30,50,rgba("#fff2bd",.8),36,lastTime*.002)}
+  ctx.save();if(a.dream)ctx.globalAlpha=.40;if(active&&e==="ghost"&&t<1.3)ctx.globalAlpha=.35+.65*Math.min(1,t/1.3);if(e==="vanish"&&a.enemy)ctx.globalAlpha=Math.max(0,1-t*2);
+  ellipse(ctx,x,y+1,scale*22,3,rgba("#171a2f",.42));drawFighter(ctx,a.id,x,y,face,pose,lastTime*.001,scale,six);ctx.restore();
+  // Keep cast identities readable even at 480x270; names are shown only for the current speaker/actor.
+  if((spoken||active)&&!a.dream){let label=Object.keys(charIds).find(k=>charIds[k]===a.id)||"";if(a.index!==undefined)label=roster[a.index].name;ctx.font="bold 9px sans-serif";ctx.textAlign="center";ctx.fillStyle="#101827";ctx.fillRect(x-24,y-113,48,13);ctx.fillStyle=a.index!==undefined?roster[a.index].color:"#f3dcae";ctx.fillText(label,x,y-103);ctx.textAlign="start"}
+ }
+ if(layout.prison){for(let k=0;k<5;k++)rect(ctx,255+k*14,130,2,88,rgba("#bda9f5",.62))}
+ if(e==="misfire"||e==="blast"){let r=Math.min(250,t*150);dotRing(390,FLOOR-56,r,r*.6,rgba("#ffccb4",.9*(1-Math.min(1,t/1.8))),64,0,3)}
+ if(e==="cancelMisfire"||e==="extreme"||e==="cosmic"){let a=layout.cast.find(a=>a.id==="fighter1");if(a){dotRing(a.x,a.y-45,24+70*Math.min(1,t),38+25*Math.min(1,t),"#fff0bc",48,-lastTime*.003)}}
+ if(e==="mentorSave"){stripe(ctx,[216,FLOOR-57],[330,FLOOR-57],4,rgba("#f9cb90",pulse))}
+}
+function anotherStoryCue(line){
+ const e=line.ifEvent;if(!e){delete document.querySelector(".cabinet").dataset.kEvent;return}
+ const layout=ifShotLayout(line);
+ const id=line.ifActor||ifEventActors[e]||charIds[line.speaker],at=layout.cast.find(a=>a.id===id);
+ const def=roster.find(r=>r.id===id)||(id==="beans"?beansDef:id==="k"?kDef:b.def);
+ const actor=makeFighter(def,at?.x??210,at?.face??1),enemy=layout.cast.find(a=>a.enemy),target={...b,x:enemy?.x??390,y:0};
+ const kind=ifVisualKinds[e],name=ifTechniqueNames[e];
+ document.querySelector(".cabinet").dataset.kEvent=name?"special":"";
+ if(kind){if(e==="cancelMisfire")skillFx=skillFx.filter(f=>f.kind!=="failure");skillVisual(actor,kind,["cosmic","restore","recover","sleep","ghost","six"].includes(e)?actor:target,name)}
+ if(e==="read"){ring(actor.x,FLOOR-64,"#a8f5df",45);sound(540,.15,"sine",.03)}
+ if(e==="strike"||e==="mentorSave"||e==="pressure"){ring(target.x,FLOOR-45,"#ffd5a1",54);particles(actor.x,FLOOR-50,"#ffdfb4",24);shake=4;sound(85,.18,"triangle",.05)}
+ if(e==="rescue"){ring(200,FLOOR-45,"#b8eedc",75);particles(205,FLOOR-55,"#fff3be",22)}
+ if(e==="capture"||e==="vanish"){particles(actor.x,FLOOR-50,"#cdadf2",32);sound(180,.22,"sine",.035)}
+ if(e==="mentorDown"){ring(300,FLOOR-45,"#d8b6e7",80);shake=6;flash=.12}
+ if(e==="revive")b.hp=b.max;
+ if(e==="blast"||e==="misfire"){ring(390,FLOOR-50,"#f6bab1",220);shake=8;flash=.16;if(e==="blast")kRuin=true}
+ if(e==="cancelMisfire"){b.causal=0;flash=.12}
+ if(e==="cosmic"||e==="restore"){ring(actor.x,FLOOR-50,"#fff5bd",150);flash=.13}
+ if(e==="restore"){s5Restored=true;s5RestoreProgress=1.4}
+}
+
 function endAnother(win,timeout=false){
- if(!win){mode="result";result="lose";for(const k of Object.keys(keys))input(k,false);pressed={};$("battleState").textContent="敗北";overlay(true,timeout?"TIME UP":"YOU LOSE","このIFセクションから再挑戦できます。","再挑戦",true);return}
+ if(!win){delete document.querySelector(".cabinet").dataset.ifStory;$("playfield").append($("storyPanel"));mode="result";result="lose";for(const k of Object.keys(keys))input(k,false);pressed={};$("battleState").textContent="敗北";overlay(true,timeout?"TIME UP":"YOU LOSE","このIFセクションから再挑戦できます。","再挑戦",true);return}
  const stage=anotherStages[anotherStage],hero=selected,n=anotherStage;
  startVictory(()=>{
-  let lines=routeLines(anotherRoutes[hero].after[n]);
-  if(n===3)lines=[...routeLines([["ナレーション","Kが倒れた。戦闘には勝利した。"],["K","結果を変更する。『因果掌握』。",null,"revive"],["K","『不発弾』。",null,"blast"],["ナレーション","故郷は消失し、四人の戦いは敗北に変わった。"]]),...lines];
+  let lines=composeAnotherStory(hero,n,"after");
+  if(n===3)lines=[...routeLines([["ナレーション","Kが倒れた。戦闘には勝利した。"],["上村","やったのか……？"],["松浦","いや、まだ能力の気配がある！"],["K","結果を変更する。『因果掌握』。",null,"revive"],["今村","型にエネルギーが流れてない！ 全員、離れろ！",null,"read"],["高瀬","みんな、こっちへ！",null,"favor"],["K","『不発弾』。",null,"blast"],["ナレーション","故郷は消失し、四人の戦いは敗北に変わった。",null,null,"ruin"]],"after"),...lines];
   startDialogue(lines,"IF 第"+stage.chapter+"章　"+stage.title,()=>{
    if(n+1<anotherStages.length){startAnotherStage(n+1,hero,$("difficulty").value,!!p.revived);return}
    anotherCleared[hero]=true;anotherCheckpoint=null;try{localStorage.setItem(ANOTHER_CLEAR_KEY,JSON.stringify(anotherCleared));localStorage.removeItem(ANOTHER_KEY)}catch{}
-   mode="result";result="win";$("battleState").textContent="IFルート クリア";$("overlayStats").textContent=roster[hero].name+"編『"+anotherRoutes[hero].title+"』 完";
+   delete document.querySelector(".cabinet").dataset.ifStory;$("playfield").append($("storyPanel"));mode="result";result="win";$("battleState").textContent="IFルート クリア";$("overlayStats").textContent=roster[hero].name+"編『"+anotherRoutes[hero].title+"』 完";
    overlay(true,"ANOTHER STORY CLEAR",roster[hero].name+"が選んだ世界。4人の物語は続いていく。","タイトルへ戻る",true);
   })
  });$("clearTitle").textContent=n===6?"FINAL CLEAR":"STAGE CLEAR";$("clearSubtitle").textContent="IF / "+stage.title;
