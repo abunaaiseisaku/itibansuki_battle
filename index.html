@@ -888,7 +888,7 @@ function nextDialogue(skip=false){
  if(skip||++dialogue.i>=dialogue.lines.length){const after=dialogue.after;dialogue=null;$("storyPanel").hidden=true;after();return}
  showDialogue()
 }
-function canonCharacter(c,n){return ({1:[0,1,2,3],2:[0,1,1,3,0],3:[0,1,2,3,0],4:[0,1,2,3,0],5:[1,0,0,0]}[c]||[0])[n-1]??0;}
+function canonCharacter(c,n){return ({1:[1,2,3,0],2:[0,1,1,3,0],3:[0,1,2,3,0],4:[0,1,2,3,0],5:[1,0,0,0]}[c]||[0])[n-1]??0;}
 function selection(){
  selected=canonCharacter(campaign,1);$("storyToggle").checked=true;
  if(campaign===5&&!season4Clear||campaign===4&&!season3Clear||campaign===3&&!season2Clear||campaign===2&&!season1Clear)campaign=1;if(campaign===2&&selected===2)selected=0;chooseUI();setScreens("select");$("newGameNotice").hidden=!checkpoint; $("selectDifficulty").textContent=$("difficulty").value.toUpperCase();for(const k of Object.keys(keys))input(k,false);pressed={};document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");mode="select";prepare();chooseUI();updateThirdUI();$("settingsPanel").hidden=true;settingsResume=false;$("helpPanel").hidden=true;helpResume=false;$("storyPanel").hidden=true;$("difficulty").disabled=false;$("storyToggle").disabled=true;if(campaign>=2)$("storyToggle").checked=true;
@@ -913,7 +913,7 @@ function beginSection(cp){
  else saveCheckpoint(1);
  $("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);$("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
  if(storyEnabled){
-  const lines=phase===1?[...introStory,{speaker:p.name,text:"「"+p.def.quote+"」"}]:phase===2?phase2Story:phase===3?phase3Story:[{speaker:p.name,text:"俺も戦う。ここは任せてくれ！"}];
+  const lines=phase===1?[...introStory,{speaker:p.name,text:"「"+p.def.quote+"」"}]:phase===2?phase2Story:phase===3?[{speaker:"松浦",text:"俺が足場を泥にする。ここは任せろ！"}]:phase3Story;
   startDialogue(lines,sectionNames[phase],continueFight)
  }else continueFight();
  setLog(cp?"第"+phase+"幕から再挑戦！":p.name+"「"+p.def.quote+"」");
@@ -1231,7 +1231,7 @@ function nextSeasonSection(){
  if(campaign!==2||mode!=="fight")return;let cp={campaign:2,section:phase+1,character:selected,difficulty:$("difficulty").value,story:true,revived:!!p.revived};startSeason2(Math.min(5,phase+1),cp)
 }
 function startCosmic(){
- mode="awakening";cosmicResolved=false;cosmicTime=0;p.awakened=true;$("storyPanel").hidden=true;overlay(false);$("cosmicPanel").hidden=false;$("cosmicTrigger").disabled=false;$("cosmicTrigger").textContent="『それはない』を発動 / "+keyLabel(settings.keys.i);$("cosmicTitle").textContent=campaign===3?"それはない ― 仲間を取り戻す":"覚醒 ― それはない";$("cosmicText").textContent=campaign===3?"仲間を失うなんて、認められない。『それはない』を発動しよう。":"第3の能力を発動し、宇宙の崩壊を無かったことにしよう。";if(campaign===3){kRuin=true;p.x=112};$("battleState").textContent="第3の能力・覚醒";setLog("高瀬『それはない』")
+ mode="awakening";cosmicResolved=false;cosmicTime=0;p.awakened=true;$("storyPanel").hidden=true;overlay(false);$("cosmicPanel").hidden=false;$("cosmicTrigger").disabled=false;$("cosmicTrigger").textContent="『それはない』を発動";$("cosmicTitle").textContent=campaign===3?"それはない ― 仲間を取り戻す":"覚醒 ― それはない";$("cosmicText").textContent=campaign===3?"仲間を失うなんて、認められない。『それはない』を発動しよう。":"第3の能力を発動し、宇宙の崩壊を無かったことにしよう。";if(campaign===3){kRuin=true;p.x=112};$("battleState").textContent="第3の能力・覚醒";setLog("高瀬『それはない』")
 }
 function resolveCosmic(){
  if(mode!=="awakening"||cosmicResolved)return;cosmicResolved=true;cosmicTime=0;$("cosmicTrigger").disabled=true;$("cosmicText").textContent=campaign===3?"仲間が戻った。だが、失われた街は戻らない。":"新宇宙の崩壊が無かったことになった。";if(campaign===3){p.abilitiesLost=true;updateThirdUI()};skillVisual(p,"cosmic",p,"それはない");ring(p.x,FLOOR-60,"#fff0b7",150);particles(p.x,FLOOR-60,"#fff4c2",55);flash=.18;shake=3;sound(740,.5,"triangle",.05);
