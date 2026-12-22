@@ -646,8 +646,9 @@ function tickZones(dt){
 }
 
 function beansPlan(d,r){return r<.42||d>65?"pressure":r<.68?"crush":r<.83?"jab":"heavy"}
-function kPlan(d,r){if(campaign===5){if(p.extreme>0)return r<.65?"heavy":"jab";if(r<.17)return "pressure";if(r<.3)return "teleport";if(r<.41)return "collapse";if(r<.54)return "causality";if(r<.7)return "command";if(r<.84)return "result";return d>62?"result":"heavy"}if(phase>=3&&r<.15&&!b.observing)return "observe";if(phase>=2&&r<.22&&b.causal<=0)return "causality";if(phase>=2&&r<.47)return "result";if(r<.68||d>62)return "command";return r<.84?"jab":"heavy"}
+function kPlan(d,r){if(campaign===5){if(p.extreme>0)return r<.65?"heavy":"jab";if(r<.18&&!b.observing)return "observe";if(r<.36&&b.causal<=0)return "causality";if(r<.62)return "command";if(r<.87||d>62)return "result";return r<.94?"jab":"heavy"}if(phase>=3&&r<.15&&!b.observing)return "observe";if(phase>=2&&r<.22&&b.causal<=0)return "causality";if(phase>=2&&r<.47)return "result";if(r<.68||d>62)return "command";return r<.84?"jab":"heavy"}
 function bossAction(type){
+ if(b.def.kind==="k"&&! ["jab","heavy","command","causality","observe","result"].includes(type)){b.plan=null;return;}
  if(b.cool>0||b.stun>0||b.action||b.bound>0||((b.root>0||b.sink>.6)&&type!=="teleport"))return;
  let wind={jab:.43,heavy:.68,bind:.68,teleport:.90,collapse:1.12,memory:.90,distort:1.05,command:1.0,causality:.85,observe:.95,result:1.12,pressure:.9,crush:1.18}[type];
  const d=$("difficulty").value;
