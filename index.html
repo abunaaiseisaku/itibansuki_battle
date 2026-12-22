@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>一番好き －新宇宙編－ FIGHTERS</title>
+<meta name="description" content="とある高専の4人がバルグーノに挑むドット絵対戦アクション。">
+<style>
+:root{color-scheme:dark;--bg:#0a0d16;--panel:#121927;--line:#2b364b;--ink:#edeeee;--dim:#96a2b8;--orange:#ffbc64;--blue:#78e8ec;--red:#fa7777}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#22324c 0,#141a2a 28%,#0a0d16 67%);min-height:100vh}button,select{font:inherit;cursor:pointer}button{color:inherit}button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.48}button[hidden]{display:none!important}
+.cabinet{width:min(1180px,100%);margin:auto;padding:22px 26px 16px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 19px}.wordmark{display:flex;align-items:center;gap:15px}.logo-mark{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:900;font-size:39px;letter-spacing:-.11em;line-height:1;color:#fff;text-shadow:3px 3px #10131d,5px 5px #e69c4a;transform:skew(-7deg);white-space:nowrap;margin-right:7px}.wordmark>div{border-left:1px solid #69718a;padding-left:12px;display:grid;gap:3px}.wordmark b{font-size:12px;letter-spacing:.13em;color:#f5c478}.wordmark span:not(.logo-mark){font:800 12px ui-monospace,monospace;letter-spacing:.09em;color:#f3f5fa}.top-right{display:flex;align-items:center;gap:8px}.edition{font:700 11px ui-monospace,monospace;color:#8695b4;letter-spacing:.08em;margin-right:8px}.iconbtn,.textbtn{background:#141d2e;border:1px solid #354059;font:700 12px ui-monospace,monospace;padding:8px 11px;min-height:34px}.iconbtn:hover,.textbtn:hover{border-color:var(--blue);color:var(--blue)}.stage-shell{border:1px solid #3a4660;border-top:2px solid #8295b5;background:#0c111a;box-shadow:0 14px 45px #0007}.stage-top{display:flex;justify-content:space-between;align-items:center;padding:9px 15px;color:#b1bdd1;font:700 12px ui-monospace,monospace;letter-spacing:.06em}.stage-top strong{font:700 13px system-ui;letter-spacing:0;margin-left:12px;color:#edf0f5}.live-dot{display:inline-block;width:8px;height:8px;background:var(--orange);margin-right:9px;box-shadow:0 0 10px #ffb86b99}.arena{position:relative;isolation:isolate;aspect-ratio:16 / 9;background:#252e42;overflow:hidden}.arena canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.arena:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#1018260c 3px,#1018260c 4px);z-index:1}.hud{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 76px 1fr;gap:15px;padding:15px 20px 38px;background:linear-gradient(#0a0e1cc7,#0a0e1c7a 65%,transparent);z-index:2}.fighter-name{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:13px;line-height:1}.fighter-name b{font-size:clamp(16px,2.4vw,27px);font-weight:900;text-shadow:2px 2px #111827}.fighter-name>span:last-child:not(.tag),.bosshud .fighter-name>span:first-child{margin-left:auto;font:700 11px ui-monospace,monospace;white-space:nowrap}.tag{background:#214b59;color:#b9fcff;font:bold 13px ui-monospace,monospace;padding:4px 6px;border:1px solid #68c6cc}.bosshud .tag{background:#6d293d;color:#ffe2e5;border-color:#e77982}.bosshud .fighter-name{justify-content:flex-end}.bosshud .fighter-name>span:first-child{margin-left:0;margin-right:auto}.hp{height:20px;background:#442c3a;border:2px solid #e4e7ee;box-shadow:3px 4px #101624;overflow:hidden;transform:skew(-8deg)}.hp>div{height:100%;width:100%;background:linear-gradient(0deg,#51afaa 0 48%,#7de6b6 49% 90%,#c3ffd6 91%);transition:width .15s linear}.bosshud .hp{transform:skew(8deg);display:flex;justify-content:flex-end}.bosshud .hp>div{background:linear-gradient(0deg,#c2385c 0 48%,#ff6a67 49% 90%,#ffd1a1 91%)}.energy{height:7px;margin-top:5px;background:#24293c;overflow:hidden;border:1px solid #8190aa;transform:skew(-8deg)}.energy div{background:#73d2fe;width:100%;height:100%}.bosshud .energy{transform:skew(8deg);display:flex;justify-content:flex-end}.bosshud .energy div{background:#ba7dff}.smallhud{display:flex;justify-content:space-between;color:#d7e2f4;font:700 10px ui-monospace,monospace;margin-top:5px}.clock{text-align:center;align-self:start;display:grid;justify-items:center;gap:0;line-height:1;color:#fff;text-shadow:2px 3px #101322}.clock span,.clock small{font:800 10px ui-monospace,monospace;color:#d6e3f3;letter-spacing:.07em}.clock b{font:900 clamp(34px,5vw,55px)/1 ui-monospace,monospace;color:#fff0c5;letter-spacing:-.12em;padding-right:.12em}.clock small{margin-top:5px}.overlay{position:absolute;inset:0;background:linear-gradient(90deg,#1118271a,#101622a6 45%,#10162298 55%,#1118271a);z-index:3;display:grid;place-items:center;pointer-events:none}.overlay.hidden{display:none}.overlay-box{text-align:center;pointer-events:auto;margin-top:10%;padding:20px 40px 19px;max-width:95%;background:linear-gradient(90deg,transparent,#121a2cf0 17%,#121a2cf0 84%,transparent);min-width:min(420px,100%);border-block:1px solid #aeb9d34d}.overline{font:700 10px ui-monospace,monospace;color:#ffd188;letter-spacing:.18em}.overlay h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(26px,4vw,45px);margin:10px 0 5px;font-weight:900;text-shadow:3px 4px #0009;letter-spacing:.03em}.overlay p{font-size:14px;color:#d2d9e5;margin:0 0 15px}.primary{border:0;background:linear-gradient(#ffdb8a,#fca756);color:#171d29;box-shadow:0 4px #a76435,0 8px 15px #0007;font-weight:900;padding:10px 27px;min-width:170px;font-size:17px;letter-spacing:.06em;clip-path:polygon(0 0,94% 0,100% 23%,100% 100%,6% 100%,0 77%)}.primary:hover{background:#fff0c5}.primary span{margin-left:14px;font-size:12px}.secondary{font-size:12px;background:#29364c;border:1px solid #6b7c98;padding:10px 16px;display:block;margin:12px auto 0}.stage-label{position:absolute;z-index:2;bottom:9px;left:15px;right:15px;display:flex;justify-content:space-between;pointer-events:none;color:#e4d9cd;font:800 10px ui-monospace,monospace;text-shadow:1px 1px 2px #111}.callout{position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);white-space:nowrap;font:900 clamp(24px,5vw,56px) ui-monospace,monospace;text-align:center;color:#ffe098;text-shadow:3px 3px #412d3b,5px 5px #090e17;pointer-events:none;opacity:0}.callout.show{animation:announce 1s ease-out both}@keyframes announce{0%{transform:translate(-50%,-50%) scale(1.5);opacity:0}14%,60%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.95)}}.combo{position:absolute;left:5%;top:31%;font:900 clamp(19px,3vw,32px) ui-monospace,monospace;color:#ffd78e;z-index:2;text-shadow:2px 2px #171c2c}.battle-bar{padding:11px 14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;font-size:12px}.battle-state{display:flex;gap:8px;align-items:center;color:#c9d7ef}.battle-state span{width:7px;height:7px;background:#83e8ce}.battle-state b{font-size:12px;white-space:nowrap}#battleLog{color:#a7b7ce;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.textbtn{padding:4px 8px;min-height:27px;font-size:11px}
+.lower{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:17px}.roster,.info{min-width:0;border:1px solid #304059;background:linear-gradient(145deg,#172236,#101725);padding:14px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.section-heading h2,.controls-title h2{font-size:15px;margin:0;font-weight:800}.section-heading span,.controls-title span{font:700 10px ui-monospace,monospace;letter-spacing:.05em;color:#899ab9}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.char-card{position:relative;overflow:hidden;border:1px solid #3b4a62;background:linear-gradient(145deg,#31405a,#1c263b);padding:0;text-align:left;min-width:0;transition:.15s}.char-card:hover{border-color:#b4e0f0;transform:translateY(-2px)}.char-card.selected{border:2px solid #f5c27a;box-shadow:0 0 0 1px #f5c27a20,0 0 24px #e4ad5230}.char-card:disabled{opacity:1;transform:none}.portrait{width:100%;height:auto;aspect-ratio:1.17;image-rendering:pixelated;display:block}.char-card .pick{position:absolute;top:5px;left:5px;font:800 9px ui-monospace,monospace;color:#131b27;background:#ffcb7b;padding:2px 4px;display:none}.char-card.selected .pick{display:block}.char-caption{padding:8px;background:#121a2a;border-top:1px solid #52617a}.char-caption b{display:block;font-size:16px;font-weight:900}.char-caption small{display:block;margin-top:2px;color:#a6b5cb;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ability{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #344058}.ability .key{display:grid;place-items:center;font:900 15px ui-monospace,monospace;width:29px;height:29px;border:1px solid #5bbfc5;color:#98f2ee;background:#1a3c48;flex:none}.ability>div{flex:1;min-width:0}.ability b{font-size:13px;display:block}.ability small{display:block;font-size:11px;color:#b1c0d4;margin-top:3px;line-height:1.4}.cost{font:700 10px ui-monospace,monospace;color:#88e5f3;white-space:nowrap}.difficulty{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #344058;padding-top:9px;margin-top:4px;color:#aab9d1;font-size:12px}.difficulty select{border:1px solid #465b7b;background:#111c2e;color:#e5eaf5;padding:5px 10px;font:700 12px ui-monospace,monospace;border-radius:0}.controls{display:flex;align-items:center;gap:15px;padding:12px 0 8px}.controls-title{flex:none}.controls-title span{display:block;margin-top:2px}.keygroup{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;flex:1}.control{padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#151f31;border:1px solid #35435e;min-width:0;min-height:51px;touch-action:none;user-select:none}.control kbd{font:900 11px ui-monospace,monospace;color:#dfe7f5;white-space:nowrap}.control span{font-size:10px;color:#9baac5;margin-top:3px;white-space:nowrap}.control.attack{border-color:#9a673e;background:#352737}.control.attack kbd{color:#ffbe8d}.control.special{border-color:#388b91;background:#14303a}.control.special kbd{color:#98f2ee}.control.active,.control:active{background:#c9d7ee;color:#0c1321;border-color:#ecf9ff}.control.active span,.control.active kbd,.control:active span,.control:active kbd{color:#12223d}.hint{font-size:10px;color:#7989a7;white-space:nowrap;display:none}footer{padding-top:12px;color:#7585a1;font-size:10px;border-top:1px solid #28334a;display:flex;justify-content:space-between}
+@media(max-width:780px){.cabinet{padding:12px}.top{margin-bottom:12px}.wordmark{gap:8px}.logo-mark{font-size:31px}.edition{display:none}.wordmark>div{padding-left:8px}.wordmark b,.wordmark span:not(.logo-mark){font-size:10px}.hud{padding:9px 10px 28px;grid-template-columns:1fr 48px 1fr;gap:9px}.fighter-name{gap:4px}.fighter-name>span:last-child:not(.tag),.bosshud .fighter-name>span:first-child{display:none}.hp{height:13px}.energy{height:5px}.tag{font-size:10px;padding:3px}.smallhud{font-size:8px}.clock span,.clock small{font-size:8px}.stage-top{font-size:10px;padding:7px}.stage-top strong{font-size:11px;margin-left:6px}.lower{grid-template-columns:1fr;gap:10px;margin-top:10px}.roster,.info{padding:10px}.portrait{aspect-ratio:1.45}.controls{flex-direction:column;align-items:stretch;gap:6px}.controls-title{display:flex;justify-content:space-between}.controls-title span{margin:0}.control{min-height:46px}.control kbd{font-size:10px}.control span{font-size:9px}.overlay-box{padding:12px 20px 13px;margin-top:14%}.overlay p{font-size:11px;margin:0 0 10px}.overline{font-size:8px}.primary{font-size:13px;padding:7px 20px;min-width:135px}.overlay h1{margin:5px 0}.battle-bar{gap:9px;padding:7px 8px}.battle-state b,#battleLog{font-size:10px}.stage-label{font-size:8px;bottom:5px;left:8px;right:8px}.hint{display:none}}
+@media(max-width:480px){.cabinet{padding:8px}.wordmark>div{display:none}.logo-mark{font-size:32px}.keygroup{grid-template-columns:repeat(4,1fr)}.control{min-height:51px}.overlay-box{min-width:unset;padding:8px 20px;margin-top:15%}.overlay h1{font-size:24px}.overlay p{display:none}.stage-label{display:none}.smallhud{font-size:7px}.stage-top #phaseLabel{font-size:8px}.battle-bar{grid-template-columns:auto 1fr auto}.battle-state b{max-width:80px;overflow:hidden;text-overflow:ellipsis}.char-caption{padding:6px}.char-caption b{font-size:13px}.char-caption small{font-size:9px}.section-heading{margin-bottom:8px}footer span{display:none}}
+/* Keep the cabinet compact enough for a full fight and controls on laptop displays. */
+.cabinet{display:flex;flex-direction:column}
+.cabinet.playing .controls{order:1}
+.cabinet.playing .lower{order:2}
+.cabinet.playing footer{order:3}
+.ability .key{min-width:34px;width:auto;padding:0 4px;font-size:12px}
+@media(min-width:781px) and (min-height:700px){
+ .cabinet{width:clamp(790px,calc((100dvh - 430px) * 1.77778 + 52px),1180px);max-width:100%;padding-top:16px}
+ .top{margin-bottom:13px}.arena{max-height:calc(100dvh - 360px)}
+ .portrait{aspect-ratio:1.38}.roster,.info{padding:12px}.lower{margin-top:12px;gap:12px}
+ .controls{padding-top:10px;gap:10px}
+}
+@media(max-width:780px){
+ .cabinet.playing .controls{margin:4px 0 0}
+ .cabinet.playing .lower{margin-top:8px}
+}
+
+
+.story-panel{position:absolute;z-index:5;left:3%;right:3%;bottom:5%;display:grid;grid-template-columns:94px 1fr;gap:13px;padding:13px 15px;background:#101a30f5;border:1px solid #8696b3;box-shadow:5px 5px #070b13c0;min-height:128px}
+.story-panel[hidden],.forecast[hidden]{display:none!important}
+.story-face{width:94px;height:100px;image-rendering:pixelated;border:1px solid #576d88;background:#29394e;align-self:center}
+.story-content{min-width:0;display:flex;flex-direction:column;gap:5px}
+.story-chapter{font-size:10px;font-weight:800;letter-spacing:.12em;color:#fbc982}
+.story-speaker{font-weight:900;font-size:17px;color:#e8f1ff;line-height:1.2}
+.story-line{font-size:clamp(12px,1.6vw,19px);line-height:1.5;white-space:pre-line;color:#f5f2ea;min-height:44px}
+.story-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:auto}
+.story-actions button{font-size:12px;min-height:31px;padding:5px 13px}
+.story-actions .primary{min-width:100px;box-shadow:0 3px #a76435}
+.forecast{position:absolute;z-index:2;right:3%;top:30%;padding:6px 9px;color:#baffc9;background:#172d29e8;border:1px solid #86e0a2;font-size:12px;font-weight:800;max-width:50%;text-align:right;pointer-events:none}
+.story-switch{display:flex;align-items:center;gap:7px;color:#aab9d1;font-size:12px}
+.story-switch input{accent-color:#ffbc64;width:17px;height:17px}
+@media(max-width:780px){.story-panel{grid-template-columns:57px 1fr;gap:8px;padding:7px 9px;left:2%;right:2%;bottom:3%;min-height:95px}.story-face{width:57px;height:63px}.story-line{min-height:28px;font-size:12px;line-height:1.35}.story-speaker{font-size:13px}.story-chapter{font-size:8px}.story-actions{gap:6px}.story-actions button{min-height:25px;font-size:10px;padding:3px 9px}.story-actions .primary{min-width:80px}.forecast{font-size:10px;top:31%}}
+@media(max-width:400px){.story-panel{grid-template-columns:42px 1fr;min-height:86px}.story-face{width:42px;height:50px}.story-content{gap:3px}.story-line{font-size:11px}.story-actions button{min-height:23px}.story-speaker{font-size:12px}}
+
+/* Dedicated character select and responsive, integrated gameplay screen. */
+body.game-active{overflow:hidden;overscroll-behavior:none;background:#080c15}
+.cabinet:not(.playing){width:min(1040px,100%);min-height:100dvh;justify-content:center;padding:18px 24px}
+.cabinet:not(.playing) .stage-shell{display:none}
+.cabinet.playing .selection-screen,.cabinet.playing>footer,.cabinet.playing>.top{display:none}
+.cabinet.playing{width:min(100%,calc((100dvh - 112px)*1.77778 + 18px));max-width:1700px;min-width:0;height:100dvh;min-height:0;padding:0 8px;justify-content:center;overflow:hidden}
+.cabinet.playing .stage-shell{width:100%;min-width:0;max-width:100%;border:1px solid #35465f}
+.cabinet.playing .stage-top{padding:6px 10px}
+.cabinet.playing .battle-bar{padding:5px 9px;gap:7px;min-height:28px}
+.cabinet.playing .arena{height:auto;aspect-ratio:auto;max-height:none;overflow:visible;display:flex;flex-direction:column;position:relative}
+.arena:after{display:none}
+.playfield{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16 / 9;flex:none;background:#1b2535}
+.playfield #game{display:block;width:100%;height:100%;image-rendering:pixelated}
+.playfield:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#1018260b 3px,#1018260b 4px);z-index:1}
+.selection-screen{display:grid;gap:16px}
+.select-hero{text-align:center;padding:18px 10px 6px}
+.select-hero h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(26px,5vw,48px);margin:6px 0;text-shadow:3px 4px #050914;font-weight:900}
+.select-hero p{margin:0;color:#afbed4;font-size:14px}
+.selection-screen .roster{padding:17px;background:linear-gradient(145deg,#172236,#101725)}
+.selection-screen .cards{gap:12px}
+.selection-screen .portrait{aspect-ratio:1.04;max-height:200px;object-fit:contain}
+.selection-screen .char-caption{padding:12px}
+.selection-screen .char-caption b{font-size:21px}.selection-screen .char-caption small{font-size:13px}
+.select-options{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#111a2a;border:1px solid #46556e;padding:14px 16px}
+.chosen{display:grid;gap:3px;min-width:130px;flex:1}
+.chosen small,.chosen span{font-size:12px;color:#aebbd1}.chosen b{font-size:20px;color:#ffce82}
+.select-settings{display:flex;gap:13px;align-items:center}
+.select-level{font-size:12px;color:#b7c5db;display:flex;gap:6px;align-items:center}
+.select-level select{background:#151f31;color:#eee;border:1px solid #50617c;padding:6px}
+.select-actions{display:flex;align-items:center;gap:10px}
+.select-actions .secondary{margin:0;white-space:nowrap;min-height:42px}
+.select-actions .primary{white-space:nowrap;min-width:135px}
+.select-hint{margin:2px 0 7px;font-size:11px;color:#aab5c9;text-align:center}
+.touch-deck{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 12px 8px;background:linear-gradient(0deg,#131d30,#1d293f);border-top:1px solid #53617a;z-index:4;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.pad-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-width:0}
+.control{min-height:56px;min-width:0;border:2px solid #6a7e9a;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:1px;justify-content:center;align-items:center;box-shadow:0 3px #070e1a;touch-action:none;-webkit-user-select:none;user-select:none}
+.control span{font-size:12px;line-height:1.1;font-weight:800;color:#e0ecff;white-space:normal;word-break:keep-all;text-align:center;margin:0}
+.control .pad-symbol{font-size:20px;line-height:1;font-weight:900}
+.control small{font:800 9px ui-monospace,monospace;color:#a6b7cf}
+.control.move{background:#243248}.control.guard{background:#273e4b}.control.attack{background:#493041;border-color:#d59261}.control.special{background:#173d46;border-color:#65bdc3}
+.control.attack .pad-symbol{color:#ffd9a3}.control.special span{color:#bff8f0}.control.active{background:#bdd6ea;border-color:#fff;box-shadow:0 0 12px #b3e9ff88}
+.control.active span,.control.active small{color:#17283c!important}
+.game-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:178px}
+.game-tool{padding:6px 9px;background:#26364b;color:#e9eff9;border:1px solid #7a8da9;border-radius:5px;font-size:12px;font-weight:700;min-height:34px;touch-action:manipulation;white-space:nowrap}
+.game-tool:hover{border-color:#aaf3ef}
+.cabinet[data-mode="story"] .touch-deck .control,.cabinet[data-mode="result"] .touch-deck .control,.cabinet[data-mode="paused"] .touch-deck .control{opacity:.26;pointer-events:none}
+.help-modal{position:fixed;z-index:100;inset:0;background:#050914db;display:grid;place-items:center;padding:14px;overflow:auto;touch-action:pan-y}
+.help-modal[hidden]{display:none!important}
+.help-sheet{width:min(760px,100%);max-height:90dvh;overflow:auto;background:#151f33;border:1px solid #788eac;box-shadow:0 12px 45px #0009;border-radius:10px;padding:18px;color:#e8edf5;touch-action:pan-y}
+.help-sheet>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.help-sheet h2{margin:0;font-size:19px}.help-sheet h3{font-size:14px;margin:8px 0;color:#efcd8f}.help-sheet .secondary{margin:0;padding:7px 12px}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.help-row{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;border-top:1px solid #35445f;padding:8px 0;font-size:13px}
+.help-row kbd{display:block;padding:5px 4px;background:#233753;border:1px solid #516581;text-align:center;color:#b9e8ef;border-radius:4px;font:bold 12px ui-monospace,monospace}
+.help-ability-info .ability small{font-size:13px}.help-ability-info .ability b{font-size:15px}.help-tip{font-size:13px;line-height:1.55;color:#c2d1e5;margin:8px 0}.help-bottom{border-top:1px solid #3c4c65;padding-top:12px;margin-bottom:0}
+@media(max-width:760px){
+ .cabinet:not(.playing){padding:12px;justify-content:flex-start}
+ .select-hero{padding-top:8px}.select-hero p{font-size:12px}
+ .selection-screen{gap:10px}.selection-screen .roster{padding:10px}.selection-screen .cards{gap:6px}
+ .selection-screen .char-caption{padding:7px 5px}.selection-screen .char-caption b{font-size:16px}.selection-screen .char-caption small{font-size:9px}
+ .select-options{padding:10px;gap:10px}.select-settings{flex:1;justify-content:flex-end;gap:8px}.select-actions{width:100%;justify-content:stretch}.select-actions button{flex:1}
+ .cabinet.playing{width:100%;height:100dvh;padding:0;justify-content:flex-start}
+ .cabinet.playing .stage-shell{border:0;width:100%;height:auto}
+ .cabinet.playing .stage-top{height:30px}
+ .touch-deck{grid-template-columns:1fr 1fr;gap:7px;padding:12px 10px max(12px,env(safe-area-inset-bottom))}
+ .movement-pad,.attack-pad{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .movement-pad{grid-template-areas:"jump guard" "left right"}
+ .movement-pad [data-key="a"]{grid-area:left}.movement-pad [data-key="w"]{grid-area:jump}.movement-pad [data-key="d"]{grid-area:right}.movement-pad [data-key="s"]{grid-area:guard}
+ .game-tools{grid-column:1/-1;grid-row:2;max-width:none;justify-content:center}
+ .control{min-height:66px;padding:6px;gap:4px}
+ .control .pad-symbol{font-size:25px}.control span{font-size:13px}.control small{font-size:10px}
+ .cabinet.playing .battle-bar{min-height:42px}
+ .help-grid{grid-template-columns:1fr}.help-sheet{padding:12px;max-height:94dvh}.help-sheet h2{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ .cabinet.playing{width:100vw;height:100dvh;max-width:none;padding:0;justify-content:center}
+ .cabinet.playing .stage-shell{height:100%;border:0;display:flex;flex-direction:column;justify-content:center;position:relative}
+ .cabinet.playing .stage-top{display:none}.cabinet.playing .battle-bar{display:none}
+ .cabinet.playing .arena{height:100%;width:100%;display:flex;justify-content:center;align-items:center;position:relative;background:#0c1422}
+ .cabinet.playing .playfield{width:min(100%,calc(100dvh * 1.77778));height:auto;max-height:100%;aspect-ratio:16 / 9}
+ .touch-deck{position:absolute;bottom:max(9px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));background:none;border:0;padding:0;grid-template-columns:minmax(112px,20%) 1fr minmax(112px,22%);gap:6px;pointer-events:none;align-items:end;z-index:4}
+ .pad-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;pointer-events:none}
+ .control{min-height:clamp(43px,13dvh,67px);border-radius:9px;opacity:.88;pointer-events:auto;box-shadow:0 2px #071228cd;background:#1e324bdb}
+ .control.attack{background:#50343cdd}.control.special{background:#1b4b53e0}.control.active{opacity:1}
+ .control .pad-symbol{font-size:19px}.control span{font-size:12px}.control small{font-size:8px}
+ .game-tools{grid-column:auto;grid-row:auto;max-width:none;align-self:end;display:flex;gap:5px;justify-content:center;pointer-events:none}
+ .game-tool{pointer-events:auto;background:#19283bdf;padding:5px 7px;font-size:10px;min-height:28px}
+ .story-panel{z-index:6;bottom:4%;min-height:85px}.cabinet[data-mode="story"] .touch-deck{visibility:hidden}
+ .cabinet[data-mode="paused"] .touch-deck,.cabinet[data-mode="result"] .touch-deck{visibility:hidden}
+ .playfield .stage-label{display:none}
+ .help-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px) and (orientation:portrait){.control{min-height:61px}.touch-deck{gap:5px;padding:9px 7px}.pad-group{gap:5px}.select-options{gap:6px}.chosen{min-width:108px}}
+
+/* Overlaid virtual controller: the stage, not an external control bar, is the play screen. */
+.cabinet.playing{width:min(100%,calc((100dvh - 69px)*1.77778 + 18px))}
+.cabinet.playing .arena{position:relative;overflow:hidden}
+.cabinet.playing .touch-deck{position:absolute;z-index:4;left:12px;right:12px;bottom:10px;padding:0;display:grid;grid-template-columns:minmax(0,29%) 1fr minmax(0,32%);gap:12px;align-items:end;background:none;border:0;pointer-events:none}
+.cabinet.playing .pad-group{pointer-events:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cabinet.playing .control{pointer-events:auto;min-height:56px;background:#23354bbd;border-color:#b5c4da8f;color:#f1f8ff;box-shadow:0 3px 6px #111a2b55;opacity:.83}
+.cabinet.playing .control.guard{background:#263b4dca}
+.cabinet.playing .control.attack{background:#513540c7;border-color:#f6b27da8}
+.cabinet.playing .control.special{background:#1b4e57c7;border-color:#8fdfdbb0}
+.cabinet.playing .control.active{background:#c9efff;opacity:1;border-color:#fff}
+.cabinet.playing .game-tools{pointer-events:none;max-width:none;gap:5px}
+.cabinet.playing .game-tool{pointer-events:auto;background:#1c2d43cf;border-color:#97aac4aa}
+.cabinet.playing .stage-label{display:none}
+.cabinet[data-mode="story"] .touch-deck,.cabinet[data-mode="paused"] .touch-deck,.cabinet[data-mode="result"] .touch-deck{display:none!important;pointer-events:none}
+.cabinet:not(.playing) #pause{display:none}
+@media(max-width:760px) and (orientation:portrait){
+ .cabinet.playing{width:100%;height:100dvh;padding:0;justify-content:center}
+ .cabinet.playing .stage-shell{height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+ .cabinet.playing .arena{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#29374f 0%,#101a2b 63%,#09111d)}
+ .cabinet.playing .playfield{width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-13dvh)}
+ .cabinet.playing .story-panel{bottom:3%}
+ .cabinet.playing .touch-deck{left:10px;right:10px;bottom:max(24px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,44%) minmax(0,44%);justify-content:space-between;gap:8px}
+ .cabinet.playing .pad-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cabinet.playing .movement-pad{grid-template-areas:"jump guard" "left right"}
+ .cabinet.playing .game-tools{grid-column:1/-1;grid-row:2;justify-self:center;flex-direction:row;max-width:none;gap:7px}
+ .cabinet.playing .control{min-height:clamp(57px,9dvh,80px);font-size:14px;opacity:.94}
+ .cabinet.playing .control .pad-symbol{font-size:27px}
+ .cabinet.playing .control span{font-size:14px}
+ .cabinet.playing .control small{font-size:11px}
+ .cabinet.playing .game-tool{min-height:42px;font-size:13px}
+ .cabinet[data-mode="story"] .playfield,.cabinet[data-mode="paused"] .playfield,.cabinet[data-mode="result"] .playfield{transform:none}
+ .cabinet[data-mode="story"] .stage-top,.cabinet[data-mode="paused"] .stage-top,.cabinet[data-mode="result"] .stage-top{margin-top:0}
+}
+@media(orientation:landscape) and (max-height:610px){
+ .cabinet.playing{width:100vw;height:100dvh;padding:0}
+ .cabinet.playing .touch-deck{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));grid-template-columns:minmax(120px,20%) 1fr minmax(120px,22%);gap:6px}
+ .cabinet.playing .pad-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .cabinet.playing .control{min-height:clamp(44px,13dvh,68px);opacity:.84}
+ .cabinet.playing .control span{font-size:12px}
+ .cabinet.playing .control .pad-symbol{font-size:20px}
+ .cabinet.playing .game-tools{grid-column:auto;grid-row:auto}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:640px){
+ .cabinet.playing .playfield{transform:translateY(-11dvh)}
+ .cabinet.playing .touch-deck{bottom:10px}
+ .cabinet.playing .control{min-height:54px}
+ .cabinet.playing .game-tool{min-height:35px}
+}
+
+.cabinet.playing .control.guard .pad-symbol,.cabinet.playing .control.attack .pad-symbol{font-size:clamp(12px,2vw,19px);white-space:nowrap}
+.help-row{grid-template-columns:94px 1fr}
+@media(orientation:landscape) and (max-height:610px){.cabinet.playing .control.guard .pad-symbol,.cabinet.playing .control.attack .pad-symbol{font-size:12px}}
+@media(max-width:760px) and (orientation:portrait){.cabinet.playing .control.guard .pad-symbol,.cabinet.playing .control.attack .pad-symbol{font-size:14px}}
+
+/* Custom controller, combat cues and clear sequence */
+.settings-sheet{width:min(820px,100%);max-height:94dvh}.settings-tabs{display:flex;gap:8px;margin-bottom:12px}.settings-tabs button{flex:1;margin:0;min-height:38px}.settings-tabs button.current{background:#31475e;border-color:#99e7e8;color:#bffbfa}
+.settings-keygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.key-setting{background:#1d2b41;border:1px solid #465976;padding:9px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px}.key-setting button{min-width:54px;min-height:34px;color:#aaf8f1;background:#122536;border:1px solid #729ba8;font-weight:800}.key-setting button.listening{border-color:#ffd58a;color:#ffd58a;animation:pulseKey .8s infinite alternate}@keyframes pulseKey{to{background:#64472c}}
+.settings-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;border-top:1px solid #3d4c66;padding-top:12px;flex-wrap:wrap}.settings-footer .primary{min-width:120px;font-size:14px}.settings-footer .secondary{min-height:35px}.settings-msg{min-height:18px;font-size:12px;color:#ffdd9e;margin:8px 0}
+.layout-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:9px 0}.layout-toolbar select{background:#203049;color:#fff;border:1px solid #8295b1;padding:6px}.layout-toolbar label{font-size:12px;display:flex;gap:6px;align-items:center}.layout-toolbar input{width:120px;accent-color:#86e4df}.layout-preview{position:relative;aspect-ratio:16/9;overflow:hidden;margin:auto;max-width:570px;background:#202b40;border:1px solid #8193b1;touch-action:none;user-select:none}.layout-preview.mobile{aspect-ratio:20/9}.layout-preview canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}.layout-preview:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px dashed #bed1e94d}.layout-preview .edit-control{position:absolute;transform:translate(-50%,-50%);padding:2px;min-height:0;border:1px solid #a7c5dc;background:#24374fce;color:white;border-radius:5px;touch-action:none;font-size:clamp(9px,1.7vw,13px);font-weight:800;white-space:nowrap;cursor:grab;z-index:1}.layout-preview .edit-control[data-layout-action="j"],.layout-preview .edit-control[data-layout-action="k"]{background:#663e4acb;border-color:#f2be88}.layout-preview .edit-control[data-layout-action="l"],.layout-preview .edit-control[data-layout-action="u"]{background:#1c535ccf;border-color:#8cf2de}.layout-preview .edit-control.dragging{border:2px solid #ffe4a2;z-index:3;cursor:grabbing}.layout-preview .edit-control[data-layout-action="i"]{background:#61513c;border-color:#eacf92}.preview-tools{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:#1b2b42de;border:1px solid #8295ad;font-size:10px;padding:3px 7px;pointer-events:none;white-space:nowrap}
+.cabinet.playing .touch-deck.custom-layout{position:absolute;inset:0!important;display:block;padding:0;pointer-events:none;background:none;border:0}.cabinet.playing .touch-deck.custom-layout .pad-group{display:contents}.cabinet.playing .touch-deck.custom-layout .control{position:absolute;transform:translate(-50%,-50%);min-width:0;min-height:0;pointer-events:auto;touch-action:none;padding:2px;gap:1px}.cabinet.playing .touch-deck.custom-layout .game-tools{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:36%;display:flex;flex-wrap:nowrap;gap:4px;pointer-events:none}.cabinet.playing .touch-deck.custom-layout .game-tool{pointer-events:auto;white-space:nowrap}.cabinet[data-mode="clear"] .touch-deck{display:none!important;pointer-events:none}
+.skill-banner{position:absolute;z-index:3;left:50%;top:26%;transform:translateX(-50%);padding:6px 24px 8px;background:linear-gradient(90deg,transparent,#121a2de8 13%,#121a2de8 87%,transparent);border-block:1px solid var(--skill-color,#98ebf5);text-align:center;pointer-events:none;opacity:0;min-width:min(230px,80%);white-space:nowrap}.skill-banner small{display:block;font-size:10px;letter-spacing:.13em;color:var(--skill-color,#98ebf5);font-weight:800}.skill-banner b{display:block;font-size:clamp(17px,3.3vw,34px);color:#fff;text-shadow:2px 2px #0c1020;line-height:1.1}.skill-banner.show{animation:skillReveal 1.25s ease-out both}@keyframes skillReveal{0%{opacity:0;transform:translateX(-50%) scaleX(.65)}10%,72%{opacity:1;transform:translateX(-50%) scaleX(1)}100%{opacity:0;transform:translate(-50%,-10px) scaleX(.98)}}
+.enemy-cue{position:absolute;z-index:2;left:50%;top:17%;transform:translateX(-50%);width:min(285px,60%);background:#1c1728df;border:1px solid var(--cue,#ffa6ae);padding:5px 10px;text-align:center;pointer-events:none}.enemy-cue[hidden]{display:none}.enemy-cue b{font-size:clamp(11px,1.8vw,16px);color:var(--cue,#ffa6ae)}.enemy-cue small{display:block;color:#f1e7df;font-size:10px}
+.clear-scene{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-content:center;text-align:center;background:linear-gradient(90deg,#14122433,#332b1f44,#14122433);overflow:hidden}.clear-scene[hidden]{display:none}.clear-scene .clear-band{padding:20px 40px;border-block:2px solid #f6d599;background:linear-gradient(90deg,transparent,#151a2be8 12%,#151a2be8 88%,transparent);animation:clearBand .35s ease-out both}.clear-scene strong{display:block;color:#fff0b2;font:900 clamp(38px,8vw,88px)/1.15 ui-monospace,monospace;letter-spacing:-.055em;text-shadow:3px 4px #a77d46,6px 7px #21192b}.clear-scene span{display:block;font-size:clamp(13px,2vw,22px);color:#ffebc6;font-weight:800;letter-spacing:.14em;margin-top:8px}@keyframes clearBand{from{opacity:0;transform:scaleX(.3)}to{opacity:1;transform:scaleX(1)}}
+.rotate-screen{display:none;position:fixed;inset:0;z-index:1000;background:#0d1525;place-items:center;text-align:center;padding:28px}.rotate-phone{width:52px;height:85px;border:4px solid #9de3e6;border-radius:9px;margin:0 auto 34px;position:relative;transform:rotate(90deg);box-shadow:0 0 30px #7ce0ed33}.rotate-phone:after{content:"";position:absolute;bottom:5px;left:17px;width:10px;height:3px;background:#9de3e6}.rotate-screen h2{margin:0 0 12px;font-size:22px}.rotate-screen p{font-size:14px;color:#bacce3;line-height:1.7}
+@media(orientation:portrait) and (pointer:coarse){.rotate-screen{display:grid}body{overflow:hidden}.cabinet{visibility:hidden}}
+@media(orientation:landscape) and (max-height:610px){.settings-sheet{padding:10px;max-height:96dvh}.settings-sheet>header{margin-bottom:5px}.settings-tabs{margin-bottom:5px}.settings-keygrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.key-setting{padding:5px;font-size:12px}.layout-preview{max-width:min(590px,70vh*2)}.settings-footer{margin-top:7px;padding-top:6px}.settings-msg{margin:4px 0}.enemy-cue{top:20%;padding:2px 6px}.enemy-cue small{font-size:9px}.skill-banner{top:35%;padding:4px 16px}.clear-scene .clear-band{padding:12px 36px}.cabinet.playing .control small{font-size:9px}}
+@media(max-width:600px){.settings-keygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.skill-banner.show,.clear-scene .clear-band{animation-duration:.6s}.key-setting button.listening{animation:none}}
+
+.layout-preview .edit-control{font-size:clamp(8px,1.4vw,10px)}
+.cabinet[data-mode="paused"] .overlay-box,.cabinet[data-mode="result"] .overlay-box{margin-top:5%}
+.cabinet[data-mode="paused"] .overlay-box .secondary,.cabinet[data-mode="result"] .overlay-box .secondary{display:inline-block;margin:9px 3px 0;min-height:33px}
+.cabinet[data-mode="paused"] .overlay-box .primary,.cabinet[data-mode="result"] .overlay-box .primary{display:block;margin-inline:auto}
+@media(orientation:landscape) and (max-height:610px){.cabinet[data-mode="paused"] .overlay-box,.cabinet[data-mode="result"] .overlay-box{margin-top:9%;padding:10px 16px}.cabinet.playing .touch-deck.custom-layout .game-tools{max-width:none}.cabinet.playing .touch-deck.custom-layout .control{border-width:1px}.cabinet.playing .touch-deck.custom-layout .control .pad-symbol{font-size:clamp(10px,1.7vw,16px)}.cabinet.playing .touch-deck.custom-layout .control .pad-symbol:is(.move .pad-symbol){font-size:20px}}
+
+/* Story scenes use the full artwork without combat UI. */
+.cabinet[data-mode="story"] .hud,
+.cabinet[data-mode="story"] .combo,
+.cabinet[data-mode="story"] .callout,
+.cabinet[data-mode="story"] .skill-banner,
+.cabinet[data-mode="story"] .enemy-cue{display:none!important}
+.cabinet[data-mode="story"][data-k-event="revive"] .skill-banner.show,.cabinet[data-mode="story"][data-k-event="blast"] .skill-banner.show,.cabinet[data-mode="story"][data-k-event="special"] .skill-banner.show{display:flex!important;pointer-events:none}
+
+.forecast{top:29%;right:3%;z-index:3;max-width:46%;padding:9px 14px;background:#102b24f2;border:2px solid #9be5b0;border-left:5px solid #9be5b0;border-radius:4px;color:#d0ffdf;font-size:clamp(17px,2.4vw,27px);line-height:1.3;font-weight:900;text-align:left;white-space:pre-line;box-shadow:0 4px 15px #0b172999;text-shadow:1px 2px #12332b}
+@media(orientation:landscape) and (max-height:610px){.forecast{right:2%;top:30%;font-size:clamp(15px,2vw,21px);padding:5px 8px;max-width:49%}}
+
+/* Dedicated title screen and checkpoint navigation */
+.cabinet .menu-screen[hidden],.cabinet .quit-screen[hidden],.cabinet .selection-screen[hidden]{display:none!important}
+.cabinet.playing .menu-screen,.cabinet.playing .quit-screen{display:none!important}
+.menu-screen{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);border:1px solid #586d8b;background:#131d2e;box-shadow:0 18px 60px #0008;overflow:hidden;min-height:440px}
+.menu-art{position:relative;min-width:0;min-height:100%;overflow:hidden;isolation:isolate;background:#253448}
+.menu-art canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;z-index:-2}
+.menu-art:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10182bbb 0%,#10182b18 52%,#10182b8a 100%);}
+.menu-title{position:absolute;top:9%;left:7%;right:7%;text-align:center}.menu-title h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:900;font-size:clamp(40px,6.1vw,70px);letter-spacing:-.095em;line-height:1.1;margin:0 0 10px;color:#fff1cd;text-shadow:4px 4px #14192b,6px 7px #996442;transform:skew(-5deg)}.menu-title p{margin:0;color:#e9f1f8;font-weight:800;font-size:clamp(13px,2vw,20px);letter-spacing:.11em;text-shadow:2px 2px #182033}.menu-title small{display:block;font:800 12px ui-monospace,monospace;color:#f0c583;letter-spacing:.18em;margin-top:9px}
+.menu-body{padding:27px 24px;display:grid;align-content:center;gap:12px;background:linear-gradient(135deg,#24354b,#111a29 74%);min-width:0}
+.menu-body h2{font-size:17px;margin:0 0 4px;color:#dce7f4}
+.menu-difficulty{border:1px solid #5b6c87;background:#121b2a;padding:12px;display:grid;gap:7px}.menu-difficulty label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800;color:#ecddae;gap:10px}.menu-difficulty select{background:#25334a;border:1px solid #7587a1;padding:7px 10px;color:#fff;max-width:50%;font:bold 13px ui-monospace,monospace}
+.menu-action{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;border:1px solid #6f839d;background:#23354c;color:#f5f9ff;font-weight:800;font-size:16px;min-height:48px;text-align:left;box-shadow:0 3px #0c1422}
+.menu-action.primary{background:linear-gradient(#ffdc91,#f7b564);border-color:#ffe0a0;color:#1a2633;clip-path:none}.menu-action:not(:disabled):hover{border-color:#a5f3eb;background:#3c5571}.menu-action.primary:hover{background:#fff0cb}
+.menu-action:disabled{opacity:.42;box-shadow:none}.menu-action span{font:800 12px ui-monospace,monospace;margin-left:auto}.save-info{font-size:11px;color:#aac9d9;line-height:1.5;min-height:32px;margin:-5px 0 0}.menu-aux{display:flex;gap:8px;flex-wrap:wrap}.menu-aux button{flex:1;margin:0;min-height:35px}
+.select-notice{color:#f0d4a3;font-size:12px;margin:0;line-height:1.65;text-align:center}
+.quit-screen{min-height:calc(70dvh - 60px);padding:25px;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#24374f,#101827 66%);border:1px solid #4a5b75;gap:14px}.quit-screen h1{margin:0;font-size:clamp(24px,4vw,36px);color:#e7edf6}.quit-screen p{font-size:14px;color:#bacbe1;margin:0;line-height:1.7}.quit-screen .primary{margin:10px auto 0}
+.cabinet[data-mode="result"] .overlay-box .secondary,.cabinet[data-mode="paused"] .overlay-box .secondary{font-size:11px;padding:8px 10px;min-height:32px}
+@media(orientation:landscape) and (max-height:610px){.cabinet:not(.playing){padding:7px 11px;min-height:100dvh;justify-content:flex-start}.cabinet:not(.playing)>.top{margin-bottom:6px}.cabinet:not(.playing) footer{padding-top:5px}.menu-screen{min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(215px,.85fr);min-height:calc(100dvh - 75px)}.menu-body{padding:10px 13px;gap:6px}.menu-body h2{font-size:13px;margin-bottom:0}.menu-difficulty{padding:6px 8px}.menu-difficulty label{font-size:12px}.menu-difficulty select{padding:4px 7px;font-size:12px}.menu-action{min-height:35px;padding:7px 10px;font-size:13px}.save-info{font-size:10px;min-height:17px;margin:0}.menu-aux button{min-height:29px;padding:5px}.menu-title h1{font-size:clamp(30px,5.3vw,50px)}.menu-title p{font-size:13px}.menu-title small{font-size:10px}.menu-title{top:6%}.quit-screen{min-height:calc(100dvh - 75px)}.cabinet[data-mode="paused"] .overlay-box,.cabinet[data-mode="result"] .overlay-box{margin-top:6%}.cabinet[data-mode="paused"] .overlay-box .secondary,.cabinet[data-mode="result"] .overlay-box .secondary{font-size:10px;padding:6px 8px;margin:6px 2px 0}}
+@media(max-width:600px) and (orientation:portrait){.menu-screen{grid-template-columns:1fr;min-height:0}.menu-art{min-height:230px}.menu-body{padding:15px;gap:9px}.menu-title h1{font-size:44px}.menu-title p{font-size:14px}}
+
+.menu-season2{border-color:#7a9fa9!important;background:#213b47!important}.menu-season2:disabled{opacity:.48}
+.char-card.captive{opacity:.4!important;cursor:not-allowed}.char-card.captive .char-caption small{color:#f2bfbd}
+.control.awaken{border-color:#eacf92;background:#61513cbf!important}.control.awaken:disabled{opacity:.45!important;pointer-events:none!important}.control.awaken:not(:disabled){box-shadow:0 0 12px #ffd58a50,0 3px #070e1a}
+.ability[hidden]{display:none!important}.third-ability{border-color:#b6a06a}.third-ability .key{color:#ffe5ad;background:#483d2e;border-color:#d3b97b}
+.cosmic-panel{position:absolute;z-index:6;left:50%;bottom:6%;transform:translateX(-50%);width:min(600px,90%);text-align:center;padding:13px 20px;background:#141d2eea;border:1px solid #efcf95;box-shadow:0 0 30px #f6d9a333}.cosmic-panel[hidden]{display:none!important}.cosmic-panel h2{font-size:clamp(18px,3.5vw,32px);color:#fff0bf;margin:0 0 8px}.cosmic-panel p{font-size:clamp(12px,1.7vw,16px);margin:0 0 11px}.cosmic-panel button{min-height:42px}.cabinet[data-mode="awakening"] .hud,.cabinet[data-mode="awakening"] .touch-deck,.cabinet[data-mode="awakening"] .enemy-cue,.cabinet[data-mode="awakening"] .forecast,.cabinet[data-mode="awakening"] .combo{display:none!important}
+@media(orientation:landscape) and (max-height:610px){.menu-body{gap:4px;padding:8px 12px}.menu-action{min-height:32px;padding:5px 10px}.cosmic-panel{padding:8px 14px;bottom:4%}.cosmic-panel h2{font-size:18px}.cosmic-panel button{min-height:35px}}
+
+@media(orientation:landscape) and (max-height:610px){.menu-screen{min-height:0;overflow:visible}.menu-body{align-content:start;gap:4px}.menu-action{min-height:32px}.cabinet:not(.playing){height:auto;overflow-y:auto}}
+/* Keep fast taps on this full-screen game from becoming browser zoom gestures. */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cabinet.playing .arena,.cabinet.playing .touch-deck,.cabinet.playing .control,.layout-preview,.edit-control{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<main class="cabinet">
+<header class="top"><div class="wordmark"><span class="logo-mark">一番好き</span><div><b>新 宇 宙 編</b><span>PIXEL FIGHTERS</span></div></div><div class="top-right"><span class="edition">ARCADE / 1 PLAYER</span><button id="mute" class="iconbtn" title="サウンド切替" aria-label="サウンド切替">♪ ON</button><button id="pause" class="iconbtn" aria-label="一時停止">Ⅱ</button></div></header>
+<section class="stage-shell">
+<div class="stage-top"><span><i class="live-dot"></i> STAGE 01 <strong id="stageName">とある高専・校庭</strong></span><span id="phaseLabel">BARUGUNO / PHASE 1</span></div>
+<div class="arena" id="arena"><div class="playfield" id="playfield">
+<canvas id="game" width="480" height="270" aria-label="対戦ステージ"></canvas>
+<div class="hud"><div class="side playerhud"><div class="fighter-name"><span class="tag">1P</span><b id="pname">高瀬</b><span id="phptext">100 / 100</span></div><div class="hp"><div id="phealth"></div></div><div class="energy"><div id="penergy"></div></div><div class="smallhud"><span id="pstatus">READY</span><span>SP <b id="spnum">100</b></span></div></div><div class="clock"><span>TIME</span><b id="timer">120</b><small id="round">第1幕</small></div><div class="side bosshud"><div class="fighter-name"><span id="bhptext">185 / 185</span><b id="bossName">バルグーノ</b><span class="tag">CPU</span></div><div class="hp"><div id="bhealth"></div></div><div class="smallhud"><span id="bossAbilities">崩壊 / 転移 / 拘束</span><span id="bstatus">READY</span></div></div></div>
+<div class="combo" id="combo"></div><div class="callout" id="callout"></div><div id="overlay" class="overlay"><div class="overlay-box"><div class="overline">NEW UNIVERSE / BOSS BATTLE</div><h1 id="overlayTitle">この場所を、守れ。</h1><p id="overlayDesc">4人の能力を駆使し、バルグーノを倒せ。</p><div id="overlayStats"></div><button id="start" class="primary">対戦開始 <span>▶</span></button><button id="return" class="secondary" hidden>キャラクター変更</button><button id="titleReturn" class="secondary" hidden>タイトルへ</button><button id="overlayHelp" class="secondary" hidden>？ ヘルプ</button><button id="overlaySettings" class="secondary" hidden>⚙ 設定</button></div></div>
+<div class="forecast" id="forecast" hidden></div>
+<div id="enemyCue" class="enemy-cue" hidden><b id="enemyCueName"></b><small id="enemyCueHint"></small></div>
+<div id="skillBanner" class="skill-banner"><small id="skillActor"></small><b id="skillBannerName"></b></div>
+<div id="clearScene" class="clear-scene" hidden><div class="clear-band"><strong id="clearTitle">K.O.</strong><span id="clearSubtitle">バルグーノ撃破</span></div></div>
+<div class="story-panel" id="storyPanel" hidden role="dialog" aria-label="ストーリー"><canvas class="story-face" id="storyFace" width="72" height="80" aria-hidden="true"></canvas><div class="story-content"><div class="story-chapter" id="storyChapter"></div><div class="story-speaker" id="storySpeaker"></div><div class="story-line" id="storyLine"></div><div class="story-actions"><button id="storyMenu" class="textbtn">タイトルへ</button><button id="storySkip" class="textbtn">シーンをスキップ</button><button id="storyNext" class="primary">次へ</button></div></div></div>
+<div id="cosmicPanel" class="cosmic-panel" hidden><h2 id="cosmicTitle">覚醒 ― それはない</h2><p id="cosmicText">宇宙の崩壊を、無かったことにする。</p><button id="cosmicTrigger" class="primary">『それはない』を発動</button><button id="cosmicMenu" class="secondary">タイトルへ</button></div><div class="stage-label"><span>CAMPUS</span><span>◆ NEW UNIVERSE</span></div>
+</div>
+<div class="touch-deck" id="touchDeck" aria-label="ゲーム操作">
+ <div class="movement-pad pad-group">
+  <button class="control move" data-key="a" aria-label="左移動"><span class="pad-symbol">←</span><small>A</small></button>
+  <button class="control move" data-key="w" aria-label="ジャンプ"><span class="pad-symbol">↑</span><small>SPACE</small></button>
+  <button class="control move" data-key="d" aria-label="右移動"><span class="pad-symbol">→</span><small>D</small></button>
+  <button class="control guard" data-key="s" aria-label="ガード"><span class="pad-symbol">ガード</span><small>G</small></button>
+ </div>
+ <div class="game-tools">
+  <button id="gameHelp" class="game-tool" aria-label="ヘルプ">？ ヘルプ</button>
+  <button id="gameSettings" class="game-tool" aria-label="設定">⚙ 設定</button><button id="gamePause" class="game-tool" aria-label="ポーズ">Ⅱ</button>
+  <button id="gameMute" class="game-tool" aria-label="サウンド切替">♪</button>
+  <button id="fullscreen" class="game-tool" aria-label="全画面" hidden>全画面</button>
+ </div>
+ <div class="attack-pad pad-group">
+  <button class="control attack" data-key="j" aria-label="弱攻撃"><span class="pad-symbol">弱攻撃</span><small>H</small></button>
+  <button class="control attack" data-key="k" aria-label="強攻撃"><span class="pad-symbol">強攻撃</span><small>J</small></button>
+  <button class="control special" data-key="l" aria-label="能力1"><span id="buttonSkill1">寝落ち</span><small>K</small></button>
+  <button class="control special" data-key="u" aria-label="能力2"><span id="buttonSkill2">一番好き</span><small id="buttonSkill2Key">L</small></button><button id="thirdButton" class="control special awaken" data-key="i" aria-label="能力3" hidden><span id="buttonSkill3">第3の能力</span><small>I</small></button>
+ </div>
+</div>
+</div>
+<div class="battle-bar"><div class="battle-state"><span id="stateDot"></span><b id="battleState">キャラクターを選択</b></div><div id="battleLog">高瀬「面倒くさいな」</div><button id="reset" class="textbtn" title="タイトルへ戻る">タイトルへ</button></div>
+</section>
+<section class="menu-screen" id="menuScreen" aria-label="タイトルメニュー">
+ <div class="menu-art"><canvas id="menuCanvas" width="480" height="270" aria-hidden="true"></canvas><div class="menu-title"><h1>一番好き</h1><p>－ 新宇宙編 －</p></div></div>
+ <div class="menu-body"><h2>メインメニュー</h2><div class="menu-difficulty"><label for="difficulty">難易度設定 <select id="difficulty"><option value="easy">EASY</option><option selected value="normal">NORMAL</option><option value="hard">HARD</option></select></label></div>
+ <button id="menuNew" class="menu-action primary">ゲーム開始<span>▶</span></button>
+ <button id="menuSeason2" class="menu-action menu-season2" disabled>第2期「もう一つの世界」<span id="season2Lock">LOCK</span></button><button id="menuSeason3" class="menu-action menu-season2" disabled>第3期「K」<span id="season3Lock">LOCK</span></button><button id="menuSeason4" class="menu-action menu-season2" disabled>第4期「修業」<span id="season4Lock">LOCK</span></button><button id="menuSeason5" class="menu-action menu-season2" disabled>第5期「覚醒」<span id="season5Lock">LOCK</span></button><button id="menuContinue" class="menu-action" disabled>途中から始める<span>▶</span></button>
+ <p class="save-info" id="saveInfo">セーブデータがありません</p>
+ <button id="menuQuit" class="menu-action">ゲームを終わる<span>×</span></button>
+ <div class="menu-aux"><button id="menuSettings" class="secondary">⚙ 設定</button><button id="menuHelp" class="secondary">？ ヘルプ</button></div>
+ </div>
+</section>
+<section id="quitScreen" class="quit-screen" hidden aria-label="ゲーム終了"><h1>ゲームを終了しました</h1><p id="quitInfo">ブラウザーのタブを閉じて終了できます。</p><button class="primary" id="quitReturn">タイトルに戻る</button></section>
+<section id="selectionScreen" class="selection-screen" aria-label="キャラクター選択" hidden>
+ <div class="select-hero"><div class="overline">新宇宙編 / CHARACTER SELECT</div><h1 id="selectHeading">この場所を、守れ。</h1><p id="selectSub">戦うキャラクターを選んで、バルグーノに挑もう。</p></div>
+ <div class="roster"><div class="section-heading"><h2>キャラクター選択</h2><span>SELECT YOUR FIGHTER</span></div><div class="cards" id="cards"></div></div>
+ <div class="select-options">
+  <div class="chosen"><small>選択中</small><b id="selectName">高瀬 陽太</b><span id="selectRole">現象無効化</span></div>
+  <div class="select-settings"><label class="story-switch"><input type="checkbox" id="storyToggle" checked> ストーリー</label><span class="select-level" id="selectDifficulty">NORMAL</span></div>
+  <div class="select-actions"><button id="selectBack" class="secondary">タイトルへ</button><button id="selectSettings" class="secondary">⚙ 設定</button><button id="selectHelp" class="secondary">？ ヘルプ</button><button id="selectStart" class="primary">物語を始める ▶</button></div>
+ </div>
+ <p id="newGameNotice" class="select-notice" hidden>新しく開始すると、以前の途中データは上書きされます。</p><p class="select-hint">スマートフォンは横画面でプレイしてください。キー・ボタン配置は設定から変更できます。</p>
+</section>
+<div id="helpPanel" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+ <section class="help-sheet">
+  <header><h2 id="helpTitle">操作・能力ヘルプ</h2><button id="helpClose" class="secondary" aria-label="ヘルプを閉じる">閉じる ×</button></header>
+  <div class="help-grid">
+   <div class="help-control-info">
+    <h3>基本操作</h3>
+    <div class="help-row"><kbd data-help-key="a">← / A</kbd><span>左へ移動</span></div><div class="help-row"><kbd data-help-key="d">→ / D</kbd><span>右へ移動</span></div>
+    <div class="help-row"><kbd data-help-key="w">↑ / Space</kbd><span>ジャンプ。崩壊と泥沼を回避。</span></div><div class="help-row"><kbd data-help-key="s">ガード / G</kbd><span>ガード。通常攻撃のダメージを軽減。</span></div>
+    <div class="help-row"><kbd data-help-key="j">弱攻撃 / H</kbd><span>素早い弱攻撃。連続攻撃に。</span></div><div class="help-row"><kbd data-help-key="k">強攻撃 / J</kbd><span>威力が高い強攻撃。隙が大きい。</span></div>
+    <div class="help-row"><kbd data-help-key="p">Ⅱ / P</kbd><span>一時停止。ヘルプ表示中も停止。</span></div>
+   </div>
+   <div class="info help-ability-info">
+    <div class="section-heading"><h2 id="selectedName">高瀬 陽太</h2><span id="roleLabel">現象無効化</span></div><h3>固有能力</h3>
+    <div class="ability"><span class="key" data-help-key="l">K</span><div><b id="skill1">寝落ち</b><small id="desc1"></small></div><span class="cost" id="cost1">SP 25</span></div>
+    <div class="ability"><span class="key" data-help-key="u">L</span><div><b id="skill2">一番好き</b><small id="desc2"></small></div><span class="cost" id="cost2">SP 50</span></div>
+    <div id="skill3Info" class="ability third-ability" hidden><span class="key" data-help-key="i">I</span><div><b id="skill3">第3の能力</b><small id="desc3"></small></div><span class="cost" id="cost3"></span></div><p id="abilityTip" class="help-tip"></p>
+    <h3>バルグーノ対策</h3><p class="help-tip">通常攻撃は拳を引く、強打は拳を高く構える、拘束は紫の手、転移は紫の残像、崩壊は地面に手を伸ばす。予備動作を見て、ガード・移動・ジャンプで回避しよう。</p>
+   </div>
+  </div>
+  <p class="help-tip help-bottom">スマホは方向ボタンを押したまま、もう片方の指で攻撃・能力ボタンを押せます。SPは時間と攻撃で回復します。</p>
+ </section>
+</div>
+
+<div id="settingsPanel" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+<section class="help-sheet settings-sheet"><header><h2 id="settingsTitle">設定</h2><button id="settingsClose" class="secondary">閉じる ×</button></header>
+<div class="settings-tabs"><button class="secondary current" id="keysTab">キー設定</button><button class="secondary" id="layoutTab">ボタン配置</button></div>
+<div id="keysSettings"><p class="help-tip">変更したい操作を押してから、割り当てるキーを入力してください。</p><div id="keyGrid" class="settings-keygrid"></div></div>
+<div id="layoutSettings" hidden><div class="layout-toolbar"><label>対象画面 <select id="layoutProfile"><option value="desktop">PC</option><option value="mobile">スマホ・横画面</option></select></label><label>ボタンサイズ <input id="layoutSize" type="range" min="75" max="135" value="100"><output id="layoutSizeValue">100%</output></label></div><p class="help-tip">ボタンをドラッグして移動できます。PCとスマホの配置は別々に保存されます。</p><div class="layout-preview" id="layoutPreview"><canvas id="layoutCanvas" width="480" height="270"></canvas><div class="preview-tools">ヘルプ　設定　Ⅱ</div></div></div>
+<div id="settingsMsg" class="settings-msg" aria-live="polite"></div><div class="settings-footer"><button id="settingsDefaults" class="secondary">この項目を初期化</button><button id="settingsSave" class="primary">保存して閉じる</button></div>
+</section></div>
+<footer>一番好き －新宇宙編－ <span>原作準拠・オリジナル格闘アクション</span></footer>
+</main><div class="rotate-screen" role="status"><div><div class="rotate-phone"></div><h2>スマホを横にしてください</h2><p>このゲームは横画面専用です。<br>端末の画面回転ロックを解除して、<br>横向きでプレイしてください。</p></div></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),canvas=$("game"),ctx=canvas.getContext("2d");
+ctx.imageSmoothingEnabled=false;
+const W=480,H=270,FLOOR=229;
+const roster=[
+{id:"fighter1",name:"高瀬",full:"高瀬 陽太",role:"現象無効化",color:"#80d8e8",quote:"面倒くさいな",hp:100,speed:105,skills:[["寝落ち","眠っている間の次の現象を1回だけ消す。再入力で起きる。",25],["一番好き","次の敵の攻撃を、仲間と校庭を守るための好機へ変える。",50]]},
+{id:"fighter2",name:"上村",full:"上村",role:"逆境の拳",color:"#f3ac63",quote:"お前の相手は俺だ！",hp:115,speed:100,skills:[["かませ犬","体力が減るほど常時強化。発動で逆境の力をさらに引き出す。",30],["もう一度","KO時に一度だけ復活。復活直後は限界突破。","自動"]]},
+{id:"fighter3",name:"今村",full:"今村",role:"戦術・予測",color:"#a3e0a2",quote:"次の行動を読む",hp:92,speed:108,skills:[["一手先","次の技と狙いを実際に予知。回避後は反撃の好機。",25],["それ、借りるね","8秒間、相手の攻撃力を30%下げ、自分の攻撃力を30%上げる。効果中は再発動不可。",40]]},
+{id:"fighter4",name:"松浦",full:"松浦",role:"侵食・地形操作",color:"#b29af4",quote:"動きを止める！",hp:105,speed:98,skills:[["沈む","地面に触れ、敵の足元に泥沼を残す。地上にいるほど沈む。",30],["価値を奪う","接触した腕の価値を奪い、攻撃・能力を弱体化する。",45]]}
+];
+const bossDef={id:"boss",name:"バルグーノ",color:"#f47794",hp:185,speed:90};
+const memoryDef={id:"boss",sprite:"memory",kind:"memory",name:"追憶の能力者",color:"#d8b990",hp:165,speed:81};
+const spaceDef={id:"boss",sprite:"space",kind:"space",name:"空間系能力者",color:"#9b9cff",hp:180,speed:98};
+const kDef={id:"boss",sprite:"k",kind:"k",name:"K",color:"#e1bcff",hp:245,speed:93};
+const beansDef={id:"boss",sprite:"beans",kind:"beans",name:"ビーンズ師匠",color:"#a8d2af",hp:200,speed:79};
+const s5BossDef={...kDef,hp:285,speed:102};
+let season4Clear=false,season5Clear=false,s4MentorDown=false,s4KArrived=false,s5Restored=false,s5RestoreProgress=0;
+let campaign=1,season1Clear=false,season2Clear=false,season3Clear=false,cosmicTime=0,cosmicResolved=false,kRuin=false,kGone=false;
+const thirdSkills={fighter1:["それはない","嫌う事象を無かったことにする。第3期の対戦中は直前に受けたダメージと不利な効果を取り消す。",50],fighter2:["六本腕","8秒間、腕が6本になる。攻撃力35%増加、通常攻撃速度35%短縮。",45],fighter4:["開花","8秒間、花が咲く領域内の敵を減速・攻撃力弱体化。",45]};
+let helpResume=false;let selected=0,mode="select",prevMode="fight",p,b,keys={},pressed={},clock=120,fx=[],zones=[],dialogue=null,storyEnabled=true,shake=0,flash=0,phase=1,combo=0,lastHit=0,lastTime=0,lastFrame=0,serial=0,announceToken=0,muted=false,audioCtx,result="",time=0;
+let bestWins=0;try{bestWins=Number(localStorage.getItem("ichiban-fighters-wins")||0)}catch{}
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rgba=(hex,a)=>{let h=hex.slice(1);if(h.length!==6)return hex;return "rgba("+parseInt(h.slice(0,2),16)+","+parseInt(h.slice(2,4),16)+","+parseInt(h.slice(4,6),16)+","+a+")"};
+function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(c,points,col){c.fillStyle=col;let ymin=Math.floor(Math.min(...points.map(p=>p[1]))),ymax=Math.ceil(Math.max(...points.map(p=>p[1])));for(let y=ymin;y<ymax;y++){let xs=[];for(let i=0,j=points.length-1;i<points.length;j=i++){let a=points[i],b=points[j];if((a[1]<=y+.5&&b[1]>y+.5)||(b[1]<=y+.5&&a[1]>y+.5))xs.push(a[0]+(y+.5-a[1])*(b[0]-a[0])/(b[1]-a[1]))}xs.sort((a,b)=>a-b);for(let i=0;i<xs.length;i+=2){let l=Math.round(xs[i]),r=Math.round(xs[i+1]);if(r>l)c.fillRect(l,y,r-l,1)}}}
+function stripe(c,a,b,width,color){let dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,ox=-dy/n*width*.5,oy=dx/n*width*.5;poly(c,[[a[0]+ox,a[1]+oy],[b[0]+ox,b[1]+oy],[b[0]-ox,b[1]-oy],[a[0]-ox,a[1]-oy]],color)}
+function limb(c,a,mid,z,width,base,light,outline="#151827"){stripe(c,a,mid,width+2,outline);stripe(c,mid,z,width+2,outline);rect(c,mid[0]-width/2-1,mid[1]-width/2-1,width+2,width+2,outline);stripe(c,a,mid,width,base);stripe(c,mid,z,width,base);rect(c,mid[0]-width/2,mid[1]-width/2,width,width,base);stripe(c,[a[0]-1,a[1]-1],[mid[0]-1,mid[1]-1],2,light)}
+const P={
+fighter1:{coat:"#2b3448",coatHi:"#50576b",pants:"#252d3f",pantsHi:"#495366",hair:"#151c2a",hairHi:"#44465a",skin:"#dab39c",skinD:"#aa7c71",shoe:"#b9c5cb",h:1.06,w:1},
+fighter2:{coat:"#777b87",coatHi:"#adb1b5",pants:"#41414a",pantsHi:"#64646c",hair:"#c9b77c",hairHi:"#f5dfa1",skin:"#dbab86",skinD:"#9c6d57",shoe:"#d0c7af",h:.98,w:1.13},
+fighter3:{coat:"#c2c6c7",coatHi:"#e8e7da",pants:"#343f54",pantsHi:"#586479",hair:"#191e2a",hairHi:"#484856",skin:"#e3bd9d",skinD:"#af806b",shoe:"#353846",h:.98,w:.99},
+fighter4:{coat:"#252a34",coatHi:"#505965",pants:"#696e78",pantsHi:"#9299a0",hair:"#141923",hairHi:"#3c434d",skin:"#dcb3a5",skinD:"#a77c70",shoe:"#b8bbc7",h:.98,w:1.06},
+boss:{coat:"#272032",coatHi:"#514258",pants:"#24202e",pantsHi:"#44394f",hair:"#30283f",hairHi:"#74617f",skin:"#cbb3c5",skinD:"#947e9d",shoe:"#42334a",h:1.12,w:1.04}
+};
+P.memory={coat:"#76614e",coatHi:"#b69b70",pants:"#403b47",pantsHi:"#675a57",hair:"#c4bea9",hairHi:"#f0d9b0",skin:"#dac0aa",skinD:"#a38476",shoe:"#453e43",h:1.06,w:1};
+P.space={coat:"#24354f",coatHi:"#536d9a",pants:"#20263c",pantsHi:"#414d74",hair:"#293552",hairHi:"#657bab",skin:"#c8c3d8",skinD:"#89809e",shoe:"#435275",h:1.09,w:1.06};
+P.k={coat:"#171920",coatHi:"#373c49",pants:"#161920",pantsHi:"#343746",hair:"#14151c",hairHi:"#3d404d",skin:"#d5bea9",skinD:"#a18b88",shoe:"#34323b",h:1.11,w:1.02};
+P.beans={coat:"#405448",coatHi:"#75856e",pants:"#333b36",pantsHi:"#64705f",hair:"#534b43",hairHi:"#8a7f6d",skin:"#d8b99a",skinD:"#ac8876",shoe:"#3f3b36",h:1.18,w:1.16};
+function drawFighter(c,id,x,y,face=1,pose="idle",anim=0,scale=1){
+ const q=P[id],boss=["boss","memory","space","k","beans"].includes(id),fighter1=id==="fighter1",uem=id==="fighter2",fighter3=id==="fighter3",mat=id==="fighter4";
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(face*scale*q.w,scale*q.h);
+ let move=pose==="walk"?Math.sin(anim*17):0,dy=pose==="jump"?-3:pose==="guard"?5:pose==="hurt"?2:pose==="sleep"?6:Math.round(Math.sin(anim*5));let attack=pose==="jab"||pose==="heavy"||pose==="skill",reach=pose==="heavy"?23:pose==="skill"?20:15;
+ if(pose==="hurt")c.translate(-3,0);
+ if(pose==="prep-jab")dy=1;if(pose==="prep-heavy")dy=-4;if(pose==="prep-bind")dy=0;if(pose==="prep-teleport")dy=2;if(pose==="prep-collapse")dy=13;if(pose==="prep-memory")dy=-2;if(pose==="prep-distort")dy=4;
+ if(pose==="ko"){c.rotate(-Math.PI*.43);c.translate(0,7)}
+ // boots and articulated combat stance
+ const kn1=[-9-4*move,-21+Math.abs(move)*2],ft1=[-14+7*move,0],kn2=[11+4*move,-21],ft2=[16-8*move,0];if(pose==="jump"){ft1[1]=-8;ft2[1]=-3;kn2[1]=-24}
+ limb(c,[-6,-42+dy],kn1,[ft1[0],ft1[1]-4],11,q.pants,q.pantsHi);limb(c,[7,-42+dy],kn2,[ft2[0],ft2[1]-4],12,q.pants,q.pantsHi);
+ for(let f of [ft1,ft2]){poly(c,[[f[0]-7,f[1]-6],[f[0]+4,f[1]-6],[f[0]+9,f[1]-3],[f[0]+10,f[1]],[f[0]-8,f[1]]],"#111724");rect(c,f[0]-6,f[1]-4,13,3,q.shoe);rect(c,f[0]-7,f[1]-1,16,2,boss?"#13151f":"#e4e1d8");rect(c,f[0]+1,f[1]-5,3,1,"#dce3dc")}
+ if(mat||uem){rect(c,-14,-34,7,9,"#222733");rect(c,-13,-33,5,7,q.pantsHi);rect(c,-12,-31,4,1,q.pants);rect(c,10,-33,7,8,"#222733");rect(c,11,-32,5,6,q.pantsHi)}
+ if(boss){poly(c,[[-14,-70+dy],[11,-70+dy],[19,-29],[-1,-17],[-4,-37],[-21,-19],[-18,-47]],"#161624");poly(c,[[-12,-69+dy],[11,-67+dy],[16,-30],[-1,-21],[-4,-47],[-18,-23],[-16,-48]],q.coat);stripe(c,[-11,-57],[-16,-28],2,q.coatHi)}
+ let lean=attack?4:pose==="guard"?-2:0;let shY=-70+dy,waist=-42+dy;const sx=lean;
+ let rearA=[-12+sx,shY+4],rearM=[-20+sx,shY+14],rearF=[-9+sx,shY+20];
+ if(pose==="guard"){rearF=[6,shY+1];rearM=[-6,shY+11]}if(attack){rearF=[-6+sx,shY+17];rearM=[-18+sx,shY+18]}
+ let skinArm=uem||fighter3;
+ limb(c,rearA,rearM,rearF,skinArm?7:9,skinArm?q.skinD:q.coat,skinArm?q.skin:q.coatHi);rect(c,rearF[0]-4,rearF[1]-4,7,7,"#171927");rect(c,rearF[0]-3,rearF[1]-3,5,5,q.skinD);
+ // torso and specific clothes
+ poly(c,[[-14+sx,shY],[-8+sx,shY-5],[9+sx,shY-4],[16+sx,shY+3],[12+sx,waist],[-12+sx,waist+2],[-16+sx,shY+9]],"#111724");
+ poly(c,[[-12+sx,shY+1],[-7+sx,shY-3],[8+sx,shY-2],[14+sx,shY+4],[10+sx,waist-1],[-10+sx,waist],[-14+sx,shY+9]],q.coat);
+ poly(c,[[-12+sx,shY+2],[-8+sx,shY-2],[-4+sx,waist-3],[-10+sx,waist]],q.coatHi);
+ poly(c,[[6+sx,shY+8],[10+sx,waist-1],[-2+sx,waist-1],[5+sx,waist-8]],"#1d2630");
+ if(fighter1){poly(c,[[-6+sx,shY-4],[9+sx,shY-4],[6+sx,shY+7],[6+sx,waist-2],[-3+sx,waist],[-4+sx,shY+8]],"#d9dce0");poly(c,[[-7+sx,shY-4],[-1+sx,shY-7],[6+sx,shY-6],[11+sx,shY-1],[4+sx,shY+5],[-3+sx,shY+3]],"#faf6e5");stripe(c,[0+sx,shY+3],[1+sx,shY+12],1,"#9a9fa7");stripe(c,[4+sx,shY+3],[4+sx,shY+10],1,"#9a9fa7");rect(c,-4+sx,waist-5,10,3,"#a1aab6")}
+ if(uem){poly(c,[[-13+sx,shY],[-3+sx,shY+1],[3+sx,shY+6],[8+sx,shY-1],[14+sx,shY+5],[12+sx,shY+11],[-14+sx,shY+10]],q.coat);stripe(c,[-8+sx,shY+10],[3+sx,shY+12],2,"#50535f");stripe(c,[-7+sx,waist-6],[6+sx,waist-8],2,"#565865");stripe(c,[-7+sx,shY-2],[2+sx,shY+2],2,"#373c49")}
+ if(fighter3){poly(c,[[-8+sx,shY-3],[-1+sx,shY+6],[2+sx,shY-1],[6+sx,shY+5],[10+sx,shY-2]],"#f5f1e4");stripe(c,[2+sx,shY+5],[2+sx,waist-2],1,"#89949b");for(let i=0;i<4;i++)rect(c,2+sx,shY+9+i*4,1,1,"#596775");rect(c,6+sx,shY+9,5,6,"#98a0a8");rect(c,-11+sx,waist-1,21,3,"#141e29");rect(c,0+sx,waist-1,5,3,"#a0a2a4");rect(c,1+sx,waist,3,1,"#353b48")}
+ if(mat){rect(c,-6+sx,shY-6,13,5,"#171c25");stripe(c,[2+sx,shY-5],[2+sx,waist],1,"#a2a9a8");rect(c,2+sx,shY-1,2,4,"#d4d5ce");stripe(c,[-8+sx,waist-9],[-4+sx,waist-5],2,"#68717e");stripe(c,[8+sx,waist-9],[5+sx,waist-5],2,"#68717e")}
+ if(boss){poly(c,[[-8+sx,shY-4],[-1+sx,shY+9],[-5+sx,shY+16],[-13+sx,shY+4]],q.coatHi);poly(c,[[7+sx,shY-4],[3+sx,shY+10],[7+sx,shY+13],[13+sx,shY+2]],"#63506c");rect(c,-11+sx,waist-2,21,4,"#44364a");rect(c,1+sx,waist-3,5,5,"#aaa1aa")}
+ // neck
+ rect(c,-4+sx,shY-9,10,8,"#211e28");rect(c,-2+sx,shY-9,7,7,q.skinD);rect(c,2+sx,shY-9,4,5,q.skin);
+ // head: each hairstyle distinct
+ let hx=sx+2,hy=shY-24;
+ if(boss&&id!=="k"&&id!=="beans"){poly(c,[[hx-12,hy-7],[hx+7,hy-10],[hx+14,hy-3],[hx+13,hy+26],[hx+6,hy+24],[hx-8,hy+28],[hx-15,hy+13]],"#181626");poly(c,[[hx-11,hy-5],[hx+9,hy-7],[hx+11,hy+6],[hx+9,hy+25],[hx+3,hy+16],[hx-11,hy+25],[hx-13,hy+5]],q.hair);stripe(c,[hx-8,hy-4],[hx-9,hy+19],2,q.hairHi);stripe(c,[hx+8,hy-3],[hx+9,hy+19],2,q.hairHi)}
+ poly(c,[[hx-10,hy],[hx+4,hy-4],[hx+10,hy+1],[hx+11,hy+8],[hx+14,hy+11],[hx+11,hy+13],[hx+10,hy+19],[hx+5,hy+23],[hx-5,hy+20],[hx-10,hy+14]],"#181824");
+ poly(c,[[hx-8,hy+1],[hx+5,hy-2],[hx+9,hy+2],[hx+10,hy+9],[hx+12,hy+11],[hx+9,hy+12],[hx+8,hy+18],[hx+4,hy+21],[hx-4,hy+18],[hx-8,hy+13]],q.skin);
+ poly(c,[[hx-8,hy+3],[hx-4,hy+2],[hx-1,hy+14],[hx+8,hy+18],[hx+4,hy+21],[hx-4,hy+18],[hx-8,hy+13]],q.skinD);
+ rect(c,hx-9,hy+8,4,5,q.skin);rect(c,hx-8,hy+9,2,3,q.skinD);
+ rect(c,hx+3,hy+8,7,2,"#29222d");rect(c,hx+5,hy+10,4,2,"#f5e7d5");rect(c,hx+7,hy+10,2,2,boss?"#ef426d":"#313341");rect(c,hx+5,hy+16,4,1,"#815f64");
+ if(fighter1){poly(c,[[hx-13,hy+7],[hx-15,hy-2],[hx-11,hy-8],[hx-6,hy-7],[hx-4,hy-12],[hx+1,hy-9],[hx+6,hy-11],[hx+11,hy-6],[hx+15,hy-5],[hx+13,hy+3],[hx+8,hy+7],[hx+6,hy+2],[hx+2,hy+10],[hx-1,hy+4],[hx-5,hy+12],[hx-9,hy+5],[hx-11,hy+11]],q.hair);for(let i=0;i<6;i++)stripe(c,[hx-10+i*4,hy-5+((i%2)*-2)],[hx-12+i*4,hy+2+(i%3)],1,q.hairHi);rect(c,hx+4,hy+10,6,1,"#53434b")}
+ else if(uem){poly(c,[[hx-11,hy+8],[hx-13,hy-1],[hx-9,hy-8],[hx-7,hy-5],[hx-4,hy-10],[hx-1,hy-6],[hx+3,hy-11],[hx+5,hy-6],[hx+9,hy-9],[hx+10,hy-4],[hx+14,hy-5],[hx+12,hy+1],[hx+7,hy+3],[hx-3,hy+2],[hx-8,hy+9]],"#6b6254");poly(c,[[hx-11,hy-1],[hx-8,hy-6],[hx-6,hy-4],[hx-3,hy-8],[hx-1,hy-5],[hx+3,hy-9],[hx+5,hy-4],[hx+9,hy-7],[hx+10,hy-2],[hx+12,hy-2],[hx+7,hy+1],[hx-7,hy+2]],q.hair);for(let i=0;i<5;i++)stripe(c,[hx-8+i*4,hy-2],[hx-6+i*4,hy-6],1,q.hairHi);rect(c,hx-10,hy+3,3,4,"#9c8b65");rect(c,hx+2,hy+7,6,1,"#443444")}
+ else if(fighter3||mat){poly(c,[[hx-13,hy+2],[hx-11,hy-5],[hx-5,hy-9],[hx+4,hy-10],[hx+10,hy-6],[hx+14,hy],[hx+13,hy+(mat?12:7)],[hx+7,hy+(mat?13:5)],[hx+1,hy+(mat?12:7)],[hx-5,hy+(mat?13:6)],[hx-11,hy+10]],q.hair);for(let i=0;i<7;i++){let a=hx-10+i*3;stripe(c,[a,hy-5+Math.abs(i-3)],[a+1,hy+(mat?9:3)],1,q.hairHi)}if(fighter3){rect(c,hx-4,hy+7,7,6,"#232332");rect(c,hx-3,hy+8,5,4,"#c2cdd0");rect(c,hx+5,hy+7,7,6,"#232332");rect(c,hx+6,hy+8,5,4,"#c2cdd0");rect(c,hx+3,hy+8,2,1,"#191e31");rect(c,hx+8,hy+9,2,3,"#313442");rect(c,hx-1,hy+10,2,2,"#34313e");stripe(c,[hx-4,hy+8],[hx-9,hy+6],1,"#232332")}}
+ else{poly(c,[[hx-12,hy+9],[hx-14,hy-5],[hx-7,hy-10],[hx+1,hy-11],[hx+9,hy-8],[hx+13,hy-2],[hx+12,hy+1],[hx+7,hy+6],[hx+8,hy-1],[hx+2,hy+3],[hx-1,hy+9],[hx-3,hy+2],[hx-8,hy+15]],q.hair);stripe(c,[hx-9,hy-6],[hx-8,hy+7],1,q.hairHi);stripe(c,[hx+2,hy-9],[hx-2,hy+4],1,q.hairHi);stripe(c,[hx+8,hy-6],[hx+6,hy+2],1,q.hairHi);rect(c,hx+5,hy+10,4,1,"#f05480")}
+ if(id==="memory"){rect(c,hx-4,hy+7,7,5,"#292637");rect(c,hx-3,hy+8,5,3,"#e0c9a9");rect(c,hx+5,hy+7,7,5,"#292637");rect(c,hx+6,hy+8,5,3,"#e0c9a9");rect(c,hx+3,hy+8,2,1,"#292637");stripe(c,[-10,shY+7],[6,waist],3,"#dcbb7f")}
+ if(id==="space"){rect(c,hx-7,hy+14,18,7,"#232e4a");rect(c,hx+2,hy+10,9,2,"#adbeff");stripe(c,[0,shY-3],[12,waist],3,"#8a9bf2")}
+ if(id==="k"){rect(c,hx+3,hy+9,8,2,"#30283b");rect(c,hx+7,hy+10,2,1,"#e8bdff");stripe(c,[1,shY+2],[1,waist-4],2,"#bca3cd");rect(c,-2,shY+3,5,3,"#eee0ed")}
+ if(id==="beans"){rect(c,hx-9,hy-6,19,7,"#6b6558");rect(c,hx-6,hy-7,13,2,"#a89a84");rect(c,hx+3,hy+7,8,2,"#3b302d");rect(c,hx+5,hy+10,4,1,"#342f2d");rect(c,hx-3,hy+17,11,4,"#807265");stripe(c,[-9,shY+2],[8,waist-5],3,"#c4ae8a")}
+ // foreground arm and fist
+ let a=[10+sx,shY+4],m=[19+sx,shY+13],f=[12+sx,shY+19];
+ if(pose==="jab"||pose==="heavy"){m=[22+sx,shY+7];f=[22+sx+reach,shY+4+(pose==="heavy"?-4:1)]}
+ if(pose==="skill"){m=[20+sx,shY+6];f=[29+sx,shY-1]}
+ if(pose==="guard"){m=[15+sx,shY+10];f=[21+sx,shY-5]}
+ if(pose==="walk"){m=[17+sx+3*move,shY+13];f=[10+sx+4*move,shY+20]}
+ if(pose==="sleep"){m=[17+sx,shY+17];f=[-1+sx,shY+12]}
+ if(pose==="prep-jab"){m=[12,shY+15];f=[2,shY+6]}
+ if(pose==="prep-heavy"){m=[19,shY-5];f=[8,shY-20]}
+ if(pose==="prep-bind"){m=[22,shY+4];f=[32,shY+3]}
+ if(pose==="prep-teleport"){m=[17,shY+16];f=[0,shY+5]}
+ if(pose==="prep-collapse"){m=[21,shY+26];f=[25,shY+47]}if(pose==="prep-memory"){m=[19,shY-2];f=[5,shY-19]}if(pose==="prep-distort"){m=[26,shY+7];f=[39,shY-6]}
+ if(pose==="prep-pressure"){m=[22,shY+2];f=[35,shY-10]}if(pose==="prep-crush"){m=[19,shY-8];f=[22,shY-27]}if(pose==="prep-command"){m=[23,shY-4];f=[36,shY-10]}if(pose==="prep-causality"){m=[2,shY+15];f=[11,shY-3]}if(pose==="prep-observe"){m=[20,shY-11];f=[9,shY-23]}if(pose==="prep-result"){m=[29,shY+5];f=[42,shY+11]}
+ const armColor=skinArm?q.skin:q.coat;limb(c,a,m,f,skinArm?8:10,armColor,skinArm?q.skinD:q.coatHi);
+ if(skinArm){stripe(c,a,[a[0]+(m[0]-a[0])*.52,a[1]+(m[1]-a[1])*.52],12,q.coat);stripe(c,[a[0]-2,a[1]-1],[a[0]+2,a[1]+3],2,q.coatHi)}
+ if(mat){stripe(c,[a[0]+1,a[1]-3],[m[0]+1,m[1]-3],2,"#e0e1d9");stripe(c,[m[0]+1,m[1]-3],[f[0]+1,f[1]-3],2,"#e0e1d9")}
+ rect(c,f[0]-4,f[1]-4,9,9,"#191b2b");rect(c,f[0]-3,f[1]-3,7,7,q.skin);rect(c,f[0]-2,f[1]+2,6,2,q.skinD);rect(c,f[0]+2,f[1]-3,2,3,"#f0cab0");if(pose==="skill"){rect(c,f[0]+3,f[1]-6,2,4,q.skin);rect(c,f[0]+5,f[1]-5,2,4,q.skin)}
+ c.restore();
+}
+// Pixel-built schoolyard with layered mountains, school facade, trees and broken paving.
+const bg=document.createElement("canvas");bg.width=W;bg.height=H;const bc=bg.getContext("2d");bc.imageSmoothingEnabled=false;
+let seed=92731;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function stageBackground(){const c=bc;for(let y=0;y<148;y++){let a=y/148;rect(c,0,y,W,1,"rgb("+Math.floor(74+a*96)+","+Math.floor(116+a*81)+","+Math.floor(155+a*59)+")")}
+ function cloud(x,y,w){poly(c,[[x,y+6],[x+8,y+6],[x+8,y+3],[x+20,y+3],[x+20,y],[x+w-15,y],[x+w-15,y+3],[x+w-7,y+3],[x+w-7,y+6],[x+w,y+6],[x+w,y+9],[x,y+9]],"#d8dbcf");rect(c,x+10,y+8,w-14,2,"#aebdca")}
+ cloud(26,35,73);cloud(192,42,101);cloud(355,24,83);
+ poly(c,[[0,119],[35,89],[59,77],[86,99],[122,76],[147,88],[178,61],[195,69],[209,83],[228,74],[263,99],[285,81],[313,70],[347,96],[376,81],[401,101],[444,75],[480,108],[480,155],[0,155]],"#647e99");
+ poly(c,[[0,133],[41,107],[70,115],[94,99],[125,120],[158,111],[179,94],[209,116],[254,105],[279,120],[309,99],[344,113],[375,93],[399,115],[451,103],[480,115],[480,161],[0,161]],"#6d8d96");
+ // building
+ rect(c,0,101,480,87,"#9a9e9b");rect(c,0,96,480,6,"#d1c8b5");rect(c,0,103,480,4,"#647887");rect(c,0,107,480,74,"#c9c2a9");
+ for(let floor=0;floor<3;floor++){let y=110+floor*23;rect(c,0,y+18,480,2,"#9c9a8b");for(let x=3;x<478;x+=26){rect(c,x,y,21,15,"#767f81");rect(c,x+1,y+1,19,12,"#4b6577");rect(c,x+2,y+2,17,10,"#7796a8");rect(c,x+9,y+1,2,12,"#b1bfc0");rect(c,x+1,y+6,19,1,"#b6b9aa");rect(c,x+2,y+2,5,2,"#a8bbc5");rect(c,x-1,y+14,23,2,"#d8d0b4")}}
+ rect(c,185,91,108,97,"#d6ceb7");rect(c,181,88,116,4,"#7a8490");rect(c,186,93,106,3,"#b8ab93");for(let i=0;i<3;i++){let y=114+i*23;rect(c,194,y,91,17,"#83919a");rect(c,196,y+2,87,13,"#567588");for(let x=197;x<283;x+=15)rect(c,x,y+2,2,13,"#bdc8c5");rect(c,195,y+8,89,1,"#bcc6c3")}
+ rect(c,220,164,37,23,"#637681");rect(c,224,166,13,20,"#3e5364");rect(c,240,166,13,20,"#435965");rect(c,237,164,2,23,"#bbc3bd");
+ rect(c,198,101,83,10,"#988c77");rect(c,199,102,81,8,"#dcd2bb");c.fillStyle="#445466";c.font="bold 7px sans-serif";c.fillText("CAMPUS",220,108);
+ rect(c,0,188,480,3,"#a49380");rect(c,0,191,480,4,"#727b71");rect(c,0,195,480,75,"#a89a83");
+ // athletic yard and perspective lines
+ poly(c,[[0,199],[480,199],[480,270],[0,270]],"#bcb09b");rect(c,0,200,480,2,"#d2c9b2");
+ for(let i=0;i<1500;i++){let x=Math.floor(rand()*480),y=198+Math.floor(rand()*72);rect(c,x,y,rand()<.2?3:1,1,rand()<.5?"#b1a58f":"#c9bca6")}
+ for(let y=211;y<270;y+=19)rect(c,0,y,480,1,"#958e83");
+ for(let x=-150;x<660;x+=72)stripe(c,[240+(x-240)*.47,197],[x,270],1,"#968d7e");
+ // trees at each side
+ function tree(x,y,s){rect(c,x-2*s,y-25*s,4*s,28*s,"#504b45");for(let k=0;k<22;k++){let dx=(rand()-.5)*35*s,dy=(rand()-.5)*27*s,r=6+rand()*10;poly(c,[[x+dx-r*s,y-22*s+dy],[x+dx,y-22*s+dy-r*s],[x+dx+r*s,y-22*s+dy],[x+dx,y-22*s+dy+r*s]],["#405f64","#577b71","#739181","#91a694"][k%4])}}
+ tree(15,190,1.05);tree(465,191,1.2);tree(48,192,.65);tree(438,191,.7);
+ // cracked crater and rubble at boss side
+ poly(c,[[307,200],[340,194],[376,198],[405,210],[388,224],[350,228],[311,216],[293,207]],"#746a66");poly(c,[[317,202],[342,198],[370,201],[391,211],[372,219],[345,222],[316,214],[305,207]],"#504e55");poly(c,[[329,203],[344,201],[362,203],[380,211],[370,216],[345,216],[326,211]],"#333b49");
+ for(let i=0;i<22;i++){let x=286+rand()*127,y=194+rand()*36;poly(c,[[x,y],[x+rand()*8+2,y-3],[x+rand()*10+4,y+1],[x+2,y+4]],i%2?"#9e9487":"#655f61")}
+ for(let i=0;i<9;i++){let x=333,y=208,a=i*.78,len=20+rand()*49;for(let j=0;j<3;j++){let end=[x+Math.cos(a)*len/3+(rand()-.5)*8,y+Math.sin(a)*len/6+(rand()-.5)*4];stripe(c,[x,y],end,1,"#615b59");x=end[0];y=end[1]}}
+ // foreground rubble
+ for(let i=0;i<17;i++){let x=rand()*480,y=237+rand()*33;poly(c,[[x,y],[x+4,y-3],[x+10,y-1],[x+8,y+4],[x+1,y+3]],i%2?"#a49886":"#8e8375");rect(c,x+3,y-2,4,1,"#d3c3aa")}
+}
+stageBackground();
+const classroom=document.createElement("canvas");classroom.width=W;classroom.height=H;const cc=classroom.getContext("2d");cc.imageSmoothingEnabled=false;
+rect(cc,0,0,W,H,"#d6d0bf");rect(cc,0,0,W,20,"#a6abac");rect(cc,0,20,W,3,"#777c88");rect(cc,0,24,W,143,"#d6d0bf");
+rect(cc,32,43,242,96,"#66553f");rect(cc,35,46,236,90,"#364e49");rect(cc,39,50,228,82,"#3e5953");rect(cc,36,132,235,5,"#a29d8a");rect(cc,91,126,20,3,"#e4e1d5");
+for(let i=0;i<3;i++){let x=294+i*57;rect(cc,x,36,53,99,"#697e89");rect(cc,x+3,39,47,93,"#96bbd0");rect(cc,x+25,39,3,93,"#dfdfd3");rect(cc,x+3,78,47,3,"#dfdfd3");poly(cc,[[x+4,111],[x+26,84],[x+49,116],[x+49,132],[x+4,132]],"#7a9a9b")}
+rect(cc,0,167,W,5,"#7d6b56");rect(cc,0,172,W,98,"#bda98b");for(let y=179;y<270;y+=17)rect(cc,0,y,W,1,"#9d8a70");for(let x=-140;x<650;x+=76)stripe(cc,[240+(x-240)*.48,172],[x,270],1,"#8d7e68");
+for(let i=0;i<5;i++){let x=27+i*98;poly(cc,[[x,175],[x+53,175],[x+66,193],[x-6,193]],"#725944");poly(cc,[[x+1,173],[x+52,173],[x+63,190],[x-4,190]],"#b38c5e");rect(cc,x-3,193,5,26,"#55616a");rect(cc,x+54,193,5,27,"#55616a");rect(cc,x+5,195,44,3,"#756f65")}
+
+function makeFighter(def,x,facing,difficulty){let max=def.hp;if(def.id==="boss")max=def===bossDef?(difficulty==="easy"?130:difficulty==="hard"?225:185):Math.round(def.hp*(difficulty==="easy"?.72:difficulty==="hard"?1.22:1));return {id:def.id,name:def.name,color:def.color,x,y:0,vy:0,face:facing,hp:max,max,sp:100,speed:def.speed,cool:0,action:null,pose:"idle",guard:false,stun:0,inv:0,root:0,weak:0,buff:0,six:0,awakened:false,abilitiesLost:false,trained:false,radiation:false,extremeReady:false,extreme:0,ghost:0,grip:0,command:0,causal:0,observing:false,observed:{},lastDamage:0,bloomSlow:0,borrowUp:0,borrowDown:0,ward:0,read:0,favor:0,bound:0,sink:0,plan:null,revived:false,ai:.4,hit:0,def}}
+let skillFx=[],clearTimer=0,clearAfter=null,clearStage=0;
+function prepare(){skillFx=[];clearTimer=0;clearAfter=null;clearStage=0;$("clearScene").hidden=true;$("skillBanner").classList.remove("show");p=makeFighter(roster[selected],125,1);b=makeFighter(bossDef,354,-1,$("difficulty").value);clock=120;phase=1;combo=0;fx=[];zones=[];dialogue=null;shake=flash=0;time=0;lastHit=0;result="";updateHUD()}
+function setLog(s){$("battleLog").textContent=s}
+function announce(s){let el=$("callout");el.textContent=s;el.classList.remove("show");void el.offsetWidth;el.classList.add("show")}
+function sound(freq=180,duration=.1,kind="square",vol=.035){if(muted)return;try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind;o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*.65),audioCtx.currentTime+duration);g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch{}}
+function particles(x,y,color,count=14,kind="spark"){for(let i=0;i<count;i++){let a=rnd(0,Math.PI*2),speed=rnd(20,92);fx.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,ttl:rnd(.16,.48),max:.48,color,kind,size:rnd(1,4)})}}
+function ring(x,y,color,rad=30,kind="ring"){fx.push({x,y,ttl:.52,max:.52,color,rad,kind})}
+function floatText(x,y,s,color){fx.push({x,y,text:s,ttl:.75,max:.75,color,kind:"text",vx:0,vy:-20})}
+function hit(a,t,damage,reach=44,opts={}){if(mode!=="fight"||t.hp<=0||a.ghost>0)return false;
+ if(t.ghost>0){floatText(t.x,FLOOR-t.y-100,"透過","#a8f5df");ring(t.x,FLOOR-t.y-45,"#9ff7db",33);return false}
+ if(t.extreme>0&&a===b){floatText(t.x,FLOOR-t.y-100,"現実改変","#ffefb5");return false}let dist=Math.abs(a.x-t.x),height=Math.abs(a.y-t.y);if(!opts.remote&&(dist>reach||height>34))return false;if(t.inv>0){floatText(t.x,FLOOR-t.y-100,"MISS","#d7edf2");return false}if(t.ward>0&&t.id==="fighter1"){t.ward=0;t.action=null;t.inv=0;ring(t.x,FLOOR-t.y-48,t.color,48);floatText(t.x,FLOOR-t.y-100,"現象消失","#8ff9f0");skillVisual(t,"nullify",a,"現象消失");setLog("高瀬『寝落ち』：自分に届く現象を一つだけ無かったことにした");sound(550,.17,"sine");return false}
+ if(t===b&&b.def.kind==="space"&&b.action?.type==="distort"&&!b.action.done&&b.weak<=0&&a===p&&!opts.special){floatText(t.x,FLOOR-t.y-100,"空間偏向","#b4baff");ring(t.x,FLOOR-t.y-50,"#9babf7",36);return false}
+ if(t===b&&b.def.kind==="k"&&a===p&&a.extreme<=0){if(b.causal>0){floatText(b.x,FLOOR-b.y-100,"結果無効","#e4baff");ring(b.x,FLOOR-b.y-50,"#b99bdf",36);return false}if(b.observing){let kind=opts.special?"ability":opts.heavy?"heavy":"jab",n=b.observed[kind]||0;damage*=Math.max(.52,1-n*.12);b.observed[kind]=n+1;if(n)floatText(b.x,FLOOR-b.y-113,"観測","#cab9e9")}}
+ if(a.extreme>0)damage*=1.5;if(a.six>0)damage*=1.35;if(a.id==="fighter2"){damage*=1+Math.pow(1-a.hp/a.max,1.25)*1.05;if(a.buff>0)damage*=1.18+(1-a.hp/a.max)*.42}if(a.weak>0)damage*=.60;if(a.borrowUp>0)damage*=1.3;if(a.borrowDown>0)damage*=.7;
+ let armor=t===b&&phase>=2&&t.action&&!t.action.done&&["collapse","teleport","bind"].includes(t.action.type)&&t.sink<.4&&t.weak<=0&&t.root<=0&&!opts.special;
+ if(armor){damage*=.8;floatText(t.x,FLOOR-t.y-103,"POWER","#f3b5ce")}
+ let block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.12:.26):1)));t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,armor?.08:block?.11:opts.stun??.32);if(!armor&&!block&&t.action&&t.action.t<t.action.wind)t.action=null;t.x=clamp(t.x+Math.sign(t.x-a.x)*(armor?0:block?3:opts.heavy?12:6),24,W-24);shake=Math.max(shake,block?1:opts.heavy?5:2.5);if(!block){particles(t.x,FLOOR-t.y-61,opts.color||"#ffe5ad",opts.heavy?24:13);floatText(t.x,FLOOR-t.y-95,"-"+damage,opts.color||"#fff0cb")}else{ring(t.x,FLOOR-t.y-55,"#84d9f6",26);floatText(t.x,FLOOR-t.y-90,"GUARD","#b7edff")}sound(block?110:opts.heavy?76:174,block?.08:.13,"square",.045);
+ if(a===p&&!block&&a.trained&&a.six>0&&opts.heavy&&t.hp>0){t.root=Math.max(t.root,.72);t.stun=Math.max(t.stun,.5);t.action=null;floatText(t.x,FLOOR-t.y-110,"拘束","#ffdb95")}
+ if(a===p&&!block){combo=time-lastHit<1.3?combo+1:1;lastHit=time;p.sp=clamp(p.sp+4,0,100)}
+ if(t===p&&t.hp<=0&&p.id==="fighter2"&&!p.revived&&campaign<4){p.revived=true;p.hp=Math.round(p.max*.43);p.inv=1.2;p.stun=0;p.command=0;p.root=0;p.bound=0;p.sink=0;p.buff=8;p.sp=100;p.action=null;ring(p.x,FLOOR-48,"#ffe0a5",85);particles(p.x,FLOOR-48,"#fff5b4",42);skillVisual(p,"revive",b,"もう一度");setLog("上村『もう一度』：一度だけ、立ち上がる！");flash=.35;sound(740,.4,"triangle",.05)}
+ if(t.hp<=0)end(t===b);
+ return true
+}
+function attack(a,type){if(a.ghost>0||a.cool>0||a.stun>0||a.action||a.bound>0||a.command>0||a.ward>0||a.root>0&&a===b)return;let heavy=type==="heavy";a.action={type,wind:heavy?.23:.12,total:heavy?.55:.32,t:0,done:false};a.cool=heavy?.58:.34;if(a.six>0){a.action.wind*=.65;a.action.total*=.65;a.cool*=.65}a.pose=type==="heavy"?"heavy":"jab";sound(heavy?95:260,.045,"triangle",.018)}
+function addZone(kind,x,radius,ttl,extra={}){zones.push({kind,x:clamp(x,10,W-10),radius,ttl,max:ttl,...extra})}
+function zoneAt(kind,x){return zones.find(z=>z.kind===kind&&z.ttl>0&&Math.abs(x-z.x)<=z.radius)}
+function inSupport(a){return a.y<6&&!!zoneAt("support",a.x)}
+function ability(which){
+ if(which===2){activateThird();return}
+ if(p.ghost>0||p.abilitiesLost||p.command>0||p.bound>0||p.stun>0)return;
+ if(p.id==="fighter1"&&p.ward>0){if(which===0){p.ward=0;p.cool=.2;setLog("高瀬は目を覚ました。")}return}
+ if(p.cool>0||p.action)return;
+ const [name,desc,cost]=p.def.skills[which];
+ if(cost==="自動"){setLog((campaign>=4||p.revived)?"『もう一度』は使用済み":"『もう一度』はKO時に自動発動。一度限り。");return}
+ if(p.sp<cost){setLog("SPが足りない！");return}
+ if(p.id==="fighter4"&&which===0&&p.y>0){setLog("『沈む』：地面に触れられる状態で発動しよう");return}
+ if(p.id==="fighter4"&&which===1&&!(p.trained&&p.y===0&&zoneAt("bloom",b.x))&&(Math.abs(p.x-b.x)>47||Math.abs(p.y-b.y)>23)){setLog("『価値を奪う』：相手の腕に触れられる距離へ");return}
+ if(p.id==="fighter1"&&which===1&&p.favor>0){setLog("『一番好き』は発動中！");return}
+ if(p.id==="fighter3"&&which===0&&p.read>0){setLog("『一手先』は予測中！");return}
+ if(p.id==="fighter3"&&which===1&&p.borrowUp>0){setLog("『それ、借りるね』は発動中！");return}
+ p.sp-=cost;p.cool=.58;
+ if(p.id==="fighter1"&&which===0){p.ward=4;p.cool=.15;executeSkill(p,b,which);sound(430,.2,"triangle",.05);return}
+ p.action={type:"skill",which,wind:.12,total:.38,t:0,done:false};
+ setLog(p.name+"『"+name+"』");sound(430,.2,"triangle",.05);
+}
+const moveNames={pressure:"重圧",crush:"重圧・集中",command:"絶対命令",causality:"因果掌握（結果無効）",observe:"完全観測",result:"因果掌握（結果変更）",jab:"打撃",heavy:"強打",bind:"拘束（接触）",teleport:"背後へ転移",collapse:"地面に接触して崩壊",memory:"追憶の幻影",distort:"空間偏向"};
+function predictBoss(){
+ if(b.action&&!b.action.done)return b.action.type;
+ if(b.plan)return b.plan;
+ const d=Math.abs(b.x-p.x),r=Math.random();
+ if(b.def.kind==="k")return b.plan=kPlan(d,r);if(b.def.kind==="beans")return b.plan=beansPlan(d,r);
+ if(b.def.kind)return b.plan=b.def.kind==="memory"?(r<.6?"memory":r<.82?"jab":"heavy"):(r<.45?"distort":r<.72?"teleport":"heavy");
+ return b.plan=(phase>=2&&r<.27)?"collapse":(d>80||r<.23)?"teleport":r>.76?"bind":r>.48?"heavy":"jab";
+}
+function favorable(a,t,act){
+ // A favorable situation creates an opening; it never deals direct HP damage.
+ a.favor=0;t.plan=null;t.guard=false;
+ if(act.type==="teleport"){particles(t.x,FLOOR-50,"#c193ff",16);t.x=clamp(a.x+a.face*42,25,W-25);a.face=t.x>a.x?1:-1}
+ if(act.type==="collapse"){addZone("support",a.x,42,3.2);ring(a.x,FLOOR-4,a.color,44,"ground")}
+ addZone("mud",t.x,27,2.8);addZone("support",a.x,18,3);
+ t.stun=Math.max(t.stun,.92);t.root=Math.max(t.root,.85);t.action=null;t.cool=Math.max(t.cool,1.15);
+ ring(t.x,FLOOR-38,a.color,75);particles(t.x,FLOOR-38,a.color,30);
+ skillVisual(a,"favor",t,null);setLog("高瀬『一番好き』：仲間が作った足場と泥沼が現れた");
+}
+function executeSkill(a,t,index){
+ const x=t.x,y=FLOOR-t.y-40,c=a.color;
+ const kinds={fighter1:["sleep","favor"],fighter2:["dog","revive"],fighter3:["read","borrow"],fighter4:["sink","steal"]};
+ skillVisual(a,kinds[a.id][index],t,a.def.skills[index][0]);
+ if(a.id==="fighter1"){
+  if(index===0){ring(a.x,FLOOR-a.y-50,c,38);particles(a.x,FLOOR-a.y-75,"#c2f6ff",16);setLog("『寝落ち』：4秒間眠る。自分への現象を1回だけ消す（能力1で解除）")}
+  else{a.favor=6;ring(a.x,FLOOR-a.y-45,c,68);setLog("『一番好き』：次の攻撃が、仲間と校庭を守るための好機に変わる");if(t.action&&!t.action.done)favorable(a,t,t.action)}
+ }
+ if(a.id==="fighter2"){a.buff=8;ring(a.x,FLOOR-48,c,55);particles(a.x,FLOOR-48,c,35);setLog("『かませ犬』：追い詰められているほど力が増す。8秒間限界解放")}
+ if(a.id==="fighter3"){
+  if(index===0){a.read=7;let next=predictBoss();if(t.action&&!t.action.done){t.action.wind+=.3;t.action.total+=.3}
+   ring(a.x,FLOOR-a.y-55,c,50);setLog("『一手先』：次は "+moveNames[next]+"。自分で避けて反撃しよう！")}
+  else{a.borrowUp=8;t.borrowDown=8;
+   ring(t.x,FLOOR-t.y-48,"#8f9fa9",32);ring(a.x,FLOOR-a.y-48,c,47);
+   particles(a.x,FLOOR-a.y-55,c,22);
+   floatText(t.x,FLOOR-t.y-100,"ATK -30%","#e2a9a9");floatText(a.x,FLOOR-a.y-100,"ATK +30%","#a6f0a7");
+   setLog("『それ、借りるね』：8秒間 相手の攻撃力−30%／自身の攻撃力＋30%")}
+ }
+ if(a.id==="fighter4"){
+  if(index===0){if(a.y>0)return;if(a.trained&&zoneAt("mud",t.x)&&zoneAt("bloom",t.x)){t.root=Math.max(t.root,1.8);t.sink=1;hit(a,t,16,480,{remote:true,special:true,stun:.5,color:c});floatText(t.x,FLOOR-100,"三能力連携","#f1b4e5");}addZone("mud",t.x,39,5.3);ring(x,FLOOR-3,"#786d9e",42,"mud");particles(x,FLOOR-4,"#82749e",18);setLog("『沈む』：泥沼が広がる。地面にいる者は徐々に沈む")}
+  else{if(a.trained&&a.y===0&&zoneAt("bloom",t.x)){addZone("mud",t.x,53,6);t.weak=Math.max(t.weak,4);ring(t.x,FLOOR,"#c7a4d9",64,"mud");setLog("開花 × 価値を奪う：花の領域内の足場をヘドロ化！ 次は『沈む』");return}let ok=hit(a,t,12,48,{heavy:true,stun:.38,color:c,unblockable:true,special:true});if(ok){t.weak=8;ring(x,y,c,35,"mud");particles(x,y,"#8877a9",20);setLog("『価値を奪う』：触れた腕の力が抜け、8秒間攻撃と能力が弱体化")}}
+ }
+}
+function tickZones(dt){
+ if(zoneAt("bloom",b.x)&&b.y<18){b.bloomSlow=.25;b.weak=Math.max(b.weak,.25)}
+ for(const a of [p,b]){
+  const support=inSupport(a);
+  let mud=!support&&a.y<5&&(zoneAt("mud",a.x)||zoneAt("gap",a.x));
+  a.sink=clamp(a.sink+(mud?dt*(mud.kind==="gap"?2.5:1.6):-dt*3.2),0,1);
+  if(a.ghost>0)a.sink=0;if(a.bound>0&&Math.abs(p.x-b.x)>54)a.bound=0;
+ }
+ for(const z of zones){
+  z.ttl-=dt;
+  if(z.kind==="wave"&&!z.checked){let r=Math.min(z.radius,(z.max-z.ttl)*z.speed);
+   if(Math.abs(p.x-z.x)<=r){z.checked=true;const safe=p.y>=18||inSupport(p);
+    if(!safe)hit(b,p,z.damage,480,{remote:true,heavy:true,color:"#ff7a81",unblockable:true});
+    else{floatText(p.x,FLOOR-p.y-95,"CLEAR","#b9efdb");if(p.read>0){b.stun=Math.max(b.stun,.5);setLog("崩壊を予測して回避！ 反撃のチャンス")}}
+    if(p.read>0){p.read=0;b.plan=null}
+   }
+  }
+ }
+ zones=zones.filter(z=>z.ttl>0);
+}
+
+function beansPlan(d,r){return r<.42||d>65?"pressure":r<.68?"crush":r<.83?"jab":"heavy"}
+function kPlan(d,r){if(campaign===5){if(p.extreme>0)return r<.65?"heavy":"jab";if(r<.17)return "pressure";if(r<.3)return "teleport";if(r<.41)return "collapse";if(r<.54)return "causality";if(r<.7)return "command";if(r<.84)return "result";return d>62?"result":"heavy"}if(phase>=3&&r<.15&&!b.observing)return "observe";if(phase>=2&&r<.22&&b.causal<=0)return "causality";if(phase>=2&&r<.47)return "result";if(r<.68||d>62)return "command";return r<.84?"jab":"heavy"}
+function bossAction(type){
+ if(b.cool>0||b.stun>0||b.action||b.bound>0||((b.root>0||b.sink>.6)&&type!=="teleport"))return;
+ let wind={jab:.43,heavy:.68,bind:.68,teleport:.90,collapse:1.12,memory:.90,distort:1.05,command:1.0,causality:.85,observe:.95,result:1.12,pressure:.9,crush:1.18}[type];
+ const d=$("difficulty").value;
+ if(b.weak>0&&["collapse","bind","teleport","memory","distort","command","result","causality","observe","pressure","crush"].includes(type))wind+=.26;
+ if(p.read>0)wind+=.32;
+ b.face=p.x>=b.x?1:-1;b.action={type,wind,total:wind+.43,t:0,done:false};b.cool=wind+.67;b.guard=false;b.plan=null;
+ if(type==="pressure"||type==="crush"){b.action.target=p.x;setLog(b.name+"：重圧の構え。範囲外へ移動かガード！");ring(b.x,FLOOR-48,"#b9ddbd",60);sound(83,.27,"triangle",.035)}
+ if(["command","result","causality","observe"].includes(type)){b.action.target=p.x;setLog("K："+moveNames[type]+"の構え");ring(b.x,FLOOR-54,"#d8b5ff",42);sound(150,.24,"sine",.04)}
+ if(type==="collapse"){const radius=(phase===3?222:phase===2?162:108)*(b.weak>0?.7:1);b.action.target=b.x;b.action.radius=radius;setLog(b.name+"：地面に触れた！ 崩壊範囲から出るかジャンプ");ring(b.x,FLOOR-3,"#ff7e95",radius,"ground");sound(90,.27,"sawtooth",.024)}
+ if(type==="memory"){b.action.target=p.x;setLog(b.name+"：過去の映像を呼び出す。少し離れよう！");ring(b.x,FLOOR-65,"#d8c6a1",50);sound(260,.24,"sine",.03)}if(type==="distort"){b.action.target=p.x;setLog(b.name+"：空間を歪めている。攻撃を控え、回避しよう！");ring(b.x,FLOOR-55,"#a3a9ff",54);sound(160,.25,"sine",.03)}
+ if(type==="teleport"){setLog(b.name+"：転移の構え");b.action.side=p.face;b.action.destination=clamp(p.x-p.face*32,25,W-25);ring(b.x,FLOOR-45,"#b28aff",42);sound(350,.18,"sine")}
+ if(type==="jab")setLog(b.name+"：拳を引いた。ガードか後退！");if(type==="heavy")setLog(b.name+"：拳を振り上げた。強打に注意！");
+ if(type==="bind")setLog("バルグーノ：拘束の構え。手が届かない距離へ！");
+ if(p.read>0)setLog("今村『一手先』：予測通り "+moveNames[type]+"！")
+}
+function executeBoss(a,t,act){
+ if(t.extreme>0){a.causal=0;a.stun=Math.max(a.stun,.45);skillVisual(t,"extreme",a,null);setLog("『一番好き・極』：攻撃が成立しない現実へ");return}
+ if(t.favor>0&&!["observe","causality"].includes(act.type)){favorable(t,a,act);return}
+ if(["bind","teleport","collapse","memory","distort","command","result","causality","observe","pressure","crush"].includes(act.type))skillVisual(a,act.type,t,moveNames[act.type]);
+ let mult=$("difficulty").value==="easy"?.75:$("difficulty").value==="hard"?1.2:1;let pow=phase===3?1.15:1,ok=false;
+ if(act.type==="pressure"||act.type==="crush"){const rr=act.type==="crush"?70:45;if(Math.abs(t.x-act.target)<rr&&t.y<30){ok=hit(a,t,(act.type==="crush"?17:10)*mult,480,{remote:true,heavy:act.type==="crush",color:"#c6e3bb"});if(ok&&!t.guard){t.root=t.trained&&t.six>0?.18:(act.type==="crush"?.85:.5);ring(t.x,FLOOR-25,"#badac1",30)}}}
+ if(act.type==="causality"){a.causal=a.weak>0?.9:2.1;setLog("K『因果掌握』：命中しても負傷という結果が成立しない！");return}
+ if(act.type==="observe"){a.observing=true;setLog("K『完全観測』：同じ種類の攻撃が次第に通じにくくなる");return}
+ if(act.type==="command"&&Math.abs(t.x-act.target)<50&&t.y<26){ok=hit(a,t,7*mult,480,{remote:true,stun:.12,color:"#e1baff"});if(ok&&!t.guard){t.command=a.weak>0?.65:1.35;t.action=null;t.ward=0;setLog("K『絶対命令』：動くな。能力も封じられた！")}}
+ if(act.type==="result"&&Math.abs(t.x-act.target)<43&&t.y<32)ok=hit(a,t,19*mult,480,{remote:true,heavy:true,color:"#f1b6db"});
+ if(act.type==="jab"&&(t.x-a.x)*a.face>=0)ok=hit(a,t,9*mult*pow,43,{stun:.25,color:"#ff938d"});
+ if(act.type==="heavy"&&(t.x-a.x)*a.face>=0)ok=hit(a,t,15*mult*pow,55,{heavy:true,color:"#ffa0a0"});
+ if(act.type==="bind"){
+  ok=(t.x-a.x)*a.face>=0&&hit(a,t,5*mult,45,{stun:.22,color:"#d5a4ff"});
+  if(ok&&!t.guard){t.bound=a.weak>0?.62:1.25;t.action=null;t.guard=false;a.cool=Math.max(a.cool,t.bound+.12);ring(t.x,FLOOR-t.y-48,"#d0a2ff",32);setLog("バルグーノの手が触れた。動きが止まった！")}
+ }
+ if(act.type==="teleport"){
+  particles(a.x,FLOOR-50,"#c193ff",18);
+  a.x=clamp((act.destination??clamp(t.x-act.side*32,25,W-25))+(campaign>=4&&a.bloomSlow>0?(act.side||1)*48:0),25,W-25);a.sink=0;a.root=0;a.face=t.x>a.x?1:-1;
+  ring(a.x,FLOOR-53,"#da9fff",35);ok=hit(a,t,13*mult*pow,47,{heavy:true,color:"#d5a4ff"});
+ }
+ if(act.type==="memory"){if(Math.abs(t.x-act.target)<40&&t.y<35){ok=hit(a,t,11*mult,480,{remote:true,stun:1.1,color:"#ead7a6"});if(ok&&!t.guard){floatText(t.x,FLOOR-110,"追憶","#dacfaa");setLog("追憶の幻影に動きを奪われた！")}}}
+ if(act.type==="distort"){if(Math.abs(t.x-act.target)<45&&t.y<30)ok=hit(a,t,16*mult,480,{remote:true,heavy:true,color:"#a7b4ff"});}
+ if(act.type==="collapse"){
+  const radius=act.radius||108,speed=270;
+  addZone("wave",act.target??a.x,radius,radius/speed+.18,{speed,damage:18*mult*pow,checked:false});
+  addZone("cracked",act.target??a.x,radius,4.2);
+  particles(act.target??a.x,FLOOR-3,"#c08a82",24);shake=7;
+ }else if(t.read>0){
+  t.read=0;a.plan=null;
+  if(!ok){a.stun=Math.max(a.stun,.62);floatText(t.x,FLOOR-t.y-95,"見切り","#c7f5b1");setLog("予知した攻撃を回避した！ 反撃のチャンス")}
+ }
+}
+
+function updateAction(a,t,dt){if(!a.action)return;let act=a.action;act.t+=dt;if(!act.done&&act.t>=act.wind){act.done=true;if(a===p){if(act.type==="skill")executeSkill(a,t,act.which);else hit(a,t,act.type==="heavy"?15:8,act.type==="heavy"?61:47,{heavy:act.type==="heavy"})}else executeBoss(a,t,act)}if(a.action===act&&act.t>=act.total)a.action=null}
+function normalizeKey(k){k=canonicalKey(k);if(k==="escape")return "p";if(k==="enter")return "enter";return Object.keys(settings.keys).find(a=>settings.keys[a]===k)||({arrowleft:"a",arrowright:"d",arrowup:"w"}[k]||"")}
+
+function input(k,v){if(v&&!keys[k])pressed[k]=true;keys[k]=v;document.querySelectorAll('[data-key="'+k+'"]').forEach(el=>el.classList.toggle("active",v))}
+window.addEventListener("keydown",e=>{if(!$("settingsPanel").hidden){settingsKeyInput(e);return}if(portraitBlocked()||mode==="clear")return;if(!$("helpPanel").hidden){if(e.key==="Escape"){e.preventDefault();closeHelp()}return}if(mode==="menu"||mode==="quit"){if(e.key==="Enter"&&!e.repeat&&!["SELECT","BUTTON","INPUT"].includes(e.target.tagName)){e.preventDefault();if(mode==="menu")startCampaign(1);else mainMenu()}return;}let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i","p","enter"].includes(k)){if(["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName))return;e.preventDefault();if(mode==="awakening"){if(k==="i"&&!e.repeat)resolveCosmic();return}if(k==="p"&&!e.repeat){togglePause();return}if(k==="enter"&&!e.repeat&&mode==="story"){nextDialogue();return}if(k==="enter"&&!e.repeat&&mode==="select"){play();return}if(k==="enter"&&!e.repeat&&mode!=="fight"){$("start").click();return}input(k,true)}});
+window.addEventListener("keyup",e=>{let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i"].includes(k))input(k,false)});
+window.addEventListener("blur",()=>{for(let k of Object.keys(keys))input(k,false);if(mode==="fight")pauseGame()});
+document.querySelectorAll(".control").forEach(el=>{const k=el.dataset.key;el.addEventListener("pointerdown",e=>{e.preventDefault();if(mode!=="fight")return;try{el.setPointerCapture(e.pointerId)}catch{}input(k,true)});for(let ev of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(ev,()=>input(k,false));el.addEventListener("contextmenu",e=>e.preventDefault())});
+// iOS Safari may ignore the viewport zoom limit. Block its native gestures
+// without intercepting the pointer events that drive movement/attack or layout drag.
+function preventNativeGameGesture(e){if(e.cancelable)e.preventDefault()}
+for(const eventName of ["gesturestart","gesturechange","gestureend"]){
+ document.addEventListener(eventName,preventNativeGameGesture,{passive:false});
+}
+document.addEventListener("touchmove",e=>{
+ if(e.touches.length>1)preventNativeGameGesture(e);
+},{passive:false});
+document.addEventListener("touchend",e=>{
+ // These buttons and the drag editor are pointer-driven, not click-driven.
+ const target=e.target;
+ if(target?.closest?.(".control,.edit-control"))preventNativeGameGesture(e);
+},{passive:false});
+function timers(a,dt){for(let k of ["ghost","extreme","grip","command","causal","cool","stun","inv","root","weak","buff","six","bloomSlow","borrowUp","borrowDown","ward","hit","read","favor","bound"])a[k]=Math.max(0,a[k]-dt);if(a.bound<=0&&(a.y>0||a.vy>0)){a.y+=a.vy*dt;a.vy-=405*dt;if(a.y<=0){a.y=0;a.vy=0;particles(a.x,FLOOR,"#c6b7a2",6)}}}
+function step(dt){
+ time+=dt;clock-=dt;if(clock<=0){clock=0;end(false,true);return}
+ timers(p,dt);timers(b,dt);tickZones(dt);if(mode!=="fight")return;p.sp=Math.min(100,p.sp+dt*9.5);
+ p.face=b.x>=p.x?1:-1;if(!b.action)b.face=p.x>=b.x?1:-1;
+ if(p.read===0)b.plan=null;
+ if(campaign>=4&&pressed.i&&p.ghost>0){p.ghost=0;p.cool=.12;pressed.i=false;setLog("『透過』解除。攻撃できる状態に戻った")}
+ if(campaign===5&&p.extremeReady&&pressed.i){activateThird();pressed.i=false}
+ p.guard=!!keys.s&&p.ghost<=0&&!p.action&&p.stun===0&&p.bound===0&&p.command===0&&p.ward===0&&p.y===0;
+ if(p.ward>0){if(pressed.l)ability(0)}
+ else if(p.stun<=0&&p.bound<=0&&p.command<=0){
+  if(!p.guard&&!p.action&&p.root<=0){
+   let move=(keys.d?1:0)-(keys.a?1:0);p.x+=move*p.speed*dt*(1-p.sink*.9)*(p.ghost>0?1.12:1);
+   if((keys.w||pressed.w)&&p.y===0){p.vy=165;p.y=1;p.sink=0;sound(300,.07,"triangle",.02)}
+  }
+  if(!p.guard){if(pressed.l)ability(0);else if(pressed.u)ability(1);else if(pressed.i)ability(2);else if(keys.k||pressed.k)attack(p,"heavy");else if(keys.j||pressed.j)attack(p,"jab")}
+ }
+ let nextphase=b.hp/b.max<.32?3:b.hp/b.max<.65?2:1;
+ if(campaign===4&&phase===1&&b.hp/b.max<=.55){advanceLaterSeason();return}
+ if(campaign===5&&phase<=2&&b.hp/b.max<=(phase===1?.52:.44)){advanceLaterSeason();return}
+ if(campaign===2&&phase<=2&&b.hp/b.max<=.53){nextSeasonSection();return}
+ if(campaign===3&&nextphase>phase){phase=nextphase;saveCheckpoint(phase);b.ai=.45;b.action=null;b.plan=null;startDialogue(s3Story[phase],season3Names[phase],()=>{if(phase===3)b.observing=true;continueFight()});return}
+ if(campaign===1&&nextphase!==phase){
+  let previous=phase;phase=nextphase;saveCheckpoint(phase);ring(b.x,FLOOR-50,"#e38df2",82);particles(b.x,FLOOR-50,"#ee9bd6",25);announce("PHASE "+phase);setLog(phase===2?"バルグーノ「なかなかやるな」":"バルグーノ「この世界ごと壊してやる！」");b.ai=.35;
+  if(storyEnabled){startDialogue(phase===2?phase2Story:phase3Story,"第"+phase+"幕　"+(phase===2?"4人の連携":"最後の一撃"),continueFight);return}
+ }
+ if(b.stun===0&&b.bound===0&&!b.action){
+  let dist=Math.abs(p.x-b.x),difficulty=$("difficulty").value;b.ai-=dt;
+  if(dist>41&&b.root===0){let vel=b.speed*(phase===3?1.15:1)*(difficulty==="hard"?1.1:difficulty==="easy"?.8:1);b.x+=Math.sign(p.x-b.x)*vel*dt*(1-b.sink*.94)*(b.bloomSlow>0?.5:1);b.guard=false}
+  else if(b.ai>0){b.guard=b.sink<.45&&b.root===0&&phase>1&&difficulty!=="easy"&&p.action&&p.action.type!=="skill"&&dist<48}
+  if(b.ai<=0&&b.cool<=0){
+   b.guard=false;let plan=b.plan,r=Math.random(),trapped=b.sink>.7||b.root>0;
+   if(trapped){if(b.def.kind==="beans"||b.def.kind==="memory"||b.def.kind==="k"&&campaign<5)b.ai=.16;else if(b.root<=0&&r<.78||b.root>0&&r<.4){bossAction("teleport");b.ai=.58}else b.ai=.16}
+   else if(plan){if(["teleport","collapse","memory","distort","command","result","causality","observe","pressure","crush"].includes(plan)||dist<57){bossAction(plan);b.ai=.52}else b.ai=.08}
+   else{b.ai=rnd(difficulty==="hard"?.24:.45,difficulty==="easy"?1.25:.84);
+    if(b.def.kind==="beans"){let move=beansPlan(dist,r);if(!["jab","heavy"].includes(move)||dist<57)bossAction(move)}else if(b.def.kind==="k"){let move=kPlan(dist,r);if(!["jab","heavy"].includes(move)||dist<57)bossAction(move)}else if(b.def.kind==="memory"){if(r<.55)bossAction("memory");else if(dist<57)bossAction(r<.8?"jab":"heavy")}else if(b.def.kind==="space"){if(r<.45)bossAction("distort");else if(r<.72)bossAction("teleport");else if(dist<57)bossAction("heavy")}else if(phase>=2&&r<.3)bossAction("collapse");else if(r<.42&&dist>38)bossAction("teleport");else if(dist<57)bossAction(r>.79?"bind":r>.49?"heavy":"jab");else if(phase===3&&r<.65)bossAction("collapse");else if(dist>98&&r<.77)bossAction("teleport")}
+  }
+ }else b.guard=false;
+ if(p.ghost<=0&&p.y<18&&b.y<18&&Math.abs(p.x-b.x)<25){let dir=p.x<=b.x?-1:1,gap=25-Math.abs(p.x-b.x);if(!p.bound)p.x+=dir*gap*.5;b.x-=dir*gap*.5}
+ p.x=clamp(p.x,24,W-24);b.x=clamp(b.x,24,W-24);
+ updateAction(p,b,dt);if(mode==="fight")updateAction(b,p,dt);if(combo&&time-lastHit>1.3)combo=0;
+ if(p.read>0&&!b.action&&!b.plan)predictBoss();
+}
+
+function getPose(a){if(a.hp<=0)return "ko";if(a.ward>0)return "sleep";if(a.bound>0||a.command>0)return "idle";if(a===b&&a.action&&!a.action.done)return "prep-"+a.action.type;if(a.hit>0)return "hurt";if(a.action){if(a.action.type==="skill"||(a===b&&!["jab","heavy"].includes(a.action.type)))return a.id==="fighter1"&&a.action.which===0?"sleep":"skill";return a.action.type}if(a.guard)return "guard";if(a.y>0)return "jump";if(a===p&&((keys.a||keys.d)&&a.root===0&&mode==="fight"))return "walk";if(a===b&&mode==="fight"&&Math.abs(p.x-b.x)>43&&a.root===0&&a.stun===0)return "walk";if(a.ward>0&&a.id==="fighter1")return "sleep";return "idle"}
+function ellipse(c,x,y,rx,ry,color){for(let j=-ry;j<=ry;j++){let s=Math.sqrt(Math.max(0,1-j*j/(ry*ry)))*rx;rect(c,x-s,y+j,2*s,1,color)}}
+function render(dt){ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0?Math.round(rnd(-shake,shake)):0,sy=shake>0?Math.round(rnd(-shake,shake)/2):0;ctx.save();ctx.translate(sx,sy);let line=mode==="story"&&dialogue?dialogue.lines[dialogue.i]:null,inside=line&&line.scene==="classroom",awakeningCut=campaign===2&&mode==="story"&&phase===3&&dialogue?.lines===s2Story[3];
+ ctx.drawImage(inside?classroom:campaign===2&&phase<5?voidRoom:bg,0,0);if(campaign===3&&kRuin&&!inside)drawKRuins();if(campaign>=4&&!inside){if(campaign!==5||!s5Restored)drawTrainingGround();else if(s5RestoreProgress<1.4){s5RestoreProgress=Math.min(1.4,s5RestoreProgress+dt);drawTrainingGround();const reveal=Math.ceil(W*s5RestoreProgress/1.4);if(reveal>0)ctx.drawImage(bg,0,0,reveal,H,0,0,reveal,H)}}if(campaign===2&&phase===5&&!inside)drawCosmicSky();
+ if(inside){for(let i=0;i<roster.length;i++){let x=82+i*102;ellipse(ctx,x,194,17,3,"#6d675c");drawFighter(ctx,roster[i].id,x,194,i<2?1:-1,"idle",lastTime*.001,.77)}}
+ if(!inside){
+ for(let z of zones){
+  let rad=z.radius,r=z.kind==="wave"?Math.min(rad,Math.max(0,(z.max-z.ttl)*z.speed)):rad;
+  if(z.kind==="mud"){ellipse(ctx,z.x,FLOOR+1,rad,8,"#4d415e");ellipse(ctx,z.x,FLOOR,Math.max(4,rad-5),5,"#716079");for(let i=0;i<9;i++){let xx=z.x+Math.cos(i*2.3+lastTime*.001)*rad*.8;rect(ctx,xx,FLOOR-1+Math.sin(i)*3,4,1,"#9680a9")}}
+  else if(z.kind==="bloom"){drawFlowers(z)}
+  else if(z.kind==="gap"){ellipse(ctx,z.x,FLOOR+2,rad,7,"#312d41");for(let i=0;i<7;i++)stripe(ctx,[z.x,FLOOR],[z.x+Math.cos(i*.96)*rad,FLOOR+Math.sin(i)*9],1,"#a3dfa5")}
+  else if(z.kind==="support"){rect(ctx,z.x-rad,FLOOR-2,rad*2,4,"#74aaab");rect(ctx,z.x-rad,FLOOR-3,rad*2,1,"#d2ffde");for(let i=0;i<6;i++)rect(ctx,z.x-rad+i*(rad*2/6),FLOOR+1,4,2,"#427b81")}
+  else if(z.kind==="cracked"){for(let i=0;i<11;i++){let xx=z.x+(i-5)*rad/5;if(xx<0||xx>W)continue;stripe(ctx,[xx,FLOOR],[xx+7,FLOOR+6],1,"#655456");stripe(ctx,[xx+7,FLOOR+6],[xx+2,FLOOR+12],1,"#655456")}}
+  else if(z.kind==="wave"){ellipse(ctx,z.x,FLOOR+1,Math.max(1,r),4,rgba("#f66a79",.55));rect(ctx,z.x-r,FLOOR-2,3,6,"#ffe0a5");rect(ctx,z.x+r,FLOOR-2,3,6,"#ffe0a5")}
+ }
+
+ // thin drifting dust and smoke
+ for(let i=0;i<9;i++){let t=lastTime*.00012+i*1.21;let x=353+Math.sin(t*2+i)*18+i%3*4,y=197-((t*19+i*15)%79);ellipse(ctx,x,y,8+i%4*3,3+i%3,rgba("#c1b6aa",Math.max(.04,.18-(197-y)*.0015)))}
+ for(let a of (campaign===4&&phase===3?[]:campaign===5&&phase===4?[]:awakeningCut?[]:(campaign===2&&phase===5||campaign===3&&kGone)?[p]:[p,b])){let y=FLOOR-a.y+Math.round(a.sink*13);ellipse(ctx,a.x,FLOOR+1,22,4,rgba("#27303b",.45-a.y*.002));if(a.root>0){ellipse(ctx,a.x,FLOOR-1,22,6,a===b?"#68617d":"#b074b4");ellipse(ctx,a.x,FLOOR-2,15,3,"#483c59")}if(a.ward>0||a.inv>0||a.buff>0||a.favor>0||a.read>0||a.borrowUp>0){let color=a.buff>0?"#ffc670":a.color;for(let i=0;i<10;i++){let ang=i*Math.PI/5+lastTime*.003;rect(ctx,a.x+Math.cos(ang)*29,y-47+Math.sin(ang)*49,2,3,color)}}if(a===b&&a.action&&!a.action.done&&a.action.type==="collapse"){let target=a.action.target,r=a.action.radius||108;ellipse(ctx,target,FLOOR,r,8,rgba("#fa637d",.27));rect(ctx,target-r,FLOOR-8,r*2,1,"#f37381");rect(ctx,target-r,FLOOR+7,r*2,1,"#f37381");for(let i=0;i<14;i++)rect(ctx,target-r+i*(r*2/14),FLOOR-4,5,2,"#ffbeb3")}
+ if(a===b&&a.action&&!a.action.done)drawEnemyTelegraph(a,y);if(a.causal>0)dotRing(a.x,y-53,31,57,"#d5b3ff",44,lastTime*.001);if(a.command>0){for(let i=0;i<3;i++)dotRing(a.x,y-30-i*22,24,7,"#e5baff",22)}
+ if(a.extreme>0){dotRing(a.x,y-53,42,57,"#fff0ae",48,lastTime*.0015);dotRing(a.x,y-51,50,64,"#8af1dc",48,-lastTime*.0015)}if(a.six>0)drawSixArms(a,y);if(a.ghost>0)ctx.globalAlpha=.36;if(a.hit>0&&Math.floor(a.hit*35)%2===0)ctx.globalAlpha=.65;drawFighter(ctx,a.def.sprite||a.id,a.x,y,a.face,getPose(a),a===b&&a.action&&!a.action.done?0:lastTime*.001,1.04);ctx.globalAlpha=1;
+ if(a.action&&a.action.done&&a.action.t<a.action.wind+.15&&["jab","heavy"].includes(a.action.type)){let ax=a.x+a.face*33,ay=y-68;poly(ctx,[[ax-a.face*10,ay-7],[ax+a.face*20,ay-3],[ax+a.face*32,ay+3],[ax+a.face*5,ay+7]],rgba(a===p?"#f9e7b8":"#f79baf",.66))}
+ if(a.ward>0&&a.id==="fighter1"){ctx.fillStyle="#c8faff";ctx.font="bold 9px monospace";ctx.fillText("Z",a.x+18,y-103);ctx.fillText("z",a.x+25,y-112)}
+ if(a.borrowDown>0){for(let i=0;i<5;i++)rect(ctx,a.x-22+i*10,y-100+(i%2)*5,3,3,rgba("#a8a6ba",.75))}if(a.weak>0){for(let i=0;i<4;i++)rect(ctx,a.x+a.face*(15+i%2*3),y-50+i*4,3,5,"#8b7299")};if(a.bound>0||a.stun>0&&a.root>0){rect(ctx,a.x-10,y-110,3,3,"#cda2ff");rect(ctx,a.x+7,y-106,3,3,"#cda2ff")}
+ }
+ if(awakeningCut)drawAwakeningCutscene(dialogue.i);if(campaign===3&&kRuin)drawKRuinAllies();if(campaign===4&&phase===3)drawMentorScene();if(campaign===5)drawFinalScene();
+ } // arena characters and terrain
+ for(let f of fx){let prog=1-f.ttl/f.max;if(f.kind==="borrow"){let xx=f.x+(f.to-f.x)*prog,yy=f.y-Math.sin(prog*Math.PI)*37;stripe(ctx,[xx-8,yy+2],[xx+8,yy-2],4,"#d1e0e0");stripe(ctx,[xx-8,yy],[xx+8,yy-4],1,"#f5fff5");rect(ctx,xx-10,yy-3,2,2,f.color)}
+ else if(f.kind==="ring"||f.kind==="ground"||f.kind==="mud"||f.kind==="collapse"){let rad=f.rad*(.4+.8*prog);let ry=f.kind==="ring"?rad*.7:rad*.15;ctx.globalAlpha=Math.max(0,f.ttl/f.max);for(let i=0;i<42;i++){let ang=i/42*Math.PI*2;rect(ctx,f.x+Math.cos(ang)*rad,f.y+Math.sin(ang)*ry,2,2,f.color)}if(f.kind==="collapse"||f.kind==="mud"){for(let i=0;i<15;i++){let ang=i/15*Math.PI*2;stripe(ctx,[f.x,f.y],[f.x+Math.cos(ang)*rad,f.y+Math.sin(ang)*ry],1,f.color)}}ctx.globalAlpha=1}
+ else if(f.kind==="text"){ctx.globalAlpha=Math.min(1,f.ttl*4);ctx.textAlign="center";ctx.font="bold 11px monospace";ctx.lineWidth=3;ctx.strokeStyle="#27253b";ctx.strokeText(f.text,Math.round(f.x),Math.round(f.y));ctx.fillStyle=f.color;ctx.fillText(f.text,Math.round(f.x),Math.round(f.y));ctx.textAlign="start";ctx.globalAlpha=1}
+ else{rect(ctx,f.x,f.y,f.size,f.size,f.color)}}
+ drawSkillEffects();if(mode==="clear")drawVictoryEffects();ctx.restore();if(flash>0){rect(ctx,0,0,W,H,rgba("#fff4de",flash*.6))}
+ if(mode!=="paused"){skillFx=skillFx.filter(f=>(f.ttl-=dt)>0);for(let f of fx){f.ttl-=dt;if(f.vx!=null){f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.kind!=="text")f.vy+=170*dt}}fx=fx.filter(f=>f.ttl>0);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt)}
+}
+function updateHUD(){if(!p||!b)return;updateEnemyCue();const shell=document.querySelector(".cabinet");if(shell.dataset.mode!==mode)shell.dataset.mode=mode;$("pname").textContent=p.name;$("phealth").style.width=p.hp/p.max*100+"%";$("bhealth").style.width=b.hp/b.max*100+"%";$("phptext").textContent=p.hp+" / "+p.max;$("bhptext").textContent=b.hp+" / "+b.max;$("penergy").style.width=p.sp+"%";$("spnum").textContent=Math.floor(p.sp);$("timer").textContent=Math.ceil(clock).toString().padStart(2,"0");$("phaseLabel").textContent=campaign===1?"BARUGUNO / PHASE "+phase:"第"+campaign+"期 / SECTION "+phase;$("bossName").textContent=b.name;$("bossAbilities").textContent=b.def.kind==="beans"?"重圧":b.def.kind==="k"?"絶対命令 / 因果掌握 / 完全観測":b.def.kind==="memory"?"追憶 / 幻影":b.def.kind==="space"?"空間偏向 / 転移":"崩壊 / 転移 / 拘束";$("stageName").textContent=campaign>=4&&!(campaign===5&&s5Restored)?"荒野":campaign===3&&kRuin?"消えた街":campaign===2&&phase<5?"第零教室・異空間":"とある高専・校庭";$("pstatus").textContent=p.extreme>0?"一番好き・極":p.ghost>0?"透過中":p.abilitiesLost?(p.radiation?"直接放射":"能力喪失"):p.command>0?"絶対命令":p.bound>0?"接触拘束":p.ward>0?"睡眠中":p.read>0?"行動予知":p.borrowUp>0?"攻撃力＋30%":p.sink>.45?"沈下中":p.six>0?"六本腕 発動中":p.buff>0?"限界突破":p.revived?"復活使用済":p.guard?"GUARD":mode==="fight"?"FIGHT":"READY";$("bstatus").textContent=b.causal>0?"因果掌握":b.weak>0?"腕・能力弱体化":b.borrowDown>0?"攻撃力−30%":b.sink>.45?"沈下中":b.root>0?"足場喪失":b.action?"攻撃準備":mode==="fight"?"FIGHT":"READY";$("combo").textContent=combo>=2?combo+" HIT!":"";
+ $("round").textContent="第"+phase+"幕";
+ const forecast=$("forecast");forecast.hidden=!(mode==="fight"&&p.read>0);if(!forecast.hidden){let next=b.action&&!b.action.done?b.action.type:b.plan;forecast.textContent=next?"一手先 / "+p.read.toFixed(1)+"秒\n"+moveNames[next]:"一手先：予測中"}
+ }
+function frame(now){let dt=Math.min(.035,(now-lastFrame||16)/1000);lastFrame=now;lastTime=now;if(mode==="fight"&&!portraitBlocked())step(dt);if(mode==="clear"&&!portraitBlocked())tickVictory(dt);if(mode==="awakening"&&!portraitBlocked())tickCosmic(dt);pressed={};render(dt);updateHUD();requestAnimationFrame(frame)}
+function overlay(show,title,description,button,back=false){$("overlay").classList.toggle("hidden",!show);$("overlayTitle").textContent=title||"";$("overlayDesc").textContent=description||"";$("start").innerHTML=button?button+' <span>▶</span>':"";$("return").hidden=!back;$("overlayHelp").hidden=!back;$("overlaySettings").hidden=!back;$("titleReturn").hidden=!back}
+const introStory=[
+ {speaker:"ナレーション",scene:"classroom",text:"午前10時30分。とある高専。\n4人はいつも通り、同じ教室にいた。"},
+ {speaker:"上村",scene:"classroom",text:"「高瀬、起きろ！ もう授業だぞ」"},
+ {speaker:"高瀬",scene:"classroom",text:"「……あと五分」"},
+ {speaker:"松浦",scene:"classroom",text:"「まあまあ。放課後、ラーメンでも行こうぜ」"},
+ {speaker:"ナレーション",scene:"classroom",text:"その瞬間――ドンッ！！\n校舎が揺れ、校庭から黒い煙が上がった。"},
+ {speaker:"バルグーノ",text:"「俺の名前はバルグーノ。この世界を手に入れに来た」"},
+ {speaker:"今村",text:"「気をつけて。崩壊、転移……触れられたら動きを止められる！」"}
+];
+const phase2Story=[
+ {speaker:"今村",text:"「転移する先を読めば、逃げ道を塞げる。連携しよう！」"},
+ {speaker:"松浦",text:"「俺が足場を泥にする。今のうちだ！」"},
+ {speaker:"バルグーノ",text:"「なるほど。お前たち、なかなかやるな」"}
+];
+const phase3Story=[
+ {speaker:"バルグーノ",text:"「負けるわけにはいかない。この世界ごと壊してやる！」"},
+ {speaker:"高瀬",text:"「ここは、俺たちの場所だ。俺はここが一番好きだから」"},
+ {speaker:"上村",text:"「くだらなくて結構。俺たちは、ここを守る！」"}
+];
+const endingStory=[
+ {speaker:"バルグーノ",text:"「……この宇宙は、かつて別の宇宙が滅びた後に生まれた。俺には、世界を手に入れる以外の生き方が分からなかった」"},
+ {speaker:"上村",text:"「意味なんて考えたことねえよ。仲間だから助ける。それだけだ」"},
+ {speaker:"高瀬",text:"「俺は、みんなといるのが好きだから」"},
+ {speaker:"ナレーション",text:"バルグーノは静かに目を閉じた。\n振り返ったとき、そこにはもう誰もいなかった。"},
+ {speaker:"松浦",scene:"classroom",text:"「ところで、今日どうする？ 飯でも行くか」"},
+ {speaker:"高瀬",scene:"classroom",text:"「ラーメン。一番好きだから」"},
+ {speaker:"ナレーション",scene:"classroom",text:"何も変わらない日常。\n4人の物語は、まだ続いていく。"}
+];
+const charIds={"高瀬":"fighter1","上村":"fighter2","今村":"fighter3","松浦":"fighter4","バルグーノ":"boss","追憶の能力者":"memory","空間系能力者":"space","K":"k","ビーンズ師匠":"beans","ビーンズ":"beans"};
+function startDialogue(lines,chapter,after){
+ dialogue={lines,i:0,chapter,after};delete document.querySelector(".cabinet").dataset.kEvent;mode="story";$("callout").classList.remove("show");$("skillBanner").classList.remove("show");
+ $("storyPanel").hidden=false;$("overlay").classList.add("hidden");$("forecast").hidden=true;
+ $("battleState").textContent="ストーリー";for(const k of Object.keys(keys))input(k,false);pressed={};
+ showDialogue();
+}
+function showDialogue(){
+ const line=dialogue.lines[dialogue.i];if(campaign===3&&phase===4)kStoryCue(line);if(campaign>=4)laterStoryCue(line);$("storyChapter").textContent=dialogue.chapter;$("storySpeaker").textContent=line.speaker;
+ $("storyLine").textContent=line.text;$("storyNext").textContent=dialogue.i===dialogue.lines.length-1?"進む":"次へ";
+ const cv=$("storyFace"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.clearRect(0,0,cv.width,cv.height);
+ rect(c,0,0,72,80,"#29394e");let id=charIds[line.speaker];if(id){drawFighter(c,id,36,id==="boss"?178:167,1,"idle",0,1.57)}
+ else{for(let i=0;i<30;i++)rect(c,(i*19+11)%72,(i*17+7)%80,2,2,i%3===0?"#e8d6ae":"#809eb2");c.fillStyle="#dcbf89";c.font="bold 15px monospace";c.textAlign="center";c.fillText("STORY",36,43);c.textAlign="start"}
+}
+function nextDialogue(skip=false){
+ if(mode!=="story"||!dialogue)return;
+ if(skip||++dialogue.i>=dialogue.lines.length){const after=dialogue.after;dialogue=null;$("storyPanel").hidden=true;after();return}
+ showDialogue()
+}
+function selection(){
+ if(campaign===5&&!season4Clear||campaign===4&&!season3Clear||campaign===3&&!season2Clear||campaign===2&&!season1Clear)campaign=1;if(campaign===2&&selected===2)selected=0;chooseUI();setScreens("select");$("newGameNotice").hidden=!checkpoint; $("selectDifficulty").textContent=$("difficulty").value.toUpperCase();for(const k of Object.keys(keys))input(k,false);pressed={};document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");mode="select";prepare();chooseUI();updateThirdUI();$("settingsPanel").hidden=true;settingsResume=false;$("helpPanel").hidden=true;helpResume=false;$("storyPanel").hidden=true;$("difficulty").disabled=false;$("storyToggle").disabled=campaign>=2;if(campaign>=2)$("storyToggle").checked=true;
+ updateCampaignSelection();$("battleState").textContent="キャラクターを選択";$("stateDot").style.background="#83e8ce";$("pause").textContent="Ⅱ";$("overlayStats").textContent="";
+ overlay(true,"この場所を、守れ。","4人から1人を選び、バルグーノに挑め。",$("storyToggle").checked?"物語を始める":"対戦開始");$("selectStart").textContent=$("storyToggle").checked?"物語を始める ▶":"対戦開始 ▶";
+ setLog(p.name+"「"+p.def.quote+"」")
+}
+function continueFight(){
+ mode="fight";chooseUI();updateThirdUI();requestAnimationFrame(applyLayout);$("storyPanel").hidden=true;$("battleState").textContent="対戦中";$("pause").textContent="Ⅱ";overlay(false);announce("FIGHT!");sound(490,.23,"triangle",.05)
+}
+function play(){
+ if(portraitBlocked())return;
+ storyEnabled=$("storyToggle").checked;
+ beginSection(null);
+}
+function beginSection(cp){
+ if(portraitBlocked())return;if(cp)campaign=cp.campaign||1;if(campaign>=4){if(campaign===4&&!season3Clear||campaign===5&&!season4Clear){mainMenu();return}startLaterSeason(campaign,cp?.section||1,cp||null);return}if(campaign===3){if(!season2Clear){mainMenu();return}startSeason3(cp?.section||1,cp||null);return}if(campaign===2){if(!season1Clear){mainMenu();return}startSeason2(cp?.section||1,cp||null);return}
+ if(cp){selected=cp.character;$("difficulty").value=cp.difficulty;$("storyToggle").checked=cp.story;storyEnabled=cp.story;chooseUI()}
+ setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");
+ for(const k of Object.keys(keys))input(k,false);pressed={};prepare();storyEnabled=$("storyToggle").checked;
+ if(cp){phase=cp.section;b.hp=phase===1?b.max:Math.ceil(b.max*(phase===2?.65:.32))-1;p.revived=cp.revived===true&&p.id==="fighter2";clock=120}
+ else saveCheckpoint(1);
+ $("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);$("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
+ if(storyEnabled){
+  const lines=phase===1?[...introStory,{speaker:p.name,text:"「"+p.def.quote+"」"}]:phase===2?phase2Story:phase3Story;
+  startDialogue(lines,sectionNames[phase],continueFight)
+ }else continueFight();
+ setLog(cp?"第"+phase+"幕から再挑戦！":p.name+"「"+p.def.quote+"」");
+}
+function retrySection(){
+ if(portraitBlocked())return;
+ if(checkpoint&&checkpoint.character===selected&&checkpoint.difficulty===$("difficulty").value)beginSection(checkpoint);
+ else play();
+}
+
+function pauseGame(){if(mode!=="fight")return;for(const k of Object.keys(keys))input(k,false);pressed={};mode="paused";$("pause").textContent="▶";$("battleState").textContent="一時停止";overlay(true,"PAUSE","対戦を一時停止しました。","再開",true)}
+function togglePause(){if(mode==="fight")pauseGame();else if(mode==="paused"&&!portraitBlocked()){requestAnimationFrame(applyLayout);mode="fight";$("pause").textContent="Ⅱ";$("battleState").textContent="対戦中";overlay(false);announce("FIGHT!")}}
+function end(win,timeout=false){
+ if(mode!=="fight")return;if(win&&campaign>=4){advanceLaterSeason();return}if(win&&campaign===3){finishKBattle();return}if(win&&campaign===2){nextSeasonSection();return}
+ mode="result";result=win?"win":"lose";for(const k of Object.keys(keys))input(k,false);pressed={};
+ const showResult=()=>{
+  mode="result";$("storyPanel").hidden=true;$("battleState").textContent=win?"勝利":"敗北";$("stateDot").style.background=win?"#78e1b8":"#f38585";
+  $("overlayStats").textContent="残り時間 "+Math.ceil(clock)+"秒 / 累計勝利 "+bestWins+"回";$("overlayStats").style.cssText="font-size:11px;color:#bac9e0;margin-bottom:10px;";
+  overlay(true,win?"一番好き。":timeout?"TIME UP":"YOU LOSE",win?"この場所を守り抜いた！":("第"+phase+"幕の開始地点から再挑戦できます。"),win?"第2期へ":"第"+phase+"幕から再挑戦",true);
+ };
+ if(win){unlockSeason2();clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}setLog("バルグーノ「……お前たち」");startVictory(()=>{if(storyEnabled)startDialogue(endingStory,"最終幕　一番好き",showResult);else showResult()});return
+ }else{announce(timeout?"TIME UP":"DEFEAT");setLog(b.name+"「もう終わりだ」");sound(100,.4,"triangle",.05)}
+ showResult();
+}
+
+function drawCards(){const el=$("cards");el.innerHTML="";roster.forEach((r,i)=>{let button=document.createElement("button");button.className="char-card"+(i===selected?" selected":"");button.setAttribute("aria-pressed",String(i===selected));button.innerHTML='<canvas class="portrait" width="96" height="80" aria-hidden="true"></canvas><span class="pick">1P</span><div class="char-caption"><b>'+r.name+'</b><small>'+r.role+'</small></div>';el.append(button);const cv=button.querySelector("canvas"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;for(let y=0;y<80;y++){rect(c,0,y,96,1,rgba(r.color,.08+y*.0016))}for(let x=-40;x<160;x+=14)stripe(c,[x,0],[x-30,80],1,rgba(r.color,.15));ellipse(c,48,90,28,9,rgba(r.color,.3));drawFighter(c,r.id,48,188,1,"idle",0,1.65);for(let y=0;y<80;y+=4)rect(c,0,y,96,1,"#10172912");button.addEventListener("click",()=>{if(mode!=="select"||campaign===2&&i===2)return;selected=i;chooseUI();selection()})})}
+function chooseUI(){const r=campaign>=4&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
+ $("buttonSkill1").textContent=r.skills[0][0];$("buttonSkill2").textContent=r.skills[1][0];$("buttonSkill2Key").textContent=r.id==="fighter2"?"自動":keyLabel(settings.keys.u);
+ $("abilityTip").textContent=({fighter1:"寝落ち中は行動できません。能力1で起きられます。一番好きはダメージではなく反撃の機会を作ります。",fighter2:"残りHPが少ないほど攻撃が強くなります。もう一度は1戦につき1回、自動で発動します。",fighter3:"予測が表示されたら移動・ジャンプ・ガードで対処。「それ、借りるね」は攻撃力を借りる能力。8秒間の強化中に反撃しましょう。",fighter4:"泥沼は敵味方とも影響します。ジャンプで抜け、敵の腕に触れられる距離で価値を奪いましょう。"})[r.id];
+ $("selectedName").textContent=r.full;$("roleLabel").textContent=r.role;for(let i=0;i<2;i++){$("skill"+(i+1)).textContent=r.skills[i][0];$("desc"+(i+1)).textContent=r.skills[i][1];$("cost"+(i+1)).textContent=typeof r.skills[i][2]==="number"?"SP "+r.skills[i][2]:r.skills[i][2];}$("cost2").previousElementSibling.previousElementSibling.textContent=r.id==="fighter2"?"AUTO":keyLabel(settings.keys.u);refreshKeyLabels();updateThirdUI();if(campaign>=4)updateLaterAbilityUI(r);else resetAbilityLocks();document.querySelectorAll(".char-card").forEach((e,i)=>{e.classList.toggle("selected",i===selected);e.setAttribute("aria-pressed",String(i===selected))})}
+function openHelp(){
+ if(!$("helpPanel").hidden||!$("settingsPanel").hidden)return;
+ helpResume=mode==="fight";if(helpResume)pauseGame();
+ for(const k of Object.keys(keys))input(k,false);pressed={};$("helpPanel").hidden=false;$("helpClose").focus();
+}
+function closeHelp(){
+ if($("helpPanel").hidden)return;$("helpPanel").hidden=true;
+ const resume=helpResume;helpResume=false;if(resume&&mode==="paused")togglePause();
+}
+function toggleMute(){muted=!muted;$("mute").textContent=muted?"♪ OFF":"♪ ON";$("gameMute").textContent=muted?"♪ OFF":"♪";if(!muted)sound(360,.1,"triangle")}
+$("selectStart").addEventListener("click",play);$("selectHelp").addEventListener("click",openHelp);$("overlayHelp").addEventListener("click",openHelp);$("gameHelp").addEventListener("click",openHelp);$("helpClose").addEventListener("click",closeHelp);$("gamePause").addEventListener("click",togglePause);$("gameMute").addEventListener("click",toggleMute);
+if(document.fullscreenEnabled&&document.querySelector(".cabinet").requestFullscreen){
+ $("fullscreen").hidden=false;$("fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else {await document.querySelector(".cabinet").requestFullscreen();if(isMobile())try{await screen.orientation?.lock?.("landscape")}catch{}}}catch{setLog("全画面に切り替えられませんでした。スマホは横向きがおすすめです。")}});
+}
+$("start").addEventListener("click",()=>{if(mode==="paused")togglePause();else if(mode==="select")play();else if(mode==="result"){if(result==="win"){if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
+$("storyNext").addEventListener("click",()=>nextDialogue());$("storySkip").addEventListener("click",()=>nextDialogue(true));$("storyToggle").addEventListener("change",()=>{if(mode==="select")selection()});
+$("return").addEventListener("click",selection);$("reset").addEventListener("click",mainMenu);$("titleReturn").addEventListener("click",mainMenu);$("storyMenu").addEventListener("click",mainMenu);$("pause").addEventListener("click",togglePause);$("difficulty").addEventListener("change",()=>{if(mode==="select")prepare()});$("mute").addEventListener("click",toggleMute);
+const actionLabels={a:"左移動",d:"右移動",w:"ジャンプ",s:"ガード",j:"弱攻撃",k:"強攻撃",l:"能力1",u:"能力2",i:"能力3",p:"一時停止"};
+const defaultKeys={a:"a",d:"d",w:"space",s:"g",j:"h",k:"j",l:"k",u:"l",i:"i",p:"p"};
+const defaultPositions={desktop:{a:[5,91],w:[12,91],d:[19,91],s:[26,91],j:[74,91],k:[81,91],l:[88,91],u:[95,91],i:[95,77]},mobile:{a:[8,83],d:[20,83],w:[8,63],s:[20,63],j:[80,63],k:[92,63],l:[80,83],u:[92,83],i:[92,43]}};
+const copy=o=>JSON.parse(JSON.stringify(o));
+function newProfile(profile){return {size:100,pos:copy(defaultPositions[profile])}}
+function defaults(){return {keys:copy(defaultKeys),layouts:{desktop:newProfile("desktop"),mobile:newProfile("mobile")}}}
+let settings=defaults(),settingsDraft=null,settingsResume=false,settingsTab="keys",captureKey=null,dragAction=null;
+function canonicalKey(k){k=String(k||"").toLowerCase();return k===" "||k==="spacebar"?"space":k}
+function validKey(k){return typeof k==="string"&&(/^[a-z0-9]$/.test(k)||["space","arrowleft","arrowright","arrowup","arrowdown"].includes(k))}
+function keyLabel(k){return ({space:"SPACE",arrowleft:"←",arrowright:"→",arrowup:"↑",arrowdown:"↓"})[k]||String(k||"").toUpperCase()}
+function isMobile(){return typeof window.matchMedia==="function"&&window.matchMedia("(pointer:coarse)").matches}
+function portraitBlocked(){return isMobile()&&window.matchMedia("(orientation:portrait)").matches}
+function currentProfile(){return isMobile()||(window.innerHeight>0&&window.innerHeight<=610)?"mobile":"desktop"}
+function loadSettings(){
+ try{const stored=JSON.parse(localStorage.getItem("ichiban-fighters-settings-v2")||"null");if(!stored)return;const ks=stored.keys;if(ks&&Object.keys(defaultKeys).filter(a=>a!=="i").every(a=>validKey(ks[a]))){const existing=Object.keys(defaultKeys).filter(a=>a!=="i").map(a=>ks[a]);if(new Set(existing).size===existing.length){settings.keys=Object.fromEntries(Object.keys(defaultKeys).filter(a=>a!=="i").map(a=>[a,ks[a]]));settings.keys.i=validKey(ks.i)&&!existing.includes(ks.i)?ks.i:["i","m","n","o","v","b","1","2"].find(k=>!existing.includes(k))||Object.keys(defaultKeys).map(a=>defaultKeys[a]).find(k=>!existing.includes(k))||"0";}}
+ for(let profile of ["desktop","mobile"]){let v=stored.layouts?.[profile];if(!v)continue;if(profile==="mobile"){const old={a:[6,91],d:[16,91],w:[6,74],s:[16,74],j:[84,74],k:[94,74],l:[84,91],u:[94,91]};if(Object.keys(old).every(k=>Array.isArray(v.pos?.[k])&&v.pos[k][0]===old[k][0]&&v.pos[k][1]===old[k][1])){settings.layouts[profile].size=Number.isFinite(v.size)?clamp(v.size,75,135):100;continue}}settings.layouts[profile].size=Number.isFinite(v.size)?clamp(v.size,75,135):100;for(let a of Object.keys(defaultPositions[profile]))if(Array.isArray(v.pos?.[a])&&v.pos[a].length===2&&v.pos[a].every(Number.isFinite))settings.layouts[profile].pos[a]=v.pos[a].map(x=>clamp(x,0,100))}
+ }catch{}
+}
+function refreshKeyLabels(){
+ const controlling=campaign>=4&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];
+ for(const el of document.querySelectorAll(".control[data-key]")){let a=el.dataset.key;let small=el.querySelector("small");if(small)small.textContent=a==="u"&&controlling.id==="fighter2"?"自動":keyLabel(settings.keys[a])}
+ for(const el of document.querySelectorAll("[data-help-key]")){let a=el.dataset.helpKey;let text=keyLabel(settings.keys[a]);if(a==="u"&&controlling.id==="fighter2")text="AUTO";el.textContent=["l","u","i"].includes(a)?text:actionLabels[a]+" / "+text}
+}
+function buttonSize(profile,sz){return {w:(profile==="desktop"?6.7:10.1)*sz/100,h:(profile==="desktop"?10.1:15.5)*sz/100}}
+function placeControl(el,pos,profile,size,area,preview=false){
+ const dims=buttonSize(profile,size);const w=preview?dims.w:clamp(dims.w*area.width/100,44,140)/area.width*100;const h=preview?dims.h:clamp(dims.h*area.height/100,44,95)/area.height*100;
+ let x=clamp(pos[0],w/2+0.7,100-w/2-.7),y=clamp(pos[1],h/2+0.7,100-h/2-.7);
+ Object.assign(el.style,{left:x+"%",top:y+"%",width:w+"%",height:h+"%"});
+}
+function applyLayout(){
+ const deck=$("touchDeck"),area=$("arena");if(!deck||!area?.getBoundingClientRect)return;
+ deck.classList.add("custom-layout");const rect=area.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return;const profile=currentProfile(),layout=settings.layouts[profile];for(let el of deck.querySelectorAll(".control[data-key]"))placeControl(el,layout.pos[el.dataset.key],profile,layout.size,rect);
+}
+function settingsMessage(s){$("settingsMsg").textContent=s||""}
+function renderKeyEditor(){
+ const grid=$("keyGrid");grid.innerHTML="";
+ for(let [a,label] of Object.entries(actionLabels)){const row=document.createElement("div");row.className="key-setting";const span=document.createElement("span");span.textContent=label;const button=document.createElement("button");button.type="button";button.textContent=captureKey===a?"入力…":keyLabel(settingsDraft.keys[a]);button.classList.toggle("listening",captureKey===a);button.addEventListener("click",()=>{captureKey=a;settingsMessage(label+"に割り当てるキーを押してください。Escでキャンセル。");renderKeyEditor()});row.append(span,button);grid.append(row)}
+}
+function settingsKeyInput(e){
+ if(captureKey){e.preventDefault();if(e.repeat)return;let k=canonicalKey(e.key);if(k==="escape"){captureKey=null;settingsMessage("変更をキャンセルしました。");renderKeyEditor();return}
+ if(!validKey(k)){settingsMessage("英数字、Space、矢印キーから選んでください。");return}
+ let a=captureKey,other=Object.keys(settingsDraft.keys).find(x=>x!==a&&settingsDraft.keys[x]===k);if(other){settingsDraft.keys[other]=settingsDraft.keys[a];settingsMessage(actionLabels[a]+"と"+actionLabels[other]+"のキーを入れ替えました。")}else settingsMessage(actionLabels[a]+"を "+keyLabel(k)+" に変更しました。");settingsDraft.keys[a]=k;captureKey=null;renderKeyEditor();return}
+ if(e.key==="Escape"){e.preventDefault();closeSettings(false)}
+}
+function renderLayoutEditor(){
+ if(!settingsDraft)return;const profile=$("layoutProfile").value==="mobile"?"mobile":"desktop",layout=settingsDraft.layouts[profile],preview=$("layoutPreview");preview.classList.toggle("mobile",profile==="mobile");$("layoutSize").value=layout.size;$("layoutSizeValue").textContent=layout.size+"%";
+ const cv=$("layoutCanvas"),c=cv.getContext("2d");c.drawImage(bg,0,0);drawFighter(c,roster[selected].id,125,FLOOR,1,"idle",0,1.04);drawFighter(c,"boss",354,FLOOR,-1,"idle",0,1.04);
+ const rect=preview.getBoundingClientRect?.()||{width:480,height:270};
+ for(const el of preview.querySelectorAll?.("[data-layout-action]")||[]){placeControl(el,layout.pos[el.dataset.layoutAction],profile,layout.size,rect,true)}
+}
+function switchSettingsTab(tab){
+ settingsTab=tab;captureKey=null;$("keysSettings").hidden=tab!=="keys";$("layoutSettings").hidden=tab!=="layout";$("keysTab").classList.toggle("current",tab==="keys");$("layoutTab").classList.toggle("current",tab==="layout");settingsMessage("");if(tab==="keys")renderKeyEditor();else renderLayoutEditor()
+}
+function openSettings(){
+ if(!$("settingsPanel").hidden||!$("helpPanel").hidden||mode==="clear")return;
+ settingsResume=mode==="fight";if(settingsResume)pauseGame();for(const a of Object.keys(keys))input(a,false);pressed={};settingsDraft=copy(settings);$("settingsPanel").hidden=false;$("layoutProfile").value=currentProfile();switchSettingsTab("keys");$("settingsClose").focus();
+}
+function closeSettings(save){
+ if($("settingsPanel").hidden)return;
+ if(save){settings=copy(settingsDraft);try{localStorage.setItem("ichiban-fighters-settings-v2",JSON.stringify(settings));setLog("操作設定を保存しました。")}catch{setLog("設定を反映しました（端末への保存はできませんでした）。")}refreshKeyLabels();applyLayout()}
+ settingsDraft=null;captureKey=null;dragAction=null;$("settingsPanel").hidden=true;const resume=settingsResume;settingsResume=false;if(resume&&mode==="paused")togglePause();
+}
+function initSettings(){
+ loadSettings();for(let id of ["menuSettings","selectSettings","gameSettings","overlaySettings"])$(id).addEventListener("click",openSettings);
+ $("settingsClose").addEventListener("click",()=>closeSettings(false));$("settingsSave").addEventListener("click",()=>closeSettings(true));$("keysTab").addEventListener("click",()=>switchSettingsTab("keys"));$("layoutTab").addEventListener("click",()=>switchSettingsTab("layout"));
+ $("layoutProfile").addEventListener("change",renderLayoutEditor);$("layoutSize").addEventListener("input",()=>{settingsDraft.layouts[$("layoutProfile").value].size=Number($("layoutSize").value);renderLayoutEditor()});
+ $("settingsDefaults").addEventListener("click",()=>{if(settingsTab==="keys"){settingsDraft.keys=copy(defaultKeys);captureKey=null;renderKeyEditor()}else{let profile=$("layoutProfile").value;settingsDraft.layouts[profile]=newProfile(profile);renderLayoutEditor()}settingsMessage("初期値に戻しました。保存すると反映されます。")});
+ const preview=$("layoutPreview");for(let a of Object.keys(defaultPositions.desktop)){let el=document.createElement("button");el.className="edit-control";el.dataset.layoutAction=a;el.textContent=({a:"←",d:"→",w:"↑"})[a]||actionLabels[a];el.setAttribute("aria-label",actionLabels[a]+"の配置");preview.append(el);
+ el.addEventListener("pointerdown",e=>{e.preventDefault();dragAction=a;el.classList.add("dragging");try{el.setPointerCapture(e.pointerId)}catch{}});
+ el.addEventListener("pointermove",e=>{if(dragAction!==a||!settingsDraft)return;const r=preview.getBoundingClientRect(),profile=$("layoutProfile").value,l=settingsDraft.layouts[profile],d=buttonSize(profile,l.size);l.pos[a]=[clamp((e.clientX-r.left)/r.width*100,d.w/2+.7,100-d.w/2-.7),clamp((e.clientY-r.top)/r.height*100,d.h/2+.7,100-d.h/2-.7)];placeControl(el,l.pos[a],profile,l.size,r,true)});
+ for(let event of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(event,()=>{if(dragAction===a)dragAction=null;el.classList.remove("dragging")});
+ }
+ const resized=()=>{if(portraitBlocked()&&mode==="fight")pauseGame();applyLayout();if(settingsDraft&&settingsTab==="layout")renderLayoutEditor()};window.addEventListener("resize",resized);window.addEventListener("orientationchange",resized);if(typeof ResizeObserver!=="undefined")new ResizeObserver(applyLayout).observe($("arena"));refreshKeyLabels();
+}
+
+const enemyCues={pressure:["重圧","手を上げる → 範囲外へ・ガード","#c0e4bc"],crush:["重圧・集中","両手に力 → 広い範囲から離れる","#f1cf9c"],command:["絶対命令","手を掲げる → 範囲外へ・ジャンプ・ガード","#d9b0ff"],causality:["因果掌握","胸元に手 → 無効化中は攻撃を控える","#f2c3ff"],observe:["完全観測","目元に手 → 攻撃を使い分ける","#c0baff"],result:["因果掌握・結果変更","手を伸ばす → 範囲外へ・ガード","#f3b1cc"],memory:["追憶の幻影","光る範囲から離れる","#f0d6a3"],distort:["空間偏向","攻撃を控えて回避","#b5baff"],jab:["打撃","拳を引く → ガード・後退","#ffa299"],heavy:["強打","拳を振り上げる → ガード・後退","#ffcb79"],bind:["拘束","手を伸ばす → 接触を避ける","#d4a1ff"],teleport:["転移","紫の残像 → 着地点から離れる","#bd9cff"],collapse:["崩壊","地面に手を伸ばす → ジャンプ","#ff827d"]};
+function updateEnemyCue(){let act=b.action,cue=$("enemyCue");cue.hidden=!(mode==="fight"&&act&&!act.done&&enemyCues[act.type]);if(!cue.hidden){const [name,hint,col]=enemyCues[act.type];$("enemyCueName").textContent=b.name+" / "+name;$("enemyCueHint").textContent=hint;cue.style.setProperty?.("--cue",col)}}
+function dotRing(x,y,rx,ry,color,n=36,offset=0,size=2){for(let i=0;i<n;i++){let a=i/n*Math.PI*2+offset;rect(ctx,x+Math.cos(a)*rx,y+Math.sin(a)*ry,size,size,color)}}
+function drawEnemyTelegraph(a,y){const act=a.action,t=clamp(act.t/act.wind,0,1),col=enemyCues[act.type]?.[2]||"#f898a0";const x=a.x;
+ if(["command","result","pressure","crush"].includes(act.type)){let xx=act.target??p.x,rr=act.type==="command"?50:act.type==="pressure"?45:act.type==="crush"?70:43;rect(ctx,xx-rr,FLOOR-5,rr*2,2,col);dotRing(xx,FLOOR-45,rr,44,col,42,t,2);for(let i=0;i<5;i++)rect(ctx,xx-rr+i*rr*.5,FLOOR-10,3,7,col)}
+ if(act.type==="causality"||act.type==="observe"){dotRing(x,y-55,27+t*11,50,col,44,t);dotRing(x,y-55,16+t*9,31,col,32,-t)}
+ if(["memory","distort"].includes(act.type)){let xx=act.target??p.x;dotRing(xx,FLOOR-48,34+t*8,47,col,34,t);dotRing(x,y-62,16+t*10,20,col,28);rect(ctx,xx-38,FLOOR-4,76,2,col)}
+ if(act.type==="jab"||act.type==="heavy"){let reach=act.type==="jab"?43:55;for(let i=0;i<7;i++)rect(ctx,x+a.face*(19+i*reach/9),y-46,3,2,rgba(col,.55+t*.35));dotRing(x+a.face*(act.type==="heavy"?14:5),y-(act.type==="heavy"?93:65),10+5*t,10+5*t,col,16)}
+ if(act.type==="bind"){let xx=x+a.face*36,yy=y-63;dotRing(xx,yy,15+t*8,18+t*10,col,22,0,2);for(let i=0;i<4;i++)rect(ctx,xx-5+i*4,yy-15+Math.abs(i-1)*2,2,5,col)}
+ if(act.type==="teleport"){let dest=act.destination??x;ellipse(ctx,dest,FLOOR+1,23,5,rgba(col,.48));dotRing(dest,FLOOR-46,19,42,rgba(col,.45+t*.5),40);for(let i=0;i<7;i++)rect(ctx,x-22+(i*7),y-98+((i*19)%65),3,12,rgba(col,.25+t*.5));rect(ctx,dest-14,FLOOR-9,28,2,col)}
+ if(act.type==="collapse"){const r=act.radius||108;for(let i=0;i<12;i++){let xx=act.target-r+(i+.5)*(r*2/12);rect(ctx,xx,FLOOR-5,4,2,rgba(col,.5+t*.5))}}
+}
+const visualColors={pressure:"#bce8b8",crush:"#f6d8ab",ghost:"#99f6dd",radiation:"#dcabe8",extreme:"#fff1b5",command:"#e1baff",causality:"#dfbaff",observe:"#b6b8ff",result:"#f1afda",failure:"#ffb8ab",six:"#ffbc6b",bloom:"#ef9aca",cosmic:"#fff6c7",memory:"#e6cca8",distort:"#b3b8ff",sleep:"#8adff7",nullify:"#b8f7ff",favor:"#ffde90",dog:"#ff9347",revive:"#ffe7ab",read:"#9ef0bc",borrow:"#bee7c5",sink:"#bd9cf2",steal:"#d2a2f7",bind:"#db9fff",teleport:"#b68bf8",collapse:"#ff8b70"};
+function skillVisual(a,kind,target,name){let color=visualColors[kind]||a.color;const max=kind==="failure"?1.65:kind==="revive"?1.3:kind==="favor"?1: .85;skillFx.push({kind,x:a.x,y:FLOOR-a.y,tx:target.x,ty:FLOOR-target.y,face:a.face,color,ttl:max,max});if(!name)return;const banner=$("skillBanner");banner.style.setProperty?.("--skill-color",color);$("skillActor").textContent=a.name;$("skillBannerName").textContent="『"+name+"』";banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show")}
+function drawSkillEffects(){for(let f of skillFx){let t=1-f.ttl/f.max,a=Math.min(1,f.ttl*3),x=f.x,y=f.y,tx=f.tx,ty=f.ty,c=f.color,col=rgba(c,a*.85);let n=24;
+ if(f.kind==="failure"){let radius=Math.max(1,Math.min(420,450*t));ellipse(ctx,x,y-45,radius,Math.max(1,radius*.43),rgba("#312438",a*.56));for(let i=0;i<64;i++){let ang=i*2.4,r=radius*(.3+(i%7)*.11),xx=x+Math.cos(ang)*r,yy=y-47+Math.sin(ang)*r*.55;rect(ctx,xx,yy,3+(i%6)*3,2+(i%5)*2,rgba(i%3?"#16121e":"#ffd2c2",a*.92))}dotRing(x,y-48,radius,radius*.48,col,64,t,3)}
+ else if(["six","bloom","cosmic","memory","distort","command","causality","observe","result","pressure","crush","ghost","radiation","extreme"].includes(f.kind)){let r=15+70*t;dotRing(x,y-50,r,r*.85,col,45,t,2);dotRing(tx,ty-50,20+45*t,35+12*t,col,42,-t);for(let i=0;i<20;i++){let angle=i*2.4+t;rect(ctx,x+Math.cos(angle)*r,y-50+Math.sin(angle)*r*.7,3,3,col)}}
+ else if(f.kind==="sleep"||f.kind==="nullify"){for(let j=0;j<3;j++){let r=14+48*t+j*13;dotRing(x,y-55,r,r*.85,rgba(c,a*(.95-j*.17)),36,j*.1,2)}for(let i=0;i<12;i++){let xx=x+Math.cos(i*2.4)*(15+40*t),yy=y-35-(i%5)*14-t*26;rect(ctx,xx,yy,2+i%2,2+i%2,col)}}
+ else if(f.kind==="favor"||f.kind==="revive"){for(let i=0;i<14;i++){let angle=i*Math.PI/7+t*.45,r=15+t*82;stripe(ctx,[x+Math.cos(angle)*12,y-52+Math.sin(angle)*12],[x+Math.cos(angle)*r,y-52+Math.sin(angle)*r],i%3===0?3:1,rgba(c,a*.45));rect(ctx,x+Math.cos(angle)*r,y-52+Math.sin(angle)*r,3,3,col)}dotRing(x,y-48,26+48*t,44+20*t,col,48,t);if(f.kind==="revive"){rect(ctx,x-12,y-129,24,126,rgba(c,a*.19));rect(ctx,x-2,y-129,4,126,rgba("#fff5d4",a*.52))}else{dotRing(tx,ty-45,15+30*t,32,rgba("#b9f8ec",a*.8),36)}}
+ else if(f.kind==="dog"){for(let i=0;i<20;i++){let xx=x+Math.sin(i*2.3+t*5)*(12+20*t),yy=y-((t*95+i*13)%100);poly(ctx,[[xx-3,yy+7],[xx,yy-12],[xx+5,yy+4]],rgba(i%3===0?"#fff1a1":c,a*.8))}dotRing(x,y-4,18+32*t,6,col,36)}
+ else if(f.kind==="read"){dotRing(tx,ty-52,31+12*t,37+10*t,col,48,t*2);for(let i=0;i<11;i++){let z=i/10;rect(ctx,x+(tx-x)*z,y-73+(ty-y)*z,5,1,col)}for(let i=0;i<4;i++){let dx=Math.cos(i*Math.PI/2)*34,dy=Math.sin(i*Math.PI/2)*42;rect(ctx,tx+dx-3,ty-52+dy-3,6,6,col)}}
+ else if(f.kind==="borrow"){dotRing(tx,ty-54,Math.max(6,31-20*t),Math.max(8,40-25*t),rgba("#b6c0c7",a*.7),36);dotRing(x,y-54,14+30*t,22+20*t,col,40);for(let i=0;i<20;i++){let z=clamp(t*1.5-i*.032,0,1),xx=tx+(x-tx)*z+Math.sin(i*2.7)*4,yy=ty-56+(y-ty)*z-Math.sin(z*Math.PI)*30+Math.sin(i*1.9)*6;rect(ctx,xx,yy,2+i%3,2+i%3,col);if(i%4===0)stripe(ctx,[xx,yy],[xx-(x-tx)*.07,yy+2],1,rgba(c,a*.6))}}
+ else if(f.kind==="sink"){ellipse(ctx,tx,FLOOR,Math.max(1,40*t),Math.max(1,8*t),rgba("#6d5283",a*.7));dotRing(tx,FLOOR,42*t,8*t,col,44);for(let i=0;i<18;i++){let xx=tx+Math.cos(i*2.8)*38*t,yy=FLOOR-5-Math.sin(t*Math.PI)*((i%7)+4);rect(ctx,xx,yy,3,3,col)}}
+ else if(f.kind==="steal"||f.kind==="bind"){let xx=tx-(f.face||1)*12;for(let i=0;i<18;i++){let z=i/17;rect(ctx,xx+(x-xx)*z+Math.sin(z*23+t*8)*3,ty-54+Math.cos(z*16+t*4)*9,3,3,col)}for(let j=0;j<3;j++)dotRing(tx,ty-37-j*16,20+5*t,7,col,26,j)}
+ else if(f.kind==="teleport"){for(let i=0;i<24;i++){let xx=x+(i%9-4)*6,yy=y-102+((i*17)%99);rect(ctx,xx,yy,2,Math.max(2,18*(1-t)),col)}dotRing(tx,ty-46,23+22*t,39,col,36,t)}
+ else if(f.kind==="collapse"){for(let i=0;i<14;i++){let dir=i%2?-1:1,r=(i+3)*11*t;stripe(ctx,[x,FLOOR],[x+dir*r,FLOOR+5+Math.sin(i)*5],1,col);rect(ctx,x+dir*r,FLOOR-10-Math.sin(t*Math.PI)*(i%5)*6,3,3,col)}}
+ }}
+function startVictory(after){
+ for(let k of Object.keys(keys))input(k,false);pressed={};mode="clear";clearAfter=after;clearTimer=0;clearStage=0;p.action=null;p.guard=false;p.ward=0;b.action=null;b.guard=false;zones=[];skillFx=[];$("skillBanner").classList.remove("show");$("callout").classList.remove("show");overlay(false);$("clearTitle").textContent="K.O.";$("clearSubtitle").textContent=b.name+"撃破";$("clearScene").hidden=false;$("battleState").textContent="勝利！";$("stateDot").style.background="#ffe0a0";shake=6;flash=.18;ring(b.x,FLOOR-50,"#ffe5b3",85);particles(b.x,FLOOR-52,"#ffe0a2",42);sound(140,.2,"triangle",.06)
+}
+function tickVictory(dt){clearTimer+=dt;if(clearTimer>=.85&&clearStage===0){clearStage=1;$("clearTitle").textContent="STAGE CLEAR";$("clearSubtitle").textContent=campaign===3?"戦闘クリア":campaign===4?"修業達成":campaign===5?"戦闘クリア":"この場所を、守り抜いた。";sound(523,.24,"triangle",.05);sound(659,.33,"sine",.045)}if(clearTimer>=1.28&&clearStage===1){clearStage=2;sound(784,.44,"triangle",.045)}if(clearTimer>=2.7){$("clearScene").hidden=true;const next=clearAfter;clearAfter=null;next?.()}}
+function drawVictoryEffects(){let t=clearTimer;for(let i=0;i<36;i++){let x=(i*71+17)%W,y=((i*33+t*(16+i%4*5))%H+H)%H,alpha=clamp((t-.18)*2,0,.75);rect(ctx,x,y,2+i%3,2+i%3,rgba(i%3===0?"#fff6d9":"#ffd28a",alpha))}if(t>.3){let a=Math.min(.16,(t-.3)*.3);for(let i=0;i<7;i++){let x=p.x+(i-3)*20;poly(ctx,[[x-7,0],[x+6,0],[p.x+(i-3)*7,FLOOR],[p.x+(i-3)*4,FLOOR]],rgba("#fff0bf",a))}}}
+
+
+const CHECKPOINT_KEY="ichiban-fighters-checkpoint-v1";
+const sectionNames={1:"第1幕　いつもの日常",2:"第2幕　4人の連携",3:"第3幕　最後の一撃"};
+let checkpoint=null,checkpointStored=true;
+function readCheckpoint(){
+ try{const raw=localStorage.getItem(CHECKPOINT_KEY);if(!raw)return;let cp=JSON.parse(raw);
+ cp.campaign=[2,3,4,5].includes(cp.campaign)?cp.campaign:1;if(Number.isInteger(cp.character)&&roster[cp.character]&&(cp.campaign===1||cp.campaign===4?[1,2,3]:cp.campaign===3||cp.campaign===5?[1,2,3,4]:[1,2,3,4,5]).includes(cp.section)&&(cp.campaign===1||cp.campaign===2&&season1Clear&&cp.character!==2||cp.campaign===3&&season2Clear||cp.campaign===4&&season3Clear||cp.campaign===5&&season4Clear)&&["easy","normal","hard"].includes(cp.difficulty)&&typeof cp.story==="boolean"&&typeof cp.revived==="boolean")checkpoint=cp
+ }catch{checkpointStored=false}
+}
+function saveCheckpoint(section){
+ checkpoint={campaign,section,character:selected,difficulty:$("difficulty").value,story:storyEnabled,revived:!!p.revived};
+ try{localStorage.setItem(CHECKPOINT_KEY,JSON.stringify(checkpoint));checkpointStored=true}catch{checkpointStored=false}
+}
+function clearCheckpoint(){checkpoint=null;try{localStorage.removeItem(CHECKPOINT_KEY);checkpointStored=true}catch{checkpointStored=false}}
+function setScreens(screen){
+ $("menuScreen").hidden=screen!=="menu";$("selectionScreen").hidden=screen!=="select";$("quitScreen").hidden=screen!=="quit";
+ document.querySelector(".cabinet").dataset.mode=screen==="game"?mode:screen;
+}
+function updateMenu(){
+ $("menuContinue").disabled=!checkpoint;$("menuSeason2").disabled=!season1Clear;$("season2Lock").textContent=season1Clear?(season2Clear?"CLEAR":"▶"):"LOCK";$("menuSeason3").disabled=!season2Clear;$("season3Lock").textContent=season2Clear?(season3Clear?"CLEAR":"▶"):"LOCK";$("menuSeason4").disabled=!season3Clear;$("season4Lock").textContent=season3Clear?(season4Clear?"CLEAR":"▶"):"LOCK";$("menuSeason5").disabled=!season4Clear;$("season5Lock").textContent=season4Clear?(season5Clear?"CLEAR":"▶"):"LOCK";
+ $("saveInfo").textContent=checkpoint?roster[checkpoint.character].full+" ／ "+checkpoint.difficulty.toUpperCase()+" ／ 第"+(checkpoint.campaign||1)+"期 "+(checkpoint.campaign===4?season4Names[checkpoint.section]:checkpoint.campaign===5?season5Names[checkpoint.section]:checkpoint.campaign===3?season3Names[checkpoint.section]:checkpoint.campaign===2?season2Names[checkpoint.section]:sectionNames[checkpoint.section])+(checkpointStored?"":"（この起動中のみ保存）"):"セーブデータがありません";
+}
+function stopToScreen(screen){
+ for(const k of Object.keys(keys))input(k,false);pressed={};mode=screen;dialogue=null;clearAfter=null;clearTimer=0;skillFx=[];fx=[];zones=[];
+ $("clearScene").hidden=true;$("cosmicPanel").hidden=true;$("storyPanel").hidden=true;$("helpPanel").hidden=true;$("settingsPanel").hidden=true;helpResume=false;settingsResume=false;settingsDraft=null;captureKey=null;$("callout").classList.remove("show");$("skillBanner").classList.remove("show");
+ document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");
+ $("difficulty").disabled=false;$("storyToggle").disabled=false;document.querySelectorAll(".char-card").forEach(x=>x.disabled=false);
+ setScreens(screen);updateMenu();
+}
+function mainMenu(){stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu()}
+function quitGame(){
+ stopToScreen("quit");$("quitInfo").textContent=(checkpoint?(checkpointStored?"途中データは保存済みです。":"この起動中の途中データは保持されています。"):"保存途中のゲームはありません。")+" ブラウザーのタブを閉じて終了できます。";
+}
+function drawMenuArt(){
+ const cv=$("menuCanvas"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(bg,0,0);
+ for(let i=0;i<4;i++){const px=80+i*68;ellipse(c,px,227,19,4,rgba("#172332",.45));drawFighter(c,roster[i].id,px,229,1,"idle",0,.81)}
+ ellipse(c,382,228,29,5,rgba("#172332",.5));drawFighter(c,"boss",382,229,-1,"idle",0,1.18);
+}
+$("menuNew").addEventListener("click",()=>startCampaign(1));$("menuSeason2").addEventListener("click",()=>startCampaign(2));$("menuSeason3").addEventListener("click",()=>startCampaign(3));$("menuSeason4").addEventListener("click",()=>startCampaign(4));$("menuSeason5").addEventListener("click",()=>startCampaign(5));$("cosmicMenu").addEventListener("click",mainMenu);$("cosmicTrigger").addEventListener("click",resolveCosmic);
+$("menuContinue").addEventListener("click",()=>{if(checkpoint)beginSection(checkpoint)});
+$("menuQuit").addEventListener("click",quitGame);$("quitReturn").addEventListener("click",mainMenu);
+$("selectBack").addEventListener("click",mainMenu);$("menuHelp").addEventListener("click",openHelp);
+const season2Names={1:"第1幕　もう一つの世界",2:"第2幕　消えた仲間",3:"第3幕　新たな力",4:"第4幕　救出の決着",5:"最終幕　それはない"};
+const ln=(speaker,text,scene)=>({speaker,text,scene});
+const s2Story={
+1:[
+ln("上村","陽太、起きろ！","classroom"),ln("高瀬","……あと五分。","classroom"),ln("松浦","時計、止まってない？","classroom"),ln("ナレーション","『存在しない教室には入らないでください』。廊下の奥に、第零教室が現れた。"),
+ln("今村","この黒縁眼鏡……初めて見るはずなのに、懐かしい。"),
+ln("追憶の能力者","あなたたちに、もう一つの世界の記録を見せましょう。"),
+ln("ナレーション","映像には、十年間眠る高瀬、教師になった上村、戦う今村、花屋で働く松浦がいた。"),
+ln("今村","同じ顔だけど、俺たち自身の記憶じゃない。"),
+ln("追憶の能力者","旧宇宙は消滅した。この新宇宙も不安定です。救う可能性は、第3の能力にあります。"),
+ln("空間系能力者","実験する。今村、お前だ。"),
+ln("ナレーション","夜、廊下が歪み、今村の足元に黒い穴が開いた。"),
+ln("高瀬","今村！"),ln("空間系能力者","助けたければ、こちらへ来い。"),
+ln("松浦","絶対に取り戻す。"),ln("ナレーション","異空間への通路。追憶の能力者が行く手を阻んだ。"),ln("追憶の能力者","まずは、あなたたちを試しましょう。")
+],
+2:[
+ln("追憶の能力者","……ここまで来るとは。"),
+ln("ナレーション","追憶の能力者は奥へ退いた。今村が捕らわれた部屋へ向かう3人。"),
+ln("今村","仲間を巻き込むな。"),ln("空間系能力者","仲間を救えない極限状態で、第3の能力が発現するか試す。"),
+ln("松浦","この壁の奥に空間がある。"),ln("上村","どけ！ 今村を返せ！"),
+ln("高瀬","今村、待ってて。"),ln("空間系能力者","近づかせはしない。")
+],
+3:[
+ln("ナレーション","2人の能力者は連携して3人を阻んだ。今村はついに力尽きた。"),
+ln("高瀬","……今村？ おい、起きろよ……。"),ln("上村","……ふざけるな。"),ln("松浦","絶対に許さない。"),
+ln("ナレーション","上村の背中と肩から新たな腕が現れた。左右合わせて六本。"),ln("上村","『六本腕』……！ 今はどうでもいい。お前らを倒す！"),
+ln("ナレーション","松浦の周りから花が咲き広がり、敵の力が弱まっていく。"),ln("松浦","『開花』。今のお前は弱くなってる。"),
+ln("追憶の能力者","まさか……第3の能力が……！"),ln("ナレーション","2人は覚醒した能力で、追憶の能力者に立ち向かった。")
+],
+4:[
+ln("追憶の能力者","こんなはずでは……。"),ln("空間系能力者","まだ可能性はある。"),
+ln("上村","終わりだ。"),ln("松浦","今村のためにも、絶対に倒す。"),ln("ナレーション","最後に残った空間系能力者と対峙した。")
+],
+5:[
+ln("ナレーション","2人の能力者は完全に敗北し、姿を現さなくなった。"),ln("上村","今村！ おい、起きろよ！"),ln("松浦","今村……。"),ln("高瀬","いつもみたいにさ、何か言ってくれよ。"),
+ln("高瀬","こんなの……それはない。"),ln("ナレーション","世界が静止し、光が広がった。今村が息を吸った。"),ln("今村","……ん？ 何があったんだ？"),ln("上村","お前、生きてるのか！？"),ln("高瀬","よかった……。"),
+ln("松浦","嫌なことを無かったことにする、第3の能力……。"),ln("ナレーション","突然、空に亀裂が走る。大地が揺れ、新宇宙そのものが崩れ始めた。"),ln("今村","宇宙が崩壊してる！ 高瀬の能力なら……。"),ln("高瀬","やってみる。仲間が傷つくこと、世界が消えること。そんなの……。")
+]};
+const s2Ending=[
+ln("ナレーション","光が世界を包み、空の亀裂が閉じ、地面が元に戻った。新宇宙は救われた。"),ln("上村","……止まった？"),ln("今村","止まったみたいだな。"),ln("高瀬","よかった……。"),
+ln("ナレーション","数日後。とある高専、午前10時30分。","classroom"),ln("上村","陽太、起きろ！","classroom"),ln("高瀬","……あと五分。","classroom"),ln("松浦","なあ、今日ラーメン行かない？","classroom"),ln("今村","いいね。","classroom"),ln("高瀬","……行く。","classroom"),ln("上村","寝ながら言うな！","classroom"),ln("高瀬","俺、ここが一番好きだわ。","classroom"),ln("ナレーション","4人はまた笑い合った。彼らの物語は、まだ続いていく。","classroom")
+];
+// An original pixel environment for the alternate classroom.
+const voidRoom=document.createElement("canvas");voidRoom.width=W;voidRoom.height=H;{
+const c=voidRoom.getContext("2d");rect(c,0,0,W,H,"#1b2037");for(let y=0;y<210;y++)rect(c,0,y,W,1,rgba("#6d668f",.08+y*.0007));
+for(let i=0;i<8;i++){let x=i*68-24;rect(c,x,15,6,207,"#343951");rect(c,x+7,20,2,190,"#6b6f94");rect(c,x+10,34,50,3,"#3d405e")}
+for(let y=0;y<5;y++){let yy=32+y*29;rect(c,0,yy,W,2,"#353b57")}
+for(let i=0;i<80;i++)rect(c,(i*127+21)%W,(i*71+7)%180,1+i%2,1+i%2,i%3?"#656d98":"#bcb3df");
+rect(c,166,35,148,164,"#11182b");rect(c,178,43,124,155,"#2d2647");rect(c,189,53,100,142,"#17182b");rect(c,187,51,2,146,"#a69ce2");rect(c,290,51,2,146,"#a69ce2");rect(c,188,51,104,2,"#a69ce2");
+for(let i=0;i<26;i++)rect(c,190+(i*23)%98,58+(i*47)%132,2+i%2,2,"#695f9c");
+rect(c,0,204,W,66,"#393c56");rect(c,0,204,W,3,"#a7a1c7");for(let i=0;i<17;i++)stripe(c,[240+(i-8)*19,205],[(i-8)*62+240,270],1,"#65677f");
+for(let i=0;i<6;i++)rect(c,0,207+i*i*2,W,1,"#73748c");rect(c,6,210,468,2,"#898ba4");
+}
+function drawAwakeningCutscene(index){
+ if(index>=6)drawFlowers({x:208,radius:58});
+ drawFighter(ctx,"fighter1",70,FLOOR,1,"idle",0,.83);
+ if(index>=4){drawSixArms({x:135,action:null},FLOOR);dotRing(135,FLOOR-52,35,47,rgba("#ffd399",.65),36,lastTime*.002)}
+ drawFighter(ctx,"fighter2",135,FLOOR,1,"idle",0,1);
+ drawFighter(ctx,"fighter4",210,FLOOR,1,"idle",0,.9);
+ drawFighter(ctx,"fighter3",256,FLOOR,1,"ko",0,.70);
+ drawFighter(ctx,"memory",365,FLOOR,-1,"idle",0,.85);drawFighter(ctx,"space",420,FLOOR,-1,"idle",0,.85)
+}
+function drawSixArms(a,y){
+ const c=ctx,pal=P.fighter2,anim=a.action?1:Math.sin(lastTime*.009)*.5;
+ for(let side of [-1,1])for(let i=0;i<2;i++){let shoulder=[a.x+side*10,y-68+i*13],elbow=[a.x+side*(25+i*5),y-79+i*33+anim*5],fist=[a.x+side*(38+i*5+(a.action?8:0)),y-84+i*34-anim*3];limb(c,shoulder,elbow,fist,7,pal.coat,pal.coatHi);rect(c,fist[0]-4,fist[1]-4,8,8,"#292233");rect(c,fist[0]-3,fist[1]-3,6,6,pal.skin)}
+}
+function drawFlowers(z){let n=26;ellipse(ctx,z.x,FLOOR+1,z.radius,8,rgba("#69a889",.32));
+ for(let i=0;i<n;i++){let x=z.x+(i/(n-1)*2-1)*z.radius,h=5+(i*7)%14,y=FLOOR-(i*11)%5;rect(ctx,x,y-h,1,h,"#79ba85");const color=["#f4b6d9","#f7deb3","#cfb1fc"][i%3];rect(ctx,x-3,y-h-1,7,3,color);rect(ctx,x-1,y-h-3,3,7,color);rect(ctx,x,y-h,1,1,"#ffd875");rect(ctx,x-3,y-h+4,3,1,"#8ddb9c")}
+}
+function drawCosmicSky(){
+ if(cosmicResolved)return;if(mode==="story"&&dialogue?.lines===s2Story[5]&&dialogue.i<10){drawFighter(ctx,"fighter2",280,FLOOR,-1,"idle",0,.8);drawFighter(ctx,"fighter3",330,FLOOR,-1,dialogue.i<6?"ko":"idle",0,.8);drawFighter(ctx,"fighter4",390,FLOOR,-1,"idle",0,.8);return;}
+ for(let i=0;i<9;i++){let x=31+i*53;let a=[x,0],b0=[x-(i%2?18:-25),40+i%3*22],c0=[x+24,96+(i%3)*10];stripe(ctx,a,b0,5,"#2c183b");stripe(ctx,b0,c0,3,"#3c254a");stripe(ctx,a,b0,1,"#f1b7f3");stripe(ctx,b0,c0,1,"#ffdaff");}
+ for(let i=0;i<28;i++){let x=(i*73+12)%W,y=35+(i*47)%122;rect(ctx,x,y,2+(i%3),2+(i%3),"#c5a1e4")}
+ for(let i=0;i<3;i++)drawFighter(ctx,["fighter2","fighter3","fighter4"][i],295+i*53,FLOOR,-1,"idle",lastTime*.001,.8)
+}
+function updateThirdUI(){
+ if(campaign>=4){updateLaterThirdUI();return}
+ const def=campaign===3&&phase===4&&mode!=="select"?roster[0]:roster[selected],skill=thirdSkills[def?.id],visible=campaign>=2&&!!skill,awake=visible&&(campaign===3&&mode==="select"||p?.id===def.id&&p?.awakened&&!p?.abilitiesLost);
+ $("thirdButton").hidden=!visible;$("thirdButton").disabled=!awake;$("buttonSkill3").textContent=awake?skill[0]:"未覚醒";$("skill3Info").hidden=!visible;$("skill3").textContent=awake?skill[0]:"第3の能力（未覚醒）";$("desc3").textContent=awake?skill[1]:"ストーリー中に覚醒すると使用できるようになります。";$("cost3").textContent=awake?"SP "+skill[2]:"LOCK";
+}
+function activateThird(){
+ if(mode==="awakening"){resolveCosmic();return}
+ if(campaign>=4&&p.id==="fighter1"){activateHighseTechnique();return}if(campaign>=4&&p.id==="fighter3"){activateGhost();return}
+ const skill=thirdSkills[p.id];
+ if(campaign<2||!p.awakened||!skill||p.abilitiesLost){setLog("第3の能力はまだ覚醒していません。");return}
+ if(p.command>0||p.cool>0||p.action||p.ward>0||(p.id!=="fighter1"&&(p.stun>0||p.bound>0)))return;
+ if(p.sp<skill[2]){setLog("SPが足りない！");return}
+ if(p.id==="fighter2"&&p.six>0||p.id==="fighter4"&&zones.some(z=>z.kind==="bloom")){setLog("第3の能力は発動中！");return}
+ p.sp-=skill[2];p.cool=.7;
+ if(p.id==="fighter2"){p.six=8;skillVisual(p,"six",b,"六本腕");particles(p.x,FLOOR-p.y-45,"#ffd191",36);setLog("上村『六本腕』：8秒間、連続攻撃が強化！")}
+ else if(p.id==="fighter4"){addZone("bloom",b.x,87,8);skillVisual(p,"bloom",b,"開花");particles(b.x,FLOOR-10,"#efb8da",38);setLog("松浦『開花』：花の領域内の敵を弱体化！")}
+ else{p.hp=Math.min(p.max,p.hp+p.lastDamage);p.lastDamage=0;p.stun=p.bound=p.root=p.weak=p.sink=0;skillVisual(p,"cosmic",b,"それはない")}
+ sound(610,.3,"triangle",.05)
+}
+function loadCampaignProgress(){try{season1Clear=bestWins>0||localStorage.getItem("ichiban-fighters-season1-clear")==="1";season2Clear=localStorage.getItem("ichiban-fighters-season2-clear")==="1";season3Clear=localStorage.getItem("ichiban-fighters-season3-clear")==="1";season4Clear=localStorage.getItem("ichiban-fighters-season4-clear")==="1";season5Clear=localStorage.getItem("ichiban-fighters-season5-clear")==="1"}catch{season1Clear=bestWins>0}}
+function unlockSeason2(){season1Clear=true;try{localStorage.setItem("ichiban-fighters-season1-clear","1")}catch{}}
+function updateCampaignSelection(){
+ $("selectHeading").textContent=campaign===5?"覚醒":campaign===4?"修業":campaign===3?"K":campaign===2?"もう一つの世界":"この場所を、守れ。";$("selectSub").textContent=campaign===5?"4人から選び、師匠の教えを胸にKへ挑もう。":campaign===4?"ビーンズ師匠のもとで修業し、新たな力を身につけよう。":campaign===3?"覚醒した仲間から1人を選び、Kに挑もう。":campaign===2?"今村を救うため、3人の仲間から選ぼう。":"戦うキャラクターを選んで、バルグーノに挑もう。";
+ document.querySelectorAll(".char-card").forEach((el,i)=>{let captive=campaign===2&&i===2;el.disabled=captive;el.classList.toggle("captive",captive);const role=el.querySelector(".char-caption small");if(role)role.textContent=captive?"連れ去られている":roster[i].role})
+}
+function startCampaign(n){if(n===5&&!season4Clear||n===4&&!season3Clear||n===3&&!season2Clear||n===2&&!season1Clear)return;campaign=n;if(n===2&&selected===2)selected=0;if(n>=2)$("storyToggle").checked=true;selection()}
+function startSeason2(n,cp){
+ if(!season1Clear||portraitBlocked())return;campaign=2;storyEnabled=true;n=clamp(Number(n)||1,1,5);cosmicResolved=false;cosmicTime=0;$("cosmicPanel").hidden=true;
+ if(cp){selected=cp.character;$("difficulty").value=cp.difficulty}if(selected===2||!roster[selected])selected=0;$("storyToggle").checked=true;
+ setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
+ p=makeFighter(roster[selected],125,1);p.revived=!!cp?.revived&&p.id==="fighter2";
+ b=makeFighter(n===1||n===3?memoryDef:spaceDef,354,-1,$("difficulty").value);
+ if(n<=2)b.max=b.hp=Math.round(b.max*.8);
+ if(n>=4&&p.id!=="fighter1")p.awakened=true;
+ if(n===5){const used=p.revived;p=makeFighter(roster[0],190,1);p.revived=used;b.hp=0}
+ saveCheckpoint(n);chooseUI();$("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);
+ $("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
+ startDialogue(s2Story[n],season2Names[n],()=>{
+  if(n===5){startCosmic();return}
+  if(n>=3&&["fighter2","fighter4"].includes(p.id)){p.awakened=true;updateThirdUI();if(n===3)skillVisual(p,p.id==="fighter2"?"six":"bloom",b,thirdSkills[p.id][0]+" 覚醒")}
+  continueFight()
+ });
+ setLog(season2Names[n]);
+}
+function nextSeasonSection(){
+ if(campaign!==2||mode!=="fight")return;let cp={campaign:2,section:phase+1,character:selected,difficulty:$("difficulty").value,story:true,revived:!!p.revived};startSeason2(Math.min(5,phase+1),cp)
+}
+function startCosmic(){
+ mode="awakening";cosmicResolved=false;cosmicTime=0;p.awakened=true;$("storyPanel").hidden=true;overlay(false);$("cosmicPanel").hidden=false;$("cosmicTrigger").disabled=false;$("cosmicTrigger").textContent="『それはない』を発動 / "+keyLabel(settings.keys.i);$("cosmicTitle").textContent=campaign===3?"それはない ― 仲間を取り戻す":"覚醒 ― それはない";$("cosmicText").textContent=campaign===3?"仲間を失うなんて、認められない。『それはない』を発動しよう。":"第3の能力を発動し、宇宙の崩壊を無かったことにしよう。";if(campaign===3){kRuin=true;p.x=112};$("battleState").textContent="第3の能力・覚醒";setLog("高瀬『それはない』")
+}
+function resolveCosmic(){
+ if(mode!=="awakening"||cosmicResolved)return;cosmicResolved=true;cosmicTime=0;$("cosmicTrigger").disabled=true;$("cosmicText").textContent=campaign===3?"仲間が戻った。だが、失われた街は戻らない。":"新宇宙の崩壊が無かったことになった。";if(campaign===3){p.abilitiesLost=true;updateThirdUI()};skillVisual(p,"cosmic",p,"それはない");ring(p.x,FLOOR-60,"#fff0b7",150);particles(p.x,FLOOR-60,"#fff4c2",55);flash=.18;shake=3;sound(740,.5,"triangle",.05);
+}
+function tickCosmic(dt){
+ if(!cosmicResolved)return;cosmicTime+=dt;if(cosmicTime<1.5)return;$("cosmicPanel").hidden=true;if(campaign===3)finishSeason3();else finishSeason2()
+}
+function finishSeason2(){
+ season2Clear=true;try{localStorage.setItem("ichiban-fighters-season2-clear","1")}catch{}clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
+ const show=()=>{result="win";mode="result";$("storyPanel").hidden=true;$("battleState").textContent="第2期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第2期　もう一つの世界　完";overlay(true,"一番好き。","4人と新宇宙を守り抜いた。","第3期へ",true)};
+ startVictory(()=>startDialogue(s2Ending,"最終話　いつもの日常",show));$("clearSubtitle").textContent="新宇宙の崩壊を阻止";
+}
+
+const season3Names={1:"第1幕　K",2:"第2幕　因果掌握",3:"第3幕　完全観測",4:"最終幕　まだ終わっていない"};
+const s3Story={
+1:[
+{speaker:"ナレーション",scene:"classroom",text:"午前10時30分。とある高専。いつも通りの朝、4人はまた笑い合っていた。"},
+{speaker:"上村",scene:"classroom",text:"高瀬、起きろ！"},
+{speaker:"高瀬",scene:"classroom",text:"……あと五分。"},
+{speaker:"ナレーション",scene:"classroom",text:"廊下の亀裂が現れ、消えた。スマートフォンには送り主不明の通知。『そろそろ始めよう』。"},
+{speaker:"今村",text:"街のあちこちで異常が起きている。能力の痕跡がほとんどない。"},
+{speaker:"K",text:"よく気づいたね。私の名はK。旧宇宙を消滅させたのは、中島に私が命令したからだ。"},
+{speaker:"上村",text:"ふざけんな……！"},
+{speaker:"K",text:"止まれ。『絶対命令』。私の命令には逆らえない。"},
+{speaker:"高瀬",text:"じゃあ、お前を倒せばいいんだな。"},
+{speaker:"K",text:"できるものなら。"}
+],
+2:[
+{speaker:"K",text:"結果を変更する。"},
+{speaker:"松浦",text:"当たったはずなのに、傷がない……！"},
+{speaker:"K",text:"『因果掌握』。原因と結果を操作する。命中したという原因があっても、負傷という結果を消せる。"},
+{speaker:"今村",text:"技の発動を見分けろ！ 結果の無効化が途切れる瞬間を狙うんだ。"}
+],
+3:[
+{speaker:"K",text:"『完全観測』。君たちの能力、その仕組みと条件はすべて把握した。"},
+{speaker:"上村",text:"まだ終わってねえよ！"},
+{speaker:"今村",text:"同じ攻撃ばかりでは読まれる。技を使い分けよう！"},
+{speaker:"高瀬",text:"みんな、絶対に帰ろう。"}
+],
+4:[
+{speaker:"ナレーション",text:"最後の一撃が届いた。Kは倒れ、戦闘はクリアとなった。"},
+{speaker:"K",event:"revive",text:"……結果を変更する。『因果掌握』。私が倒れたという結果を消した。"},
+{speaker:"上村",text:"立ち上がった……！？"},
+{speaker:"K",text:"君たちの能力は十分に観察できた。もういい。"},
+{speaker:"今村",text:"能力の型にエネルギーをほとんど流していない……！"},
+{speaker:"K",event:"blast",text:"『不発弾』。"},
+{speaker:"ナレーション",event:"ruin",text:"衝撃が収まると、学校も街も、かつての景色も消えていた。"},
+{speaker:"高瀬",text:"……みんな？ 松浦……今村……上村！"},
+{speaker:"ナレーション",text:"松浦と今村は息をしていない。上村も瀕死だった。"},
+{speaker:"K",text:"これが現実だ。君たちの敗北だ。"},
+{speaker:"高瀬",text:"こんなの……あっていいわけないだろ……！"},
+{speaker:"高瀬",text:"……それはない。"}
+]};
+const s3Ending=[
+{speaker:"松浦",text:"……ここ、どこ？"},
+{speaker:"今村",text:"何が……起きたんだ？"},
+{speaker:"上村",text:"身体が……元に戻ってる？"},
+{speaker:"高瀬",text:"よかった……本当によかった……。"},
+{speaker:"高瀬",text:"街が消えたことも……『それはない』。……あれ？"},
+{speaker:"ナレーション",text:"『一番好き』も『寝落ち』も『それはない』も発動しない。使いすぎた代償として、高瀬はすべての能力を失っていた。"},
+{speaker:"K",text:"なるほど。その能力には代償があったのか。君はもう脅威ではない。"},
+{speaker:"K",event:"gone",text:"今回はここまでにしよう。君たちの成長を楽しみにしているよ。"},
+{speaker:"今村",text:"……何も残ってないな。"},
+{speaker:"高瀬",text:"俺、ここが一番好きだったんだよ。学校も、街も、みんなも。全部、取り戻そう。"},
+{speaker:"上村",text:"当たり前だろ。"},
+{speaker:"松浦",text:"次は勝とう。"},
+{speaker:"高瀬",text:"……眠い。"},
+{speaker:"上村",text:"お前、こんなときまで寝るのかよ！"},
+{speaker:"ナレーション",text:"帰る場所はない。それでも、進む道はある。4人の物語はまだ続いていく。"}
+];
+function startSeason3(n,cp){
+ if(!season2Clear||portraitBlocked())return;campaign=3;storyEnabled=true;n=clamp(Number(n)||1,1,4);kRuin=kGone=cosmicResolved=false;cosmicTime=0;$("cosmicPanel").hidden=true;
+ if(cp){selected=cp.character;$("difficulty").value=cp.difficulty}$("storyToggle").checked=true;
+ setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
+ p=makeFighter(roster[n===4?0:selected],n===4?112:125,1);p.awakened=!!thirdSkills[p.id];p.revived=!!cp?.revived&&p.id==="fighter2";
+ b=makeFighter(kDef,354,-1,$("difficulty").value);
+ if(n===2||n===3)b.hp=Math.ceil(b.max*(n===2?.65:.32))-1;
+ if(n===3)b.observing=true;
+ if(n===4)b.hp=0;
+ saveCheckpoint(n);chooseUI();$("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);
+ $("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
+ startDialogue(s3Story[n],season3Names[n],()=>{if(n===4){b.hp=b.max;kRuin=true;startCosmic();return}if(n===3)b.observing=true;continueFight()});setLog(season3Names[n]);
+}
+function finishKBattle(){
+ season3Clear=true;try{localStorage.setItem("ichiban-fighters-season3-clear","1")}catch{}
+ bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
+ saveCheckpoint(4);const cp={...checkpoint};startVictory(()=>startSeason3(4,cp));
+}
+function kStoryCue(line){
+ document.querySelector(".cabinet").dataset.kEvent=line.event||"";
+ if(line.event==="revive"){b.hp=b.max;skillVisual(b,"causality",b,"因果掌握");ring(b.x,FLOOR-55,"#dcb9ff",82);sound(580,.38,"sine",.045)}
+ if(line.event==="blast"){kRuin=true;skillVisual(b,"failure",p,"不発弾");ring(b.x,FLOOR-45,"#ffc7b4",240);particles(b.x,FLOOR-55,"#ffd1c0",75);shake=10;flash=.3;sound(50,.7,"triangle",.065)}
+ if(line.event==="ruin"){kRuin=true;shake=4;flash=.13;}
+ if(line.event==="gone"){kGone=true;particles(b.x,FLOOR-55,"#d3c5ec",25)}
+}
+function drawKRuins(){
+ rect(ctx,0,0,W,H,"#1b1a30");for(let y=0;y<213;y++)rect(ctx,0,y,W,1,rgba("#665477",y/213*.55));
+ for(let i=0;i<60;i++){let x=(i*73+19)%W,y=(i*41+17)%208;rect(ctx,x,y,1+i%2,1+i%2,i%4?"#88758e":"#dbb5c9")}
+ rect(ctx,0,217,W,53,"#393241");poly(ctx,[[0,224],[68,218],[120,227],[183,219],[240,228],[312,218],[385,227],[480,216],[480,270],[0,270]],"#4d404d");
+ for(let i=0;i<19;i++){let x=(i*83)%W,y=235+(i*17)%35;stripe(ctx,[x,y],[x+8,y-5],1,"#2c2638");rect(ctx,x+3,y-3,4,2,"#796372")}
+}
+function drawKRuinAllies(){
+ for(let i=0;i<3;i++){let x=170+i*56;drawFighter(ctx,["fighter2","fighter3","fighter4"][i],x,FLOOR,1,cosmicResolved?"idle":"ko",lastTime*.001,.81)}
+}
+function finishSeason3(){
+ kRuin=true;p.abilitiesLost=true;updateThirdUI();
+ startDialogue(s3Ending,"最終話　まだ終わっていない",()=>{kGone=true;clearCheckpoint();result="win";mode="result";$("storyPanel").hidden=true;$("battleState").textContent="第3期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第3期『K』 完";overlay(true,"まだ終わっていない。","Kとの戦闘には勝利した。4人の物語は続いていく。","第4期へ",true)})
+}
+
+const season4Names={1:"第1幕　ビーンズ師匠",2:"第2幕　修業の成果",3:"最終幕　突然の訪問者"};
+const season5Names={1:"第1幕　師匠の仇",2:"第2幕　不安定な力",3:"第3幕　一番好き・極",4:"最終幕　おかえり"};
+const radiationSkill=["直接放射","残存エネルギーを直接放ち現実をランダムに変化。敵への干渉・回復のほか、自分が沈むなどの不利な結果も発生する技術。",30];
+const extremeSkill=["一番好き・極","直接放射と一番好きを統合。4秒間、Kの攻撃と因果掌握・絶対命令・完全観測による耐性を無効化し、攻撃力を50%強化。",65];
+const ghostSkill=["透過","最大2.5秒間、物体や攻撃をすり抜ける。透過中は自分から攻撃・接触できない。再入力で解除。",28];
+const s4Story={
+1:[
+{speaker:"ナレーション",text:"故郷が消えてから、しばらくの時間が経った。4人はKを倒すために修業を続けていた。"},
+{speaker:"上村",text:"このままじゃ、Kには勝てない。"},
+{speaker:"高瀬",text:"……もう一度、強くならないと。"},
+{speaker:"ビーンズ師匠",text:"その程度の覚悟でKを倒すつもりか。私の名はビーンズ。お前たちを鍛える。"},
+{speaker:"今村",text:"俺たちを？"},
+{speaker:"ビーンズ師匠",text:"私の目的もKを倒すことだ。来い。まずは実力を見せてもらう。"},
+{speaker:"ナレーション",text:"荒野で修業開始。師匠の体力を55%以下にして実力を示そう。高瀬はまだ能力を使えない。"}
+],
+2:[
+{speaker:"ビーンズ師匠",text:"上村。六本腕の役割を分けろ。2本で防御、2本で拘束、2本で攻撃。状況に応じて切り替えるのだ。"},
+{speaker:"上村",text:"考えてから動くんじゃなく、戦いながら切り替えるのか。"},
+{speaker:"ビーンズ師匠",text:"松浦は『開花』で動きを鈍らせ、『価値を奪う』で地面をヘドロにし、『沈む』へつなげろ。"},
+{speaker:"松浦",text:"3つの能力を一連の動作にする……やってみるよ。"},
+{speaker:"今村",text:"読めているのに、攻撃が避けきれない！"},
+{speaker:"ナレーション",text:"その瞬間、ビーンズの拳が今村の身体をすり抜けた。"},
+{speaker:"今村",event:"ghost",text:"これが……第三の能力。『透過』。"},
+{speaker:"ビーンズ師匠",text:"透過中はお前も触れられない。解除するタイミングを覚えろ。"},
+{speaker:"高瀬",text:"俺はもう、能力がない。"},
+{speaker:"ビーンズ師匠",text:"型は壊れたが、エネルギーは残っている。型を通さず、直接放射してみろ。"},
+{speaker:"高瀬",event:"radiation",text:"……岩が消えた。何だ、この力。"},
+{speaker:"ビーンズ師匠",text:"現実がランダムに変わる技術だ。悪い結果も起こる。味方の近くでは使うな。"},
+{speaker:"ナレーション",text:"修業の成果を見せる時が来た。新たな技術と能力を使いこなし、ビーンズに挑もう！"}
+],
+3:[
+{speaker:"ビーンズ師匠",text:"まだ完成ではない。だが、戦えるだけの力は身についた。Kを倒す。"},
+{speaker:"上村",text:"次は負けねえ。"},
+{speaker:"ナレーション",text:"5人は失われた故郷を後にし、Kを探す旅に出た。"},
+{speaker:"K",event:"arrive",text:"久しぶりだな。ビーンズ、お前がこいつらを鍛えたのか。"},
+{speaker:"ビーンズ師匠",text:"お前たちは下がっていろ。まずは私が相手をする。"},
+{speaker:"ビーンズ師匠",event:"pressure",text:"『重圧』！"},
+{speaker:"K",text:"その程度か。"},
+{speaker:"ナレーション",event:"mentorDown",text:"Kの力がビーンズを襲った。師匠は膝をつき、その場に倒れた。"},
+{speaker:"高瀬",text:"師匠……！"},
+{speaker:"上村",text:"ふざけるな……。"},
+{speaker:"松浦",text:"絶対に許さない……。"},
+{speaker:"今村",text:"師匠を……よくも……。"},
+{speaker:"高瀬",text:"お前だけは、絶対に許さない。"},
+{speaker:"ナレーション",text:"4人の怒りは限界を超えた。――第4期 完――"}
+]};
+const s5Story={
+1:[
+{speaker:"ナレーション",text:"ビーンズ師匠は倒れたまま動かない。4人は再びKと対峙した。"},
+{speaker:"今村",text:"落ち着け。師匠の教えを忘れるな。能力を単独で使わず連携させる。"},
+{speaker:"上村",text:"六本腕で拘束する！"},
+{speaker:"松浦",text:"花で能力の精度を落とし、足場を崩す。"},
+{speaker:"今村",text:"『一手先』と『透過』で隙を作る。"},
+{speaker:"高瀬",text:"直接放射で援護する。みんなから離れたところで使うよ。"},
+{speaker:"K",text:"作戦は決まったか？"},
+{speaker:"ナレーション",text:"Kの体力を52%以下にして、4人の連携を見せよう。"}
+],
+2:[
+{speaker:"K",text:"『因果掌握』。君たちの攻撃は、負傷という結果を生まない。"},
+{speaker:"ナレーション",text:"連携はKに届いた。だが、強烈な反撃を受け、上村・松浦・今村は戦闘不能となった。"},
+{speaker:"今村",text:"高瀬……あとは頼む。"},
+{speaker:"高瀬",text:"……やってみるよ。"},
+{speaker:"ナレーション",text:"高瀬だけが立つ。まだ使えるのは直接放射だけ。現実改変を駆使して、Kの体力を44%以下にしよう。"}
+],
+3:[
+{speaker:"K",text:"残っているのは不安定なエネルギーだけだ。"},
+{speaker:"高瀬",text:"俺は……みんなと過ごす時間が好きだった。みんなと一緒にいるのが、一番好きだった。"},
+{speaker:"ナレーション",event:"recover",text:"修業で残存エネルギーを制御し、仲間を失いかけたことで封印が解けた。『寝落ち』と『一番好き』が戻ってきた。"},
+{speaker:"高瀬",text:"『それはない』の型は壊れている。でも直接放射なら現実を変えられる。"},
+{speaker:"高瀬",event:"extreme",text:"『一番好き』でその方向を決めれば……『一番好き・極』！！"},
+{speaker:"K",text:"理解した。だが、対処できる。"},
+{speaker:"K",event:"misfire",text:"『不発弾』。現実改変ごと破壊する。"},
+{speaker:"高瀬",event:"cancelMisfire",text:"不発弾が攻撃として成立しない状態にすればいい。『一番好き・極』！"},
+{speaker:"ナレーション",text:"Kの不発弾は無力化された。"},
+{speaker:"K",text:"認めん。私は負けるはずがない！"},
+{speaker:"高瀬",text:"みんなと一緒にいる世界が一番好きだから。もう誰も傷つけさせない。"},
+{speaker:"ナレーション",text:"最後の戦い。『一番好き・極』で絶対命令・因果掌握・完全観測を無力化し、Kを倒そう。"}
+],
+4:[
+{speaker:"高瀬",text:"……終わった。"},
+{speaker:"上村",text:"いてて……高瀬？ Kは？"},
+{speaker:"高瀬",text:"倒したよ。もう戦えない。"},
+{speaker:"松浦",text:"勝ったんだな。でも、故郷はまだ戻ってない。"},
+{speaker:"高瀬",text:"大丈夫。俺が一番好きなのは、みんなと過ごす日常だ。"},
+{speaker:"高瀬",event:"restore",text:"『一番好き・極』。故郷を……取り戻す。"},
+{speaker:"ナレーション",text:"大地、道、街、そして学校。失われていた景色が少しずつ戻っていった。"},
+{speaker:"今村",text:"本当に……戻ったんだ。"},
+{speaker:"高瀬",scene:"classroom",text:"やっぱり、ここが一番好きだな。"},
+{speaker:"上村",scene:"classroom",text:"もうこんな戦いはこりごりだな。"},
+{speaker:"高瀬",scene:"classroom",text:"……師匠にも見せたかったな。"},
+{speaker:"今村",scene:"classroom",text:"ここまで来られたのは師匠のおかげだ。"},
+{speaker:"松浦",scene:"classroom",text:"絶対に忘れない。"},
+{speaker:"高瀬",scene:"classroom",text:"疲れた……眠い。"},
+{speaker:"上村",scene:"classroom",text:"おい、もう寝るのかよ！"},
+{speaker:"ナレーション",scene:"classroom",text:"窓から差し込む夕日が教室を照らしていた。4人は、もう一度日常を取り戻した。――第5期 完――"}
+]};
+function resetAbilityLocks(){for(const k of ["l","u"]){const el=document.querySelector('.control[data-key="'+k+'"]');if(el)el.disabled=false}}
+function updateLaterAbilityUI(r){
+ resetAbilityLocks();
+ const selecting=mode==="select",locked=r.id==="fighter1"&&(selecting?campaign>=4:!!p?.abilitiesLost);
+ if(locked){for(let i=0;i<2;i++){const el=document.querySelector('.control[data-key="'+(i===0?"l":"u")+'"]');if(el)el.disabled=true;$("buttonSkill"+(i+1)).textContent="能力喪失";$("desc"+(i+1)).textContent="型が壊れ、現在は発動できません。";$("cost"+(i+1)).textContent="LOCK"}}
+ if(r.id==="fighter1")$("abilityTip").textContent=locked?"旧能力は使えない。直接放射の習得後は能力3キーで技術を使用できる。":"寝落ち、一番好き、一番好き・極を組み合わせよう。『それはない』の型は戻っていません。";
+ if(r.id==="fighter2"){const el=document.querySelector('.control[data-key="u"]');if(el)el.disabled=true;$("buttonSkill2").textContent="使用済み";$("desc2").textContent="第1期で消費したため、第4期以降は再発動できない。";$("cost2").textContent="使用済";$("abilityTip").textContent="修業後の六本腕はガード時の被害を減らし、強攻撃で拘束もできる。"}
+ if(r.id==="fighter4")$("abilityTip").textContent="修業後は開花→価値を奪う→沈むの順で3能力をつなげる。花の中で足場をヘドロ化してから沈ませよう。";
+ if(r.id==="fighter3")$("abilityTip").textContent="一手先で攻撃を予測し、透過で回避。透過中は攻撃も他の能力も使えないので再入力で解除しよう。";
+}
+function updateLaterThirdUI(){
+ const selecting=mode==="select",def=selecting?roster[selected]:p?.def||roster[selected];
+ let skill=def.id==="fighter1"?(p?.extremeReady&&!selecting?extremeSkill:radiationSkill):def.id==="fighter3"?ghostSkill:thirdSkills[def.id];
+ const awake=selecting?campaign===5||["fighter2","fighter4"].includes(def.id):def.id==="fighter1"?!!p?.radiation||!!p?.extremeReady:!!p?.awakened;
+ $("thirdButton").hidden=!skill;$("thirdButton").disabled=!awake;$("buttonSkill3").textContent=awake?skill[0]:"未習得";
+ $("skill3Info").hidden=!skill;$("skill3").textContent=skill[0]+(awake?"":"（未習得）");$("desc3").textContent=skill[1];$("cost3").textContent=awake?"SP "+skill[2]:"LOCK";
+}
+function activateGhost(){
+ if(!p.awakened){setLog("『透過』はまだ覚醒していません");return}
+ if(p.ghost>0){p.ghost=0;p.cool=.12;setLog("『透過』解除");return}
+ if(p.cool>0||p.action||p.command>0||p.bound>0||p.stun>0||p.sp<ghostSkill[2])return;
+ p.sp-=ghostSkill[2];p.ghost=2.5;p.guard=false;p.cool=.25;p.sink=0;p.root=0;skillVisual(p,"ghost",b,"透過");setLog("『透過』：2.5秒間、攻撃をすり抜ける。再入力で解除。");
+}
+function activateHighseTechnique(){
+ if(p.extremeReady){if(p.extreme>0||p.sp<extremeSkill[2]||p.action||p.ward>0)return;p.sp-=extremeSkill[2];p.extreme=4;p.command=p.bound=p.root=p.stun=p.sink=p.weak=0;p.cool=.4;b.causal=0;b.observed={};b.observing=true;b.action=null;b.stun=.8;skillVisual(p,"extreme",b,"一番好き・極");ring(p.x,FLOOR-57,"#fff3ac",145);setLog("現実改変：Kの能力が成立しない状態へ！");return}
+ if(!p.radiation){setLog("直接放射はまだ習得していません");return}
+ if(p.cool>0||p.action||p.command>0||p.bound>0||p.stun>0||p.sp<radiationSkill[2])return;
+ p.sp-=radiationSkill[2];p.cool=.7;skillVisual(p,"radiation",b,"直接放射");ring(p.x,FLOOR-55,"#d9b5f3",82);
+ let outcome=Math.floor(Math.random()*6);
+ if(outcome===0){hit(p,b,23,480,{remote:true,special:true,heavy:true,color:"#dab5ed"});setLog("現実改変：敵の周囲に衝撃が発生！")}
+ if(outcome===1){b.x=clamp(p.x+p.face*35,24,W-24);b.stun=.75;b.action=null;setLog("現実改変：敵の位置がずれた！")}
+ if(outcome===2){addZone("mud",b.x,40,4.3);b.root=.65;setLog("現実改変：敵の足元が柔らかくなった！")}
+ if(outcome===3){p.hp=Math.min(p.max,p.hp+15);floatText(p.x,FLOOR-100,"+15","#c5ffd4");setLog("現実改変：自分の状態が回復した！")}
+ if(outcome===4){addZone("mud",p.x,36,3.5);p.sink=.65;setLog("現実改変：自分の足元が柔らかくなった……！")}
+ if(outcome===5){p.hp=Math.max(1,p.hp-9);p.stun=.5;floatText(p.x,FLOOR-100,"-9","#f9acac");setLog("現実改変：放射の反動で自分が傷ついた！")}
+}
+function configureLaterPlayer(n){
+ p.trained=campaign===5||n>=2;p.revived=p.id==="fighter2";
+ if(p.id==="fighter1"){p.abilitiesLost=campaign===4||n<=2;p.radiation=campaign===5||n>=2;p.extremeReady=campaign===5&&n>=3;p.awakened=p.radiation}
+ else p.awakened=p.id==="fighter3"?p.trained:true;
+}
+function startLaterSeason(which,n,cp){
+ if(portraitBlocked()||which===4&&!season3Clear||which===5&&!season4Clear)return;
+ campaign=which;storyEnabled=true;n=clamp(Number(n)||1,1,which===4?3:4);s4MentorDown=false;s4KArrived=false;s5Restored=false;s5RestoreProgress=0;kRuin=kGone=false;
+ if(cp){selected=cp.character;$("difficulty").value=cp.difficulty}$("storyToggle").checked=true;
+ setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
+ p=makeFighter(roster[which===5&&n>=2?0:selected],125,1);configureLaterPlayer(n);
+ b=makeFighter(which===4&&n<3?beansDef:s5BossDef,354,-1,$("difficulty").value);
+ if(which===4&&n===1)b.max=b.hp=Math.round(b.max*.76);
+ if(which===5&&n===1)b.max=b.hp=Math.round(b.max*.83);
+ if(which===5&&n===2)b.max=b.hp=Math.round(b.max*.72);
+ if(which===5&&n===3){b.observing=true;p.sp=100}
+ if(which===5&&n===4)b.hp=0;
+ const lines=which===4?s4Story[n]:s5Story[n],names=which===4?season4Names:season5Names;
+ saveCheckpoint(n);$("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);$("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
+ startDialogue(lines,names[n],()=>{if(which===4&&n===3||which===5&&n===4){completeLaterSeason(which);return}continueFight()});chooseUI();setLog(names[n]);
+}
+function advanceLaterSeason(){
+ if(mode!=="fight")return;
+ const which=campaign,n=phase+1;
+ const cp={campaign:which,section:n,character:selected,difficulty:$("difficulty").value,story:true,revived:!!p.revived};
+ saveCheckpoint(n);
+ if(which===4||phase<3){for(const k of Object.keys(keys))input(k,false);pressed={};mode="clear";b.hp=Math.max(1,b.hp);b.action=null;p.action=null;p.guard=false;zones=[];clearTimer=0;clearStage=0;clearAfter=()=>startLaterSeason(which,n,cp);$("clearTitle").textContent=which===4?"TRAINING CLEAR":"SECTION CLEAR";$("clearSubtitle").textContent=which===4?"修業達成":"連携成功";$("clearScene").hidden=false;$("battleState").textContent="クリア！";overlay(false);ring(b.x,FLOOR-48,"#ffe7ba",72);sound(523,.25,"triangle",.04);return}
+ startVictory(()=>startLaterSeason(which,n,cp));
+}
+function completeLaterSeason(which){
+ if(which===4){s4MentorDown=true;s4KArrived=true;season4Clear=true}else{s5Restored=true;s5RestoreProgress=1.4;season5Clear=true}
+ try{localStorage.setItem("ichiban-fighters-season"+which+"-clear","1")}catch{}
+ clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
+ mode="result";result="win";$("storyPanel").hidden=true;$("battleState").textContent="第"+which+"期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第"+which+"期 "+(which===4?"『修業』":"『覚醒』")+" 完";
+ overlay(true,which===4?"師匠の教えを胸に。":"ここが一番好き。",which===4?"受け継いだ力で、Kに挑む。":"Kを倒し、4人の日常を取り戻した。",which===4?"第5期へ":"タイトルへ戻る",true)
+}
+function laterStoryCue(line){
+ document.querySelector(".cabinet").dataset.kEvent=line.event?"special":"";
+ if(line.event==="ghost"){const actor={...p,name:"今村",x:230,color:"#a8f5df"};skillVisual(actor,"ghost",b,"透過")}
+ if(line.event==="radiation"){const actor={...p,name:"高瀬",x:180,color:"#d8b3ef"};skillVisual(actor,"radiation",b,"直接放射")}
+ if(line.event==="arrive")s4KArrived=true;if(line.event==="pressure"){const actor=makeFighter(beansDef,210,1);skillVisual(actor,"pressure",b,"重圧");shake=4}
+ if(line.event==="mentorDown"){s4MentorDown=true;shake=6;ring(210,FLOOR-43,"#e1b3e4",75)}
+ if(line.event==="recover"){p.abilitiesLost=false;skillVisual(p,"nullify",b,"寝落ち・一番好き 復活");chooseUI()}
+ if(line.event==="cancelMisfire")skillFx=skillFx.filter(f=>f.kind!=="failure");if(line.event==="extreme"||line.event==="cancelMisfire"){skillVisual(p,"extreme",b,"一番好き・極");ring(p.x,FLOOR-54,"#fff4bf",120);flash=.16;shake=3}
+ if(line.event==="misfire"){skillVisual(b,"failure",p,"不発弾");ring(b.x,FLOOR-47,"#f6bab1",200);shake=9;flash=.2}
+ if(line.event==="restore"){s5Restored=true;s5RestoreProgress=0;skillVisual(p,"extreme",p,"一番好き・極");ring(p.x,FLOOR-54,"#fff0b6",180);flash=.22;particles(p.x,FLOOR-54,"#ffdfaa",60)}
+}
+function drawTrainingGround(){
+ rect(ctx,0,0,W,H,"#343b53");for(let y=0;y<205;y++)rect(ctx,0,y,W,1,rgba("#e5aa86",y/205*.74));
+ for(let i=0;i<7;i++){let x=i*86-30;poly(ctx,[[x,204],[x+44,129+i%3*12],[x+91,204]],i%2?"#7a707a":"#92818a")}
+ rect(ctx,0,205,W,65,"#88736d");rect(ctx,0,229,W,41,"#a28a75");
+ for(let i=0;i<45;i++){let x=(i*73+21)%W,y=213+(i*17)%54;rect(ctx,x,y,3+i%7,1,i%3?"#6e6364":"#c5ad8d")}
+}
+function drawMentorScene(){
+ for(let i=0;i<4;i++)drawFighter(ctx,roster[i].id,55+i*39,FLOOR,1,"idle",lastTime*.001,.7);
+ drawFighter(ctx,"beans",235,FLOOR,1,s4MentorDown?"ko":"guard",lastTime*.001,.94);if(s4KArrived)drawFighter(ctx,"k",370,FLOOR,-1,"idle",lastTime*.001,1.06);
+}
+function drawFinalScene(){
+ if(campaign!==5)return;if(phase===1){drawFighter(ctx,"beans",49,FLOOR-7,1,"ko",0,.65);return;}
+ if(phase===4){for(let i=0;i<4;i++)drawFighter(ctx,roster[i].id,75+i*86,FLOOR,1,"idle",lastTime*.001,.85);return}
+ drawFighter(ctx,"beans",25,FLOOR-8,1,"ko",0,.63);for(let i=0;i<3;i++)drawFighter(ctx,["fighter2","fighter3","fighter4"][i],65+i*45,FLOOR-5,1,"ko",0,.59);
+}
+loadCampaignProgress();readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
+initSettings();drawCards();chooseUI();drawMenuArt();mainMenu();requestAnimationFrame(frame);
+
+</script>
+</body></html>
