@@ -266,7 +266,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
 <div class="arena" id="arena"><div class="playfield" id="playfield">
 <canvas id="game" width="480" height="270" aria-label="対戦ステージ"></canvas>
 <div class="hud"><div class="side playerhud"><div class="fighter-name"><span class="tag">1P</span><b id="pname">高瀬</b><span id="phptext">100 / 100</span></div><div class="hp"><div id="phealth"></div></div><div class="energy"><div id="penergy"></div></div><div class="smallhud"><span id="pstatus">READY</span><span>SP <b id="spnum">100</b></span></div></div><div class="clock"><span>TIME</span><b id="timer">120</b><small id="round">第1幕</small></div><div class="side bosshud"><div class="fighter-name"><span id="bhptext">185 / 185</span><b id="bossName">バルグーノ</b><span class="tag">CPU</span></div><div class="hp"><div id="bhealth"></div></div><div class="smallhud"><span id="bossAbilities">崩壊 / 転移 / 拘束</span><span id="bstatus">READY</span></div></div></div>
-<div class="combo" id="combo"></div><div class="callout" id="callout"></div><div id="overlay" class="overlay"><div class="overlay-box"><div class="overline">NEW UNIVERSE / BOSS BATTLE</div><h1 id="overlayTitle">この場所を、守れ。</h1><p id="overlayDesc">4人の能力を駆使し、バルグーノを倒せ。</p><div id="overlayStats"></div><button id="start" class="primary">対戦開始 <span>▶</span></button><button id="return" class="secondary" hidden>キャラクター変更</button><button id="titleReturn" class="secondary" hidden>タイトルへ</button><button id="overlayHelp" class="secondary" hidden>？ ヘルプ</button><button id="overlaySettings" class="secondary" hidden>⚙ 設定</button></div></div>
+<div class="combo" id="combo"></div><div class="callout" id="callout"></div><div id="overlay" class="overlay"><div class="overlay-box"><div class="overline">NEW UNIVERSE / BOSS BATTLE</div><h1 id="overlayTitle">この場所を、守れ。</h1><p id="overlayDesc">4人の能力を駆使し、バルグーノを倒せ。</p><div id="overlayStats"></div><button id="start" class="primary">対戦開始 <span>▶</span></button><button id="return" class="secondary" hidden>原作ストーリー確認</button><button id="titleReturn" class="secondary" hidden>タイトルへ</button><button id="overlayHelp" class="secondary" hidden>？ ヘルプ</button><button id="overlaySettings" class="secondary" hidden>⚙ 設定</button></div></div>
 <div class="forecast" id="forecast" hidden></div>
 <div id="enemyCue" class="enemy-cue" hidden><b id="enemyCueName"></b><small id="enemyCueHint"></small></div>
 <div id="skillBanner" class="skill-banner"><small id="skillActor"></small><b id="skillBannerName"></b></div>
@@ -300,7 +300,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
 <section class="menu-screen" id="menuScreen" aria-label="タイトルメニュー">
  <div class="menu-art"><canvas id="menuCanvas" width="480" height="270" aria-hidden="true"></canvas><div class="menu-title"><h1>一番好き</h1><p>－ 新宇宙編 －</p></div></div>
  <div class="menu-body"><h2>メインメニュー</h2><div class="menu-difficulty"><label for="difficulty">難易度設定 <select id="difficulty"><option value="easy">EASY</option><option selected value="normal">NORMAL</option><option value="hard">HARD</option></select></label></div>
- <button id="menuNew" class="menu-action primary">ゲーム開始<span>▶</span></button>
+ <button id="menuNew" class="menu-action primary">原作ストーリー<span>▶</span></button>
+ <button class="menu-action" disabled>アナザーストーリー<span>開発中</span></button>
  <button id="menuSeason2" class="menu-action menu-season2" disabled>第2期「もう一つの世界」<span id="season2Lock">LOCK</span></button><button id="menuSeason3" class="menu-action menu-season2" disabled>第3期「K」<span id="season3Lock">LOCK</span></button><button id="menuSeason4" class="menu-action menu-season2" disabled>第4期「修業」<span id="season4Lock">LOCK</span></button><button id="menuSeason5" class="menu-action menu-season2" disabled>第5期「覚醒」<span id="season5Lock">LOCK</span></button><button id="menuContinue" class="menu-action" disabled>途中から始める<span>▶</span></button>
  <p class="save-info" id="saveInfo">セーブデータがありません</p>
  <button id="menuQuit" class="menu-action">ゲームを終わる<span>×</span></button>
@@ -310,10 +311,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
 <section id="quitScreen" class="quit-screen" hidden aria-label="ゲーム終了"><h1>ゲームを終了しました</h1><p id="quitInfo">ブラウザーのタブを閉じて終了できます。</p><button class="primary" id="quitReturn">タイトルに戻る</button></section>
 <section id="selectionScreen" class="selection-screen" aria-label="キャラクター選択" hidden>
  <div class="select-hero"><div class="overline">新宇宙編 / CHARACTER SELECT</div><h1 id="selectHeading">この場所を、守れ。</h1><p id="selectSub">戦うキャラクターを選んで、バルグーノに挑もう。</p></div>
- <div class="roster"><div class="section-heading"><h2>キャラクター選択</h2><span>SELECT YOUR FIGHTER</span></div><div class="cards" id="cards"></div></div>
+ <div class="roster"><div class="section-heading"><h2>原作キャラクター（自動選択）</h2><span>AUTO SELECT</span></div><div class="cards" id="cards"></div></div>
  <div class="select-options">
   <div class="chosen"><small>選択中</small><b id="selectName">高瀬 陽太</b><span id="selectRole">現象無効化</span></div>
-  <div class="select-settings"><label class="story-switch"><input type="checkbox" id="storyToggle" checked> ストーリー</label><span class="select-level" id="selectDifficulty">NORMAL</span></div>
+  <div class="select-settings"><label class="story-switch" hidden><input type="checkbox" id="storyToggle" checked> ストーリー</label><span class="select-level" id="selectDifficulty">NORMAL</span></div>
   <div class="select-actions"><button id="selectBack" class="secondary">タイトルへ</button><button id="selectSettings" class="secondary">⚙ 設定</button><button id="selectHelp" class="secondary">？ ヘルプ</button><button id="selectStart" class="primary">物語を始める ▶</button></div>
  </div>
  <p id="newGameNotice" class="select-notice" hidden>新しく開始すると、以前の途中データは上書きされます。</p><p class="select-hint">スマートフォンは横画面でプレイしてください。キー・ボタン配置は設定から変更できます。</p>
@@ -806,9 +807,11 @@ function nextDialogue(skip=false){
  if(skip||++dialogue.i>=dialogue.lines.length){const after=dialogue.after;dialogue=null;$("storyPanel").hidden=true;after();return}
  showDialogue()
 }
+function canonCharacter(c,n){return ({1:[0,0,0],2:[0,1,1,3,0],3:[0,0,0,0],4:[0,2,0],5:[1,0,0,0]}[c]||[0])[n-1]??0;}
 function selection(){
- if(campaign===5&&!season4Clear||campaign===4&&!season3Clear||campaign===3&&!season2Clear||campaign===2&&!season1Clear)campaign=1;if(campaign===2&&selected===2)selected=0;chooseUI();setScreens("select");$("newGameNotice").hidden=!checkpoint; $("selectDifficulty").textContent=$("difficulty").value.toUpperCase();for(const k of Object.keys(keys))input(k,false);pressed={};document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");mode="select";prepare();chooseUI();updateThirdUI();$("settingsPanel").hidden=true;settingsResume=false;$("helpPanel").hidden=true;helpResume=false;$("storyPanel").hidden=true;$("difficulty").disabled=false;$("storyToggle").disabled=campaign>=2;if(campaign>=2)$("storyToggle").checked=true;
- updateCampaignSelection();$("battleState").textContent="キャラクターを選択";$("stateDot").style.background="#83e8ce";$("pause").textContent="Ⅱ";$("overlayStats").textContent="";
+ selected=canonCharacter(campaign,1);$("storyToggle").checked=true;
+ if(campaign===5&&!season4Clear||campaign===4&&!season3Clear||campaign===3&&!season2Clear||campaign===2&&!season1Clear)campaign=1;if(campaign===2&&selected===2)selected=0;chooseUI();setScreens("select");$("newGameNotice").hidden=!checkpoint; $("selectDifficulty").textContent=$("difficulty").value.toUpperCase();for(const k of Object.keys(keys))input(k,false);pressed={};document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");mode="select";prepare();chooseUI();updateThirdUI();$("settingsPanel").hidden=true;settingsResume=false;$("helpPanel").hidden=true;helpResume=false;$("storyPanel").hidden=true;$("difficulty").disabled=false;$("storyToggle").disabled=true;if(campaign>=2)$("storyToggle").checked=true;
+ updateCampaignSelection();$("battleState").textContent="原作キャラクター自動選択";$("stateDot").style.background="#83e8ce";$("pause").textContent="Ⅱ";$("overlayStats").textContent="";
  overlay(true,"この場所を、守れ。","4人から1人を選び、バルグーノに挑め。",$("storyToggle").checked?"物語を始める":"対戦開始");$("selectStart").textContent=$("storyToggle").checked?"物語を始める ▶":"対戦開始 ▶";
  setLog(p.name+"「"+p.def.quote+"」")
 }
@@ -817,14 +820,14 @@ function continueFight(){
 }
 function play(){
  if(portraitBlocked())return;
- storyEnabled=$("storyToggle").checked;
+ storyEnabled=true;
  beginSection(null);
 }
 function beginSection(cp){
  if(portraitBlocked())return;if(cp)campaign=cp.campaign||1;if(campaign>=4){if(campaign===4&&!season3Clear||campaign===5&&!season4Clear){mainMenu();return}startLaterSeason(campaign,cp?.section||1,cp||null);return}if(campaign===3){if(!season2Clear){mainMenu();return}startSeason3(cp?.section||1,cp||null);return}if(campaign===2){if(!season1Clear){mainMenu();return}startSeason2(cp?.section||1,cp||null);return}
- if(cp){selected=cp.character;$("difficulty").value=cp.difficulty;$("storyToggle").checked=cp.story;storyEnabled=cp.story;chooseUI()}
+ if(cp){selected=canonCharacter(campaign,cp.section);$("difficulty").value=cp.difficulty;$("storyToggle").checked=true;storyEnabled=true;chooseUI()}
  setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");
- for(const k of Object.keys(keys))input(k,false);pressed={};prepare();storyEnabled=$("storyToggle").checked;
+ for(const k of Object.keys(keys))input(k,false);pressed={};prepare();storyEnabled=true;
  if(cp){phase=cp.section;b.hp=phase===1?b.max:Math.ceil(b.max*(phase===2?.65:.32))-1;p.revived=cp.revived===true&&p.id==="fighter2";clock=120}
  else saveCheckpoint(1);
  $("difficulty").disabled=true;$("storyToggle").disabled=true;document.querySelectorAll(".char-card").forEach(x=>x.disabled=true);$("stateDot").style.background="#fbbd7b";$("overlayStats").textContent="";
@@ -855,7 +858,7 @@ function end(win,timeout=false){
  showResult();
 }
 
-function drawCards(){const el=$("cards");el.innerHTML="";roster.forEach((r,i)=>{let button=document.createElement("button");button.className="char-card"+(i===selected?" selected":"");button.setAttribute("aria-pressed",String(i===selected));button.innerHTML='<canvas class="portrait" width="96" height="80" aria-hidden="true"></canvas><span class="pick">1P</span><div class="char-caption"><b>'+r.name+'</b><small>'+r.role+'</small></div>';el.append(button);const cv=button.querySelector("canvas"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;for(let y=0;y<80;y++){rect(c,0,y,96,1,rgba(r.color,.08+y*.0016))}for(let x=-40;x<160;x+=14)stripe(c,[x,0],[x-30,80],1,rgba(r.color,.15));ellipse(c,48,90,28,9,rgba(r.color,.3));drawFighter(c,r.id,48,188,1,"idle",0,1.65);for(let y=0;y<80;y+=4)rect(c,0,y,96,1,"#10172912");button.addEventListener("click",()=>{if(mode!=="select"||campaign===2&&i===2)return;selected=i;chooseUI();selection()})})}
+function drawCards(){const el=$("cards");el.innerHTML="";roster.forEach((r,i)=>{let button=document.createElement("button");button.className="char-card"+(i===selected?" selected":"");button.setAttribute("aria-pressed",String(i===selected));button.innerHTML='<canvas class="portrait" width="96" height="80" aria-hidden="true"></canvas><span class="pick">1P</span><div class="char-caption"><b>'+r.name+'</b><small>'+r.role+'</small></div>';el.append(button);const cv=button.querySelector("canvas"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;for(let y=0;y<80;y++){rect(c,0,y,96,1,rgba(r.color,.08+y*.0016))}for(let x=-40;x<160;x+=14)stripe(c,[x,0],[x-30,80],1,rgba(r.color,.15));ellipse(c,48,90,28,9,rgba(r.color,.3));drawFighter(c,r.id,48,188,1,"idle",0,1.65);for(let y=0;y<80;y+=4)rect(c,0,y,96,1,"#10172912");button.addEventListener("click",()=>{if(true)return;selected=i;chooseUI();selection()})})}
 function chooseUI(){const r=campaign>=4&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
  $("buttonSkill1").textContent=r.skills[0][0];$("buttonSkill2").textContent=r.skills[1][0];$("buttonSkill2Key").textContent=r.id==="fighter2"?"自動":keyLabel(settings.keys.u);
  $("abilityTip").textContent=({fighter1:"寝落ち中は行動できません。能力1で起きられます。一番好きはダメージではなく反撃の機会を作ります。",fighter2:"残りHPが少ないほど攻撃が強くなります。もう一度は1戦につき1回、自動で発動します。",fighter3:"予測が表示されたら移動・ジャンプ・ガードで対処。「それ、借りるね」は攻撃力を借りる能力。8秒間の強化中に反撃しましょう。",fighter4:"泥沼は敵味方とも影響します。ジャンプで抜け、敵の腕に触れられる距離で価値を奪いましょう。"})[r.id];
@@ -1125,12 +1128,12 @@ function loadCampaignProgress(){try{season1Clear=bestWins>0||localStorage.getIte
 function unlockSeason2(){season1Clear=true;try{localStorage.setItem("ichiban-fighters-season1-clear","1")}catch{}}
 function updateCampaignSelection(){
  $("selectHeading").textContent=campaign===5?"覚醒":campaign===4?"修業":campaign===3?"K":campaign===2?"もう一つの世界":"この場所を、守れ。";$("selectSub").textContent=campaign===5?"4人から選び、師匠の教えを胸にKへ挑もう。":campaign===4?"ビーンズ師匠のもとで修業し、新たな力を身につけよう。":campaign===3?"覚醒した仲間から1人を選び、Kに挑もう。":campaign===2?"今村を救うため、3人の仲間から選ぼう。":"戦うキャラクターを選んで、バルグーノに挑もう。";
- document.querySelectorAll(".char-card").forEach((el,i)=>{let captive=campaign===2&&i===2;el.disabled=captive;el.classList.toggle("captive",captive);const role=el.querySelector(".char-caption small");if(role)role.textContent=captive?"連れ去られている":roster[i].role})
+ $("selectSub").textContent="原作に沿って操作キャラクターが自動選択されます。";document.querySelectorAll(".char-card").forEach((el,i)=>{let captive=campaign===2&&i===2;el.disabled=true;el.classList.toggle("captive",captive);const role=el.querySelector(".char-caption small");if(role)role.textContent=captive?"連れ去られている":roster[i].role})
 }
 function startCampaign(n){if(n===5&&!season4Clear||n===4&&!season3Clear||n===3&&!season2Clear||n===2&&!season1Clear)return;campaign=n;if(n===2&&selected===2)selected=0;if(n>=2)$("storyToggle").checked=true;selection()}
 function startSeason2(n,cp){
  if(!season1Clear||portraitBlocked())return;campaign=2;storyEnabled=true;n=clamp(Number(n)||1,1,5);cosmicResolved=false;cosmicTime=0;$("cosmicPanel").hidden=true;
- if(cp){selected=cp.character;$("difficulty").value=cp.difficulty}if(selected===2||!roster[selected])selected=0;$("storyToggle").checked=true;
+ if(cp){selected=canonCharacter(campaign,cp.section);$("difficulty").value=cp.difficulty}selected=canonCharacter(campaign,n);$("storyToggle").checked=true;
  setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
  p=makeFighter(roster[selected],125,1);p.revived=!!cp?.revived&&p.id==="fighter2";
  b=makeFighter(n===1||n===3?memoryDef:spaceDef,354,-1,$("difficulty").value);
@@ -1223,7 +1226,7 @@ const s3Ending=[
 ];
 function startSeason3(n,cp){
  if(!season2Clear||portraitBlocked())return;campaign=3;storyEnabled=true;n=clamp(Number(n)||1,1,4);kRuin=kGone=cosmicResolved=false;cosmicTime=0;$("cosmicPanel").hidden=true;
- if(cp){selected=cp.character;$("difficulty").value=cp.difficulty}$("storyToggle").checked=true;
+ if(cp){$("difficulty").value=cp.difficulty}selected=canonCharacter(campaign,n);$("storyToggle").checked=true;
  setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
  p=makeFighter(roster[n===4?0:selected],n===4?112:125,1);p.awakened=!!thirdSkills[p.id];p.revived=!!cp?.revived&&p.id==="fighter2";
  b=makeFighter(kDef,354,-1,$("difficulty").value);
@@ -1400,7 +1403,7 @@ function configureLaterPlayer(n){
 function startLaterSeason(which,n,cp){
  if(portraitBlocked()||which===4&&!season3Clear||which===5&&!season4Clear)return;
  campaign=which;storyEnabled=true;n=clamp(Number(n)||1,1,which===4?3:4);s4MentorDown=false;s4KArrived=false;s5Restored=false;s5RestoreProgress=0;kRuin=kGone=false;
- if(cp){selected=cp.character;$("difficulty").value=cp.difficulty}$("storyToggle").checked=true;
+ if(cp){$("difficulty").value=cp.difficulty}selected=canonCharacter(campaign,n);$("storyToggle").checked=true;
  setScreens("game");document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");for(let k of Object.keys(keys))input(k,false);pressed={};prepare();phase=n;clock=120;
  p=makeFighter(roster[which===5&&n>=2?0:selected],125,1);configureLaterPlayer(n);
  b=makeFighter(which===4&&n<3?beansDef:s5BossDef,354,-1,$("difficulty").value);
