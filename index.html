@@ -280,6 +280,32 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 .clear-scene{background:#10131b44}.clear-scene .clear-band{border:0;background:none;animation:none;padding:12px}.clear-scene strong{font-size:clamp(26px,6vw,60px);color:white;letter-spacing:.03em;text-shadow:0 2px 8px #000}.clear-scene span{display:none}
 
 #menuAnotherContinue[hidden],#ifDebugWrap[hidden]{display:none!important}#ifDebugWrap{font-size:13px;color:#d5e5f4}#ifDebugSection{max-width:100%;padding:8px;background:#172236;color:#fff;border:1px solid #516785}#menuAnotherContinue span{font-size:10px;max-width:57%;white-space:normal;text-align:right}#menuAnother{background:linear-gradient(110deg,#624a93,#354e8b)}
+
+/* A celebratory modal, separate from story subtitles and battle controls. */
+.if-unlock-scene[hidden]{display:none!important}
+.if-unlock-scene{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;overflow:auto;padding:clamp(8px,2vw,24px);background:radial-gradient(ellipse at 50% 25%,#503d79 0%,#242c49 36%,#080d19 82%);touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box}
+.if-unlock-scene::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 15px 22px,#f7dfb9 95%,transparent),radial-gradient(1px 1px at 70px 82px,#b9d8f8 95%,transparent),radial-gradient(1px 1px at 45px 53px,#c6adfa 95%,transparent);background-size:137px 113px,163px 155px,97px 153px;opacity:.47;animation:ifStars 7s linear infinite}
+.if-unlock-card{position:relative;width:min(840px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(14px,3vw,30px);box-sizing:border-box;background:linear-gradient(145deg,#1a213eed,#11182af5);border:1px solid #a08fcb;box-shadow:0 0 60px #9a7de75c,0 12px 50px #0009;text-align:center;animation:ifReveal .6s ease-out both}
+.if-unlock-intro{font-size:clamp(12px,1.6vw,17px);color:#e2d5ff;letter-spacing:.12em;margin:0 0 9px;animation:ifText .6s .1s both}
+.if-unlock-line{height:1px;margin:8px auto 13px;max-width:560px;background:linear-gradient(90deg,transparent,#f4dcaa,transparent);animation:ifLine .8s .15s ease-out both}
+.if-unlock-card h2{font:900 clamp(24px,5.1vw,53px)/1.08 ui-monospace,monospace;letter-spacing:.06em;color:#fff3cc;text-shadow:3px 3px #664d89,0 0 26px #c9a8ff;margin:6px 0 4px;animation:ifTitle .8s .18s ease-out both}
+.if-unlock-status{font-size:clamp(19px,3vw,30px);font-weight:900;color:#f8d78d;letter-spacing:.22em;margin:0 0 10px;animation:ifText .6s .42s both}
+.if-unlock-desc{font-size:clamp(13px,1.7vw,16px);line-height:1.65;color:#e4e9fa;margin:6px auto 13px;max-width:630px;animation:ifText .55s .65s both}
+.if-unlock-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 15px;animation:ifText .6s .8s both}
+.if-unlock-hero{border:1px solid color-mix(in srgb,var(--hero) 65%,#29283b);background:linear-gradient(155deg,color-mix(in srgb,var(--hero) 16%,#15192d),#15192d);padding:6px 3px 8px;min-width:0}
+.if-unlock-hero canvas{display:block;width:min(100%,106px);height:70px;object-fit:contain;margin:auto;image-rendering:pixelated}
+.if-unlock-hero strong{display:block;color:var(--hero);font-size:clamp(12px,2vw,17px);margin:3px 0}
+.if-unlock-hero small{font-size:clamp(10px,1.3vw,12px);color:#c9d1e7;display:block;overflow-wrap:anywhere;line-height:1.4}
+.if-unlock-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;animation:ifText .5s 1s both}
+.if-unlock-actions button{min-height:43px;min-width:140px;white-space:normal;touch-action:manipulation;margin:0}
+@keyframes ifReveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes ifLine{from{opacity:0;transform:scaleX(.05)}to{opacity:1;transform:scaleX(1)}}
+@keyframes ifTitle{from{opacity:0;transform:translateY(10px);filter:brightness(1.65)}to{opacity:1;transform:translateY(0);filter:none}}
+@keyframes ifText{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ifStars{from{background-position:0 0,0 0,0 0}to{background-position:137px -113px,-163px -155px,97px -153px}}
+@media(orientation:landscape) and (max-height:490px){.if-unlock-card{max-height:calc(100dvh - 12px);padding:8px 14px}.if-unlock-intro{margin:0 0 2px;font-size:11px}.if-unlock-card h2{font-size:clamp(23px,4.5vh,38px);margin:3px 0}.if-unlock-status{font-size:18px;margin:0 0 2px}.if-unlock-line{margin:4px auto}.if-unlock-desc{font-size:12px;line-height:1.45;margin:4px auto 6px}.if-unlock-roster{margin:4px 0 7px;gap:5px}.if-unlock-hero{padding:3px}.if-unlock-hero canvas{height:41px}.if-unlock-hero strong{margin:0;font-size:12px}.if-unlock-hero small{font-size:10px}.if-unlock-actions{gap:7px}.if-unlock-actions button{min-height:34px;padding:5px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.if-unlock-scene::before,.if-unlock-card,.if-unlock-card *{animation:none!important}}
+
 </style>
 
 <style>
@@ -377,6 +403,24 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 <div id="layoutSettings" hidden><div class="layout-toolbar"><label>対象画面 <select id="layoutProfile"><option value="desktop">PC</option><option value="mobile">スマホ・横画面</option></select></label><label>ボタンサイズ <input id="layoutSize" type="range" min="75" max="135" value="100"><output id="layoutSizeValue">100%</output></label></div><p class="help-tip">ボタンをドラッグして移動できます。PCとスマホの配置は別々に保存されます。</p><div class="layout-preview" id="layoutPreview"><canvas id="layoutCanvas" width="480" height="270"></canvas><div class="preview-tools">ヘルプ　設定　Ⅱ</div></div></div>
 <div id="settingsMsg" class="settings-msg" aria-live="polite"></div><div class="settings-footer"><button id="settingsDefaults" class="secondary">この項目を初期化</button><button id="settingsSave" class="primary">保存して閉じる</button></div>
 </section></div>
+
+<div id="anotherUnlockScene" class="if-unlock-scene" role="dialog" aria-modal="true" aria-labelledby="anotherUnlockTitle" aria-describedby="anotherUnlockDesc" hidden>
+ <section class="if-unlock-card">
+  <p class="if-unlock-intro">もし、あの日に違う選択をしていたら。</p>
+  <div class="if-unlock-line"></div>
+  <h2 id="anotherUnlockTitle">ANOTHER STORY</h2>
+  <p class="if-unlock-status">解放</p>
+  <p id="anotherUnlockDesc" class="if-unlock-desc">原作とは異なる、もう一つの世界。<br>4人から主人公を選び、その人物だけのIFストーリーを体験しよう。<br>展開や結末が変化し、セーブは原作とは別に保存されます。</p>
+  <div class="if-unlock-roster" aria-label="選べる主人公">
+   <div class="if-unlock-hero" style="--hero:#80d8e8"><canvas id="unlockFace0" width="96" height="80" aria-hidden="true"></canvas><strong>高瀬</strong><small>もう一度、日常へ</small></div>
+   <div class="if-unlock-hero" style="--hero:#f3ac63"><canvas id="unlockFace1" width="96" height="80" aria-hidden="true"></canvas><strong>上村</strong><small>六つの手で守るもの</small></div>
+   <div class="if-unlock-hero" style="--hero:#a3e0a2"><canvas id="unlockFace2" width="96" height="80" aria-hidden="true"></canvas><strong>今村</strong><small>一手先の、その先へ</small></div>
+   <div class="if-unlock-hero" style="--hero:#b29af4"><canvas id="unlockFace3" width="96" height="80" aria-hidden="true"></canvas><strong>松浦</strong><small>花が咲く帰り道</small></div>
+  </div>
+  <div class="if-unlock-actions"><button class="primary" id="unlockPlay">アナザーストーリーへ ▶</button><button class="secondary" id="unlockMenu">タイトルへ</button></div>
+ </section>
+</div>
+
 <footer>一番好き －新宇宙編－ <span>原作準拠・オリジナル格闘アクション</span></footer>
 </main><div class="rotate-screen" role="status"><div><div class="rotate-phone"></div><h2>スマホを横にしてください</h2><p>このゲームは横画面専用です。<br>端末の画面回転ロックを解除して、<br>横向きでプレイしてください。</p></div></div>
 <script>
@@ -705,7 +749,12 @@ function updateAction(a,t,dt){if(!a.action)return;let act=a.action;act.t+=dt;if(
 function normalizeKey(k){k=canonicalKey(k);if(k==="escape")return "p";if(k==="enter")return "enter";return Object.keys(settings.keys).find(a=>settings.keys[a]===k)||({arrowleft:"a",arrowright:"d",arrowup:"w"}[k]||"")}
 
 function input(k,v){if(v&&!keys[k])pressed[k]=true;keys[k]=v;document.querySelectorAll('[data-key="'+k+'"]').forEach(el=>el.classList.toggle("active",v))}
-window.addEventListener("keydown",e=>{if(!$("settingsPanel").hidden){settingsKeyInput(e);return}if(portraitBlocked()||mode==="clear")return;if(!$("helpPanel").hidden){if(e.key==="Escape"){e.preventDefault();closeHelp()}return}if(mode==="menu"||mode==="quit"){if(e.key==="Enter"&&!e.repeat&&!["SELECT","BUTTON","INPUT"].includes(e.target.tagName)){e.preventDefault();if(mode==="menu")startCampaign(1);else mainMenu()}return;}let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i","p","enter"].includes(k)){if(["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName))return;e.preventDefault();if(mode==="awakening"){if(k==="i"&&!e.repeat)resolveCosmic();return}if(k==="p"&&!e.repeat){togglePause();return}if(k==="enter"&&!e.repeat&&mode==="story"){nextDialogue();return}if(k==="enter"&&!e.repeat&&mode==="select"){play();return}if(k==="enter"&&!e.repeat&&mode!=="fight"){$("start").click();return}input(k,true)}});
+window.addEventListener("keydown",e=>{if(!$("anotherUnlockScene").hidden){
+ if(e.key==="Escape"){e.preventDefault();dismissAnotherUnlock(false)}
+ else if(e.key==="Tab"){e.preventDefault();const a=$("unlockPlay"),z=$("unlockMenu");(document.activeElement===a?z:a).focus()}
+ else if(e.key==="Enter"&&!["BUTTON"].includes(e.target.tagName)){e.preventDefault();dismissAnotherUnlock(true)}
+ return
+ }if(!$("settingsPanel").hidden){settingsKeyInput(e);return}if(portraitBlocked()||mode==="clear")return;if(!$("helpPanel").hidden){if(e.key==="Escape"){e.preventDefault();closeHelp()}return}if(mode==="menu"||mode==="quit"){if(e.key==="Enter"&&!e.repeat&&!["SELECT","BUTTON","INPUT"].includes(e.target.tagName)){e.preventDefault();if(mode==="menu")startCampaign(1);else mainMenu()}return;}let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i","p","enter"].includes(k)){if(["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName))return;e.preventDefault();if(mode==="awakening"){if(k==="i"&&!e.repeat)resolveCosmic();return}if(k==="p"&&!e.repeat){togglePause();return}if(k==="enter"&&!e.repeat&&mode==="story"){nextDialogue();return}if(k==="enter"&&!e.repeat&&mode==="select"){play();return}if(k==="enter"&&!e.repeat&&mode!=="fight"){$("start").click();return}input(k,true)}});
 window.addEventListener("keyup",e=>{let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i"].includes(k))input(k,false)});
 window.addEventListener("blur",()=>{for(let k of Object.keys(keys))input(k,false);if(mode==="fight")pauseGame()});
 document.querySelectorAll(".control").forEach(el=>{const k=el.dataset.key;el.addEventListener("pointerdown",e=>{e.preventDefault();if(mode!=="fight")return;try{el.setPointerCapture(e.pointerId)}catch{}input(k,true)});for(let ev of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(ev,()=>input(k,false));el.addEventListener("contextmenu",e=>e.preventDefault())});
@@ -1108,13 +1157,14 @@ function updateMenu(){
  $("saveInfo").textContent=checkpoint?roster[checkpoint.character].full+" ／ "+checkpoint.difficulty.toUpperCase()+" ／ 第"+(checkpoint.campaign||1)+"章 "+(checkpoint.campaign===4?season4Names[checkpoint.section]:checkpoint.campaign===5?season5Names[checkpoint.section]:checkpoint.campaign===3?season3Names[checkpoint.section]:checkpoint.campaign===2?season2Names[checkpoint.section]:sectionNames[checkpoint.section])+(checkpointStored?"":"（この起動中のみ保存）"):"セーブデータがありません";
 }
 function stopToScreen(screen){
+ $("anotherUnlockScene").hidden=true;
  for(const k of Object.keys(keys))input(k,false);pressed={};mode=screen;dialogue=null;clearAfter=null;clearTimer=0;skillFx=[];fx=[];zones=[];
  $("clearScene").hidden=true;$("cosmicPanel").hidden=true;$("storyPanel").hidden=true;$("helpPanel").hidden=true;$("settingsPanel").hidden=true;helpResume=false;settingsResume=false;settingsDraft=null;captureKey=null;$("callout").classList.remove("show");$("skillBanner").classList.remove("show");
  document.querySelector(".cabinet").classList.remove("playing");document.body.classList.remove("game-active");
  $("difficulty").disabled=false;$("storyToggle").disabled=false;document.querySelectorAll(".char-card").forEach(x=>x.disabled=false);
  setScreens(screen);updateMenu();
 }
-function mainMenu(){anotherMode=false;earlyBattle=null;chapterOneActive=false;stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu()}
+function mainMenu(){anotherMode=false;earlyBattle=null;chapterOneActive=false;stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu();if(!DEBUG_ALL&&season5Clear&&!anotherUnlockSeen)showAnotherUnlock()}
 function quitGame(){
  stopToScreen("quit");$("quitInfo").textContent=(checkpoint?(checkpointStored?"途中データは保存済みです。":"この起動中の途中データは保持されています。"):"保存途中のゲームはありません。")+" ブラウザーのタブを閉じて終了できます。";
 }
@@ -1525,11 +1575,13 @@ function advanceLaterSeason(){
  startVictory(()=>startLaterSeason(which,n,cp));
 }
 function completeLaterSeason(which){
+ const announceUnlock=which===5&&!anotherUnlockSeen;
  if(which===4){s4MentorDown=true;s4KArrived=true;season4Clear=true}else{s5Restored=true;s5RestoreProgress=1.4;season5Clear=true}
  try{localStorage.setItem("ichiban-fighters-season"+which+"-clear","1")}catch{}
  clearCheckpoint();bestWins++;try{localStorage.setItem("ichiban-fighters-wins",String(bestWins))}catch{}
  mode="result";result="win";$("storyPanel").hidden=true;$("battleState").textContent="第"+which+"期クリア";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="第"+which+"期 "+(which===4?"『修業』":"『覚醒』")+" 完";
- overlay(true,which===4?"師匠の教えを胸に。":"ここが一番好き。",which===4?"受け継いだ力で、Kに挑む。":"Kを倒し、4人の日常を取り戻した。",which===4?"第5章へ":"タイトルへ戻る",true)
+ overlay(true,which===4?"師匠の教えを胸に。":"ここが一番好き。",which===4?"受け継いだ力で、Kに挑む。":"Kを倒し、4人の日常を取り戻した。",which===4?"第5章へ":"タイトルへ戻る",true);
+ if(announceUnlock)showAnotherUnlock()
 }
 function laterStoryCue(line){
  document.querySelector(".cabinet").dataset.kEvent=line.event?"special":"";
@@ -1642,6 +1694,8 @@ function earlyStory(ch,i,lines,title,after){const fights=ch===1?[[["fighter1","f
 
 // Another story: four original IF routes, a fixed protagonist and a separate save.
 const ANOTHER_KEY="ichiban-fighters-another-v1";
+const ANOTHER_UNLOCK_SEEN_KEY="ichiban-fighters-another-unlock-seen-v1";
+let anotherUnlockSeen=false,unlockCueSerial=0;
 const ANOTHER_CLEAR_KEY="ichiban-fighters-another-clear-v1";
 const DEBUG_ALL=false;
 let anotherMode=false,anotherStage=0,anotherCheckpoint=null,anotherCleared={},anotherAssist=0;
@@ -1734,9 +1788,35 @@ const anotherRoutes=[
 ];
 function routeLines(rows){return rows.map(([speaker,text,scene,ifEvent])=>({speaker,text,...(scene?{scene}:{}),...(ifEvent?{ifEvent}:{} )}))}
 function loadAnother(){
+ try{anotherUnlockSeen=localStorage.getItem(ANOTHER_UNLOCK_SEEN_KEY)==="1"}catch{}
  try{const cp=JSON.parse(localStorage.getItem(ANOTHER_KEY)||"null");if(cp&&Number.isInteger(cp.character)&&roster[cp.character]&&Number.isInteger(cp.stage)&&anotherStages[cp.stage]&&["easy","normal","hard"].includes(cp.difficulty))anotherCheckpoint=cp;
  anotherCleared=JSON.parse(localStorage.getItem(ANOTHER_CLEAR_KEY)||"{}")||{}}catch{}
 }
+
+function showAnotherUnlock(){
+ if(!anotherUnlocked()||anotherUnlockSeen||!$("anotherUnlockScene").hidden)return;
+ for(const k of Object.keys(keys))input(k,false);pressed={};
+ $("anotherUnlockScene").hidden=false;
+ for(let i=0;i<roster.length;i++){
+  const cv=$("unlockFace"+i),c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.clearRect(0,0,cv.width,cv.height);
+  rect(c,0,0,96,80,"#20283d");for(let y=0;y<80;y++)rect(c,0,y,96,1,rgba(roster[i].color,.06+y*.0012));for(let x=-30;x<130;x+=16)stripe(c,[x,0],[x-40,80],1,rgba(roster[i].color,.18));
+  drawFighter(c,roster[i].id,48,177,1,"idle",0,1.52);
+ }
+ $("unlockPlay").focus();
+ const cue=++unlockCueSerial;sound(392,.19,"sine",.045);
+ setTimeout(()=>{if(cue===unlockCueSerial&&!$("anotherUnlockScene").hidden)sound(523,.24,"triangle",.05)},160);
+ setTimeout(()=>{if(cue===unlockCueSerial&&!$("anotherUnlockScene").hidden)sound(659,.26,"triangle",.045)},340);
+ setTimeout(()=>{if(cue===unlockCueSerial&&!$("anotherUnlockScene").hidden)sound(784,.42,"sine",.048)},530)
+}
+function dismissAnotherUnlock(playIF){
+ if($("anotherUnlockScene").hidden)return;
+ $("anotherUnlockScene").hidden=true;unlockCueSerial++;anotherUnlockSeen=true;
+ try{localStorage.setItem(ANOTHER_UNLOCK_SEEN_KEY,"1")}catch{}
+ mainMenu();if(playIF)enterAnother();
+}
+$("unlockPlay").addEventListener("click",()=>dismissAnotherUnlock(true));
+$("unlockMenu").addEventListener("click",()=>dismissAnotherUnlock(false));
+
 function anotherUnlocked(){return DEBUG_ALL||season5Clear}
 function updateAnotherMenu(){
  const unlocked=anotherUnlocked();
