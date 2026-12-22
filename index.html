@@ -256,6 +256,27 @@ body.game-active{overflow:hidden;overscroll-behavior:none;background:#080c15}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .cabinet.playing .arena,.cabinet.playing .touch-deck,.cabinet.playing .control,.layout-preview,.edit-control{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+.story-panel{border-top:2px solid #9abed4;background:linear-gradient(115deg,#101b2df8,#17243af8);box-shadow:0 0 0 1px #0b101c,0 8px 28px #0009}
+.story-panel[data-tone="enemy"]{border-top-color:#d28ba7}.story-panel[data-tone="enemy"] .story-speaker{color:#ffb2ca}.story-panel[data-tone="narration"] .story-speaker{color:#e6d4a9}.story-panel[data-tone="ally"] .story-speaker{color:#a9e9e1}
+.story-line{white-space:pre-wrap;line-height:1.55}.story-enter{animation:storyEnter .22s ease-out both}@keyframes storyEnter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.cabinet[data-mode="story"].story-impact canvas:not(.story-face){animation:storyImpact .5s ease-out}.cabinet[data-mode="story"].story-light canvas:not(.story-face){animation:storyLight 1.1s ease-out}.cabinet[data-mode="story"].story-sorrow canvas:not(.story-face){animation:storySorrow 1.2s ease-out both}
+@keyframes storyImpact{0%,30%{filter:brightness(1.45);transform:translateX(2px)}15%,45%{transform:translateX(-2px)}100%{filter:none;transform:none}}@keyframes storyLight{0%{filter:brightness(2.2) saturate(.55)}100%{filter:none}}@keyframes storySorrow{from{filter:brightness(.9)}to{filter:brightness(.65) saturate(.5)}}
+@media(prefers-reduced-motion:reduce){.story-enter,.cabinet[data-mode="story"] canvas{animation:none!important}}
+
+/* Responsive viewport and Safari safe-area hardening */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh} .cabinet,.stage-shell,.arena,.menu-screen,.menu-body,.story-content{min-width:0;max-width:100%}
+button,select,input,textarea{max-width:100%;touch-action:manipulation} select,input,textarea{font-size:16px!important}
+input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;max-height:calc(var(--visible-h,100dvh) - 24px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.story-line{overflow-wrap:anywhere}.story-panel{max-height:85%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}.story-actions{flex-wrap:wrap}
+@media(orientation:landscape) and (max-height:610px){
+.cabinet.playing{width:100%;height:var(--visible-h,100dvh);padding:0 max(0px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0px,env(safe-area-inset-left));overflow:hidden}
+.cabinet.playing .playfield{width:min(100%,calc((var(--visible-h,100dvh) - env(safe-area-inset-bottom))*1.77778));height:auto;aspect-ratio:16/9;flex:none}
+.cabinet:not(.playing){padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.story-panel{min-height:0;max-height:70%;bottom:3%;padding:6px 9px}.story-line{font-size:clamp(11px,3.5dvh,16px);line-height:1.4}.story-actions button{min-height:30px}.menu-body{overflow-wrap:anywhere}
+}
+@media(max-width:600px){.top{gap:5px}.top-right{gap:4px}.help-grid,.settings-keygrid{min-width:0}.layout-toolbar{gap:6px}.layout-toolbar input{max-width:100%}}
 </style>
 </head>
 <body>
@@ -390,7 +411,7 @@ P.memory={coat:"#76614e",coatHi:"#b69b70",pants:"#403b47",pantsHi:"#675a57",hair
 P.space={coat:"#24354f",coatHi:"#536d9a",pants:"#20263c",pantsHi:"#414d74",hair:"#293552",hairHi:"#657bab",skin:"#c8c3d8",skinD:"#89809e",shoe:"#435275",h:1.09,w:1.06};
 P.k={coat:"#171920",coatHi:"#373c49",pants:"#161920",pantsHi:"#343746",hair:"#14151c",hairHi:"#3d404d",skin:"#d5bea9",skinD:"#a18b88",shoe:"#34323b",h:1.11,w:1.02};
 P.beans={coat:"#405448",coatHi:"#75856e",pants:"#333b36",pantsHi:"#64705f",hair:"#534b43",hairHi:"#8a7f6d",skin:"#d8b99a",skinD:"#ac8876",shoe:"#3f3b36",h:1.18,w:1.16};
-function drawFighter(c,id,x,y,face=1,pose="idle",anim=0,scale=1){
+function drawFighter(c,id,x,y,face=1,pose="idle",anim=0,scale=1,six=false){
  const q=P[id],boss=["boss","memory","space","k","beans"].includes(id),fighter1=id==="fighter1",uem=id==="fighter2",fighter3=id==="fighter3",mat=id==="fighter4";
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(face*scale*q.w,scale*q.h);
  let move=pose==="walk"?Math.sin(anim*17):0,dy=pose==="jump"?-3:pose==="guard"?5:pose==="hurt"?2:pose==="sleep"?6:Math.round(Math.sin(anim*5));let attack=pose==="jab"||pose==="heavy"||pose==="skill",reach=pose==="heavy"?23:pose==="skill"?20:15;
@@ -407,6 +428,16 @@ function drawFighter(c,id,x,y,face=1,pose="idle",anim=0,scale=1){
  let rearA=[-12+sx,shY+4],rearM=[-20+sx,shY+14],rearF=[-9+sx,shY+20];
  if(pose==="guard"){rearF=[6,shY+1];rearM=[-6,shY+11]}if(attack){rearF=[-6+sx,shY+17];rearM=[-18+sx,shY+18]}
  let skinArm=uem||fighter3;
+ if(uem&&six){
+  for(const side of [-1,1])for(let i=0;i<2;i++){
+   const sy=shY+10+i*10, swing=pose==="walk"?move*3:0;
+   const a=[sx+side*11,sy],m=[sx+side*(23+i*3),sy+(i?13:-8)+swing],f=[sx+side*(i?30:27)+(attack?8:0),sy+(i?6:-20)+(pose==="guard"?-5:0)];
+   limb(c,a,m,f,8,q.skin,q.skinD);
+   stripe(c,a,[a[0]+(m[0]-a[0])*.52,a[1]+(m[1]-a[1])*.52],12,q.coat);
+   stripe(c,[a[0]-2,a[1]-1],[a[0]+2,a[1]+3],2,q.coatHi);
+   rect(c,f[0]-4,f[1]-4,9,9,"#191b2b");rect(c,f[0]-3,f[1]-3,7,7,q.skin);rect(c,f[0]-2,f[1]+2,6,2,q.skinD);rect(c,f[0]+2,f[1]-3,2,3,"#f0cab0");
+  }
+ }
  limb(c,rearA,rearM,rearF,skinArm?7:9,skinArm?q.skinD:q.coat,skinArm?q.skin:q.coatHi);rect(c,rearF[0]-4,rearF[1]-4,7,7,"#171927");rect(c,rearF[0]-3,rearF[1]-3,5,5,q.skinD);
  // torso and specific clothes
  poly(c,[[-14+sx,shY],[-8+sx,shY-5],[9+sx,shY-4],[16+sx,shY+3],[12+sx,waist],[-12+sx,waist+2],[-16+sx,shY+9]],"#111724");
@@ -740,7 +771,7 @@ function render(dt){ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0
  for(let i=0;i<9;i++){let t=lastTime*.00012+i*1.21;let x=353+Math.sin(t*2+i)*18+i%3*4,y=197-((t*19+i*15)%79);ellipse(ctx,x,y,8+i%4*3,3+i%3,rgba("#c1b6aa",Math.max(.04,.18-(197-y)*.0015)))}
  for(let a of (campaign===4&&phase===3?[]:campaign===5&&phase===4?[]:awakeningCut?[]:(campaign===2&&phase===5||campaign===3&&kGone)?[p]:[p,b])){let y=FLOOR-a.y+Math.round(a.sink*13);ellipse(ctx,a.x,FLOOR+1,22,4,rgba("#27303b",.45-a.y*.002));if(a.root>0){ellipse(ctx,a.x,FLOOR-1,22,6,a===b?"#68617d":"#b074b4");ellipse(ctx,a.x,FLOOR-2,15,3,"#483c59")}if(a.ward>0||a.inv>0||a.buff>0||a.favor>0||a.read>0||a.borrowUp>0){let color=a.buff>0?"#ffc670":a.color;for(let i=0;i<10;i++){let ang=i*Math.PI/5+lastTime*.003;rect(ctx,a.x+Math.cos(ang)*29,y-47+Math.sin(ang)*49,2,3,color)}}if(a===b&&a.action&&!a.action.done&&a.action.type==="collapse"){let target=a.action.target,r=a.action.radius||108;ellipse(ctx,target,FLOOR,r,8,rgba("#fa637d",.27));rect(ctx,target-r,FLOOR-8,r*2,1,"#f37381");rect(ctx,target-r,FLOOR+7,r*2,1,"#f37381");for(let i=0;i<14;i++)rect(ctx,target-r+i*(r*2/14),FLOOR-4,5,2,"#ffbeb3")}
  if(a===b&&a.action&&!a.action.done)drawEnemyTelegraph(a,y);if(a.causal>0)dotRing(a.x,y-53,31,57,"#d5b3ff",44,lastTime*.001);if(a.command>0){for(let i=0;i<3;i++)dotRing(a.x,y-30-i*22,24,7,"#e5baff",22)}
- if(a.extreme>0){dotRing(a.x,y-53,42,57,"#fff0ae",48,lastTime*.0015);dotRing(a.x,y-51,50,64,"#8af1dc",48,-lastTime*.0015)}if(a.six>0)drawSixArms(a,y);if(a.ghost>0)ctx.globalAlpha=.36;if(a.hit>0&&Math.floor(a.hit*35)%2===0)ctx.globalAlpha=.65;drawFighter(ctx,a.def.sprite||a.id,a.x,y,a.face,getPose(a),a===b&&a.action&&!a.action.done?0:lastTime*.001,1.04);ctx.globalAlpha=1;
+ if(a.extreme>0){dotRing(a.x,y-53,42,57,"#fff0ae",48,lastTime*.0015);dotRing(a.x,y-51,50,64,"#8af1dc",48,-lastTime*.0015)}if(a.ghost>0)ctx.globalAlpha=.36;if(a.hit>0&&Math.floor(a.hit*35)%2===0)ctx.globalAlpha=.65;drawFighter(ctx,a.def.sprite||a.id,a.x,y,a.face,getPose(a),a===b&&a.action&&!a.action.done?0:lastTime*.001,1.04,a.six>0);ctx.globalAlpha=1;
  if(a.action&&a.action.done&&a.action.t<a.action.wind+.15&&["jab","heavy"].includes(a.action.type)){let ax=a.x+a.face*33,ay=y-68;poly(ctx,[[ax-a.face*10,ay-7],[ax+a.face*20,ay-3],[ax+a.face*32,ay+3],[ax+a.face*5,ay+7]],rgba(a===p?"#f9e7b8":"#f79baf",.66))}
  if(a.ward>0&&a.id==="fighter1"){ctx.fillStyle="#c8faff";ctx.font="bold 9px monospace";ctx.fillText("Z",a.x+18,y-103);ctx.fillText("z",a.x+25,y-112)}
  if(a.borrowDown>0){for(let i=0;i<5;i++)rect(ctx,a.x-22+i*10,y-100+(i%2)*5,3,3,rgba("#a8a6ba",.75))}if(a.weak>0){for(let i=0;i<4;i++)rect(ctx,a.x+a.face*(15+i%2*3),y-50+i*4,3,5,"#8b7299")};if(a.bound>0||a.stun>0&&a.root>0){rect(ctx,a.x-10,y-110,3,3,"#cda2ff");rect(ctx,a.x+7,y-106,3,3,"#cda2ff")}
@@ -761,12 +792,12 @@ function updateHUD(){if(!p||!b)return;updateEnemyCue();const shell=document.quer
 function frame(now){let dt=Math.min(.035,(now-lastFrame||16)/1000);lastFrame=now;lastTime=now;if(mode==="fight"&&!portraitBlocked())step(dt);if(mode==="clear"&&!portraitBlocked())tickVictory(dt);if(mode==="awakening"&&!portraitBlocked())tickCosmic(dt);pressed={};render(dt);updateHUD();requestAnimationFrame(frame)}
 function overlay(show,title,description,button,back=false){$("overlay").classList.toggle("hidden",!show);$("overlayTitle").textContent=title||"";$("overlayDesc").textContent=description||"";$("start").innerHTML=button?button+' <span>▶</span>':"";$("return").hidden=!back;$("overlayHelp").hidden=!back;$("overlaySettings").hidden=!back;$("titleReturn").hidden=!back}
 const introStory=[
- {speaker:"ナレーション",scene:"classroom",text:"午前10時30分。とある高専。\n4人はいつも通り、同じ教室にいた。"},
+ {speaker:"ナレーション",scene:"classroom",text:"午前10時30分。とある高専。\n窓から朝の光が差し込む。いつもの教室、いつもの4人。\n誰も、この日が特別な一日になるとは思っていなかった。"},
  {speaker:"上村",scene:"classroom",text:"「高瀬、起きろ！ もう授業だぞ」"},
- {speaker:"高瀬",scene:"classroom",text:"「……あと五分」"},
- {speaker:"松浦",scene:"classroom",text:"「まあまあ。放課後、ラーメンでも行こうぜ」"},
- {speaker:"ナレーション",scene:"classroom",text:"その瞬間――ドンッ！！\n校舎が揺れ、校庭から黒い煙が上がった。"},
- {speaker:"バルグーノ",text:"「俺の名前はバルグーノ。この世界を手に入れに来た」"},
+ {speaker:"高瀬",scene:"classroom",text:"「……あと五分。授業が始まったら起こして」"},
+ {speaker:"松浦",scene:"classroom",text:"「まあまあ。放課後、ラーメンでも行こうぜ。いつもの店でさ」"},
+ {speaker:"ナレーション",scene:"classroom",text:"その瞬間――ドンッ！！\n窓ガラスが震え、教室の空気が一変する。校庭から黒い煙が上がっていた。"},
+ {speaker:"バルグーノ",text:"「俺の名前はバルグーノ。お前たちが暮らすこの世界を、手に入れに来た」"},
  {speaker:"今村",text:"「気をつけて。崩壊、転移……触れられたら動きを止められる！」"}
 ];
 const phase2Story=[
@@ -795,15 +826,31 @@ function startDialogue(lines,chapter,after){
  $("battleState").textContent="ストーリー";for(const k of Object.keys(keys))input(k,false);pressed={};
  showDialogue();
 }
+let storyTyping=null,storyFull="",storyShown=0;
+function finishStoryTyping(){clearInterval(storyTyping);storyTyping=null;$("storyLine").textContent=storyFull;storyShown=Array.from(storyFull).length;}
+function storyPresentation(line){
+ clearInterval(storyTyping);storyFull=line.text;storyShown=0;const chars=Array.from(storyFull),panel=$("storyPanel"),cab=document.querySelector(".cabinet");
+ panel.dataset.tone=line.speaker==="ナレーション"?"narration":(["K","バルグーノ","空間系能力者","追憶の能力者"].includes(line.speaker)?"enemy":"ally");
+ panel.classList.remove("story-enter");void panel.offsetWidth;panel.classList.add("story-enter");
+ $("storyChapter").textContent=dialogue.chapter+"  ·  "+(dialogue.i+1)+" / "+dialogue.lines.length;
+ $("storyLine").textContent="";
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){finishStoryTyping()}else{storyTyping=setInterval(()=>{if(mode!=="story"||!dialogue){clearInterval(storyTyping);storyTyping=null;return}storyShown=Math.min(chars.length,storyShown+2);$("storyLine").textContent=chars.slice(0,storyShown).join("");if(storyShown>=chars.length)finishStoryTyping()},32)}
+ const effect=line.event||(/ドンッ|亀裂|崩れ始め|衝撃/.test(line.text)?"impact":/六本腕.*！|第3の能力。|それはない。/.test(line.text)?"awaken":"");
+ cab.classList.remove("story-impact","story-light","story-sorrow");void cab.offsetWidth;
+ if(["blast","misfire","mentorDown","impact","pressure"].includes(effect))cab.classList.add("story-impact");
+ else if(["restore","recover","extreme","cancelMisfire","ghost","radiation","revive","awaken"].includes(effect))cab.classList.add("story-light");
+ else if(/息をしていない|力尽きた|師匠にも|消えていた/.test(line.text))cab.classList.add("story-sorrow");
+}
 function showDialogue(){
  const line=dialogue.lines[dialogue.i];if(campaign===3&&phase===4)kStoryCue(line);if(campaign>=4)laterStoryCue(line);$("storyChapter").textContent=dialogue.chapter;$("storySpeaker").textContent=line.speaker;
- $("storyLine").textContent=line.text;$("storyNext").textContent=dialogue.i===dialogue.lines.length-1?"進む":"次へ";
+ storyPresentation(line);$("storyNext").textContent=dialogue.i===dialogue.lines.length-1?"進む":"次へ";
  const cv=$("storyFace"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.clearRect(0,0,cv.width,cv.height);
  rect(c,0,0,72,80,"#29394e");let id=charIds[line.speaker];if(id){drawFighter(c,id,36,id==="boss"?178:167,1,"idle",0,1.57)}
  else{for(let i=0;i<30;i++)rect(c,(i*19+11)%72,(i*17+7)%80,2,2,i%3===0?"#e8d6ae":"#809eb2");c.fillStyle="#dcbf89";c.font="bold 15px monospace";c.textAlign="center";c.fillText("STORY",36,43);c.textAlign="start"}
 }
 function nextDialogue(skip=false){
  if(mode!=="story"||!dialogue)return;
+ if(!skip&&storyTyping){finishStoryTyping();return}clearInterval(storyTyping);storyTyping=null;
  if(skip||++dialogue.i>=dialogue.lines.length){const after=dialogue.after;dialogue=null;$("storyPanel").hidden=true;after();return}
  showDialogue()
 }
@@ -1038,7 +1085,7 @@ ln("上村","陽太、起きろ！","classroom"),ln("高瀬","……あと五分
 ln("今村","この黒縁眼鏡……初めて見るはずなのに、懐かしい。"),
 ln("追憶の能力者","あなたたちに、もう一つの世界の記録を見せましょう。"),
 ln("ナレーション","映像には、十年間眠る高瀬、教師になった上村、戦う今村、花屋で働く松浦がいた。"),
-ln("今村","同じ顔だけど、俺たち自身の記憶じゃない。"),
+ln("今村","同じ顔、同じ名前……でも、これは俺たちが経験したことじゃない。別の世界の俺たちなんだ。"),
 ln("追憶の能力者","旧宇宙は消滅した。この新宇宙も不安定です。救う可能性は、第3の能力にあります。"),
 ln("空間系能力者","実験する。今村、お前だ。"),
 ln("ナレーション","夜、廊下が歪み、今村の足元に黒い穴が開いた。"),
@@ -1054,7 +1101,7 @@ ln("高瀬","今村、待ってて。"),ln("空間系能力者","近づかせは
 ],
 3:[
 ln("ナレーション","2人の能力者は連携して3人を阻んだ。今村はついに力尽きた。"),
-ln("高瀬","……今村？ おい、起きろよ……。"),ln("上村","……ふざけるな。"),ln("松浦","絶対に許さない。"),
+ln("高瀬","……今村？ なあ、聞こえてるだろ？ いつもみたいに返事してくれよ……。"),ln("上村","……ふざけるな。"),ln("松浦","絶対に許さない。"),
 ln("ナレーション","上村の背中と肩から新たな腕が現れた。左右合わせて六本。"),ln("上村","『六本腕』……！ 今はどうでもいい。お前らを倒す！"),
 ln("ナレーション","松浦の周りから花が咲き広がり、敵の力が弱まっていく。"),ln("松浦","『開花』。今のお前は弱くなってる。"),
 ln("追憶の能力者","まさか……第3の能力が……！"),ln("ナレーション","2人は覚醒した能力で、追憶の能力者に立ち向かった。")
@@ -1065,7 +1112,7 @@ ln("上村","終わりだ。"),ln("松浦","今村のためにも、絶対に倒
 ],
 5:[
 ln("ナレーション","2人の能力者は完全に敗北し、姿を現さなくなった。"),ln("上村","今村！ おい、起きろよ！"),ln("松浦","今村……。"),ln("高瀬","いつもみたいにさ、何か言ってくれよ。"),
-ln("高瀬","こんなの……それはない。"),ln("ナレーション","世界が静止し、光が広がった。今村が息を吸った。"),ln("今村","……ん？ 何があったんだ？"),ln("上村","お前、生きてるのか！？"),ln("高瀬","よかった……。"),
+ln("高瀬","こんなの、認められるわけないだろ。今村がいないなんて……それはない。"),ln("ナレーション","世界が静止し、光が広がった。今村が息を吸った。"),ln("今村","……ん？ 何があったんだ？"),ln("上村","お前、生きてるのか！？"),ln("高瀬","よかった……。"),
 ln("松浦","嫌なことを無かったことにする、第3の能力……。"),ln("ナレーション","突然、空に亀裂が走る。大地が揺れ、新宇宙そのものが崩れ始めた。"),ln("今村","宇宙が崩壊してる！ 高瀬の能力なら……。"),ln("高瀬","やってみる。仲間が傷つくこと、世界が消えること。そんなの……。")
 ]};
 const s2Ending=[
@@ -1091,10 +1138,6 @@ function drawAwakeningCutscene(index){
  drawFighter(ctx,"fighter4",210,FLOOR,1,"idle",0,.9);
  drawFighter(ctx,"fighter3",256,FLOOR,1,"ko",0,.70);
  drawFighter(ctx,"memory",365,FLOOR,-1,"idle",0,.85);drawFighter(ctx,"space",420,FLOOR,-1,"idle",0,.85)
-}
-function drawSixArms(a,y){
- const c=ctx,pal=P.fighter2,anim=a.action?1:Math.sin(lastTime*.009)*.5;
- for(let side of [-1,1])for(let i=0;i<2;i++){let shoulder=[a.x+side*10,y-68+i*13],elbow=[a.x+side*(25+i*5),y-79+i*33+anim*5],fist=[a.x+side*(38+i*5+(a.action?8:0)),y-84+i*34-anim*3];limb(c,shoulder,elbow,fist,7,pal.coat,pal.coatHi);rect(c,fist[0]-4,fist[1]-4,8,8,"#292233");rect(c,fist[0]-3,fist[1]-3,6,6,pal.skin)}
 }
 function drawFlowers(z){let n=26;ellipse(ctx,z.x,FLOOR+1,z.radius,8,rgba("#69a889",.32));
  for(let i=0;i<n;i++){let x=z.x+(i/(n-1)*2-1)*z.radius,h=5+(i*7)%14,y=FLOOR-(i*11)%5;rect(ctx,x,y-h,1,h,"#79ba85");const color=["#f4b6d9","#f7deb3","#cfb1fc"][i%3];rect(ctx,x-3,y-h-1,7,3,color);rect(ctx,x-1,y-h-3,3,7,color);rect(ctx,x,y-h,1,1,"#ffd875");rect(ctx,x-3,y-h+4,3,1,"#8ddb9c")}
@@ -1200,8 +1243,8 @@ const s3Story={
 {speaker:"K",text:"君たちの能力は十分に観察できた。もういい。"},
 {speaker:"今村",text:"能力の型にエネルギーをほとんど流していない……！"},
 {speaker:"K",event:"blast",text:"『不発弾』。"},
-{speaker:"ナレーション",event:"ruin",text:"衝撃が収まると、学校も街も、かつての景色も消えていた。"},
-{speaker:"高瀬",text:"……みんな？ 松浦……今村……上村！"},
+{speaker:"ナレーション",event:"ruin",text:"衝撃が収まり、音が消えた。見渡す限り、学校も街もない。群馬の、見慣れた景色が消えていた。"},
+{speaker:"高瀬",text:"……みんな？ どこにいるんだよ。松浦……今村……上村！ 返事してくれ！"},
 {speaker:"ナレーション",text:"松浦と今村は息をしていない。上村も瀕死だった。"},
 {speaker:"K",text:"これが現実だ。君たちの敗北だ。"},
 {speaker:"高瀬",text:"こんなの……あっていいわけないだろ……！"},
@@ -1211,7 +1254,7 @@ const s3Ending=[
 {speaker:"松浦",text:"……ここ、どこ？"},
 {speaker:"今村",text:"何が……起きたんだ？"},
 {speaker:"上村",text:"身体が……元に戻ってる？"},
-{speaker:"高瀬",text:"よかった……本当によかった……。"},
+{speaker:"高瀬",text:"よかった……みんな、生きてる。本当によかった……。"},
 {speaker:"高瀬",text:"街が消えたことも……『それはない』。……あれ？"},
 {speaker:"ナレーション",text:"『一番好き』も『寝落ち』も『それはない』も発動しない。使いすぎた代償として、高瀬はすべての能力を失っていた。"},
 {speaker:"K",text:"なるほど。その能力には代償があったのか。君はもう脅威ではない。"},
@@ -1271,7 +1314,7 @@ const ghostSkill=["透過","最大2.5秒間、物体や攻撃をすり抜ける�
 const s4Story={
 1:[
 {speaker:"ナレーション",text:"故郷が消えてから、しばらくの時間が経った。4人はKを倒すために修業を続けていた。"},
-{speaker:"上村",text:"このままじゃ、Kには勝てない。"},
+{speaker:"上村",text:"このままじゃ、また同じことになる。あいつに勝てる力を身につけないと。"},
 {speaker:"高瀬",text:"……もう一度、強くならないと。"},
 {speaker:"ビーンズ師匠",text:"その程度の覚悟でKを倒すつもりか。私の名はビーンズ。お前たちを鍛える。"},
 {speaker:"今村",text:"俺たちを？"},
@@ -1282,12 +1325,12 @@ const s4Story={
 {speaker:"ビーンズ師匠",text:"上村。六本腕の役割を分けろ。2本で防御、2本で拘束、2本で攻撃。状況に応じて切り替えるのだ。"},
 {speaker:"上村",text:"考えてから動くんじゃなく、戦いながら切り替えるのか。"},
 {speaker:"ビーンズ師匠",text:"松浦は『開花』で動きを鈍らせ、『価値を奪う』で地面をヘドロにし、『沈む』へつなげろ。"},
-{speaker:"松浦",text:"3つの能力を一連の動作にする……やってみるよ。"},
+{speaker:"松浦",text:"3つの能力を一連の動作にする……分かった。みんなが作ってくれた隙を、無駄にはしない。"},
 {speaker:"今村",text:"読めているのに、攻撃が避けきれない！"},
 {speaker:"ナレーション",text:"その瞬間、ビーンズの拳が今村の身体をすり抜けた。"},
 {speaker:"今村",event:"ghost",text:"これが……第三の能力。『透過』。"},
 {speaker:"ビーンズ師匠",text:"透過中はお前も触れられない。解除するタイミングを覚えろ。"},
-{speaker:"高瀬",text:"俺はもう、能力がない。"},
+{speaker:"高瀬",text:"みんなは強くなってる。でも俺は……もう、能力が使えないんだ。"},
 {speaker:"ビーンズ師匠",text:"型は壊れたが、エネルギーは残っている。型を通さず、直接放射してみろ。"},
 {speaker:"高瀬",event:"radiation",text:"……岩が消えた。何だ、この力。"},
 {speaker:"ビーンズ師匠",text:"現実がランダムに変わる技術だ。悪い結果も起こる。味方の近くでは使うな。"},
@@ -1302,7 +1345,7 @@ const s4Story={
 {speaker:"ビーンズ師匠",event:"pressure",text:"『重圧』！"},
 {speaker:"K",text:"その程度か。"},
 {speaker:"ナレーション",event:"mentorDown",text:"Kの力がビーンズを襲った。師匠は膝をつき、その場に倒れた。"},
-{speaker:"高瀬",text:"師匠……！"},
+{speaker:"高瀬",text:"師匠……！ 聞こえますか？ 返事してください……！"},
 {speaker:"上村",text:"ふざけるな……。"},
 {speaker:"松浦",text:"絶対に許さない……。"},
 {speaker:"今村",text:"師匠を……よくも……。"},
@@ -1324,7 +1367,7 @@ const s5Story={
 {speaker:"K",text:"『因果掌握』。君たちの攻撃は、負傷という結果を生まない。"},
 {speaker:"ナレーション",text:"連携はKに届いた。だが、強烈な反撃を受け、上村・松浦・今村は戦闘不能となった。"},
 {speaker:"今村",text:"高瀬……あとは頼む。"},
-{speaker:"高瀬",text:"……やってみるよ。"},
+{speaker:"高瀬",text:"……分かった。みんなが作ってくれた隙を、無駄にはしない。"},
 {speaker:"ナレーション",text:"高瀬だけが立つ。まだ使えるのは直接放射だけ。現実改変を駆使して、Kの体力を44%以下にしよう。"}
 ],
 3:[
@@ -1352,7 +1395,7 @@ const s5Story={
 {speaker:"今村",text:"本当に……戻ったんだ。"},
 {speaker:"高瀬",scene:"classroom",text:"やっぱり、ここが一番好きだな。"},
 {speaker:"上村",scene:"classroom",text:"もうこんな戦いはこりごりだな。"},
-{speaker:"高瀬",scene:"classroom",text:"……師匠にも見せたかったな。"},
+{speaker:"高瀬",scene:"classroom",text:"……師匠にも、この景色を見せたかったな。一緒に帰ってきたかった。"},
 {speaker:"今村",scene:"classroom",text:"ここまで来られたのは師匠のおかげだ。"},
 {speaker:"松浦",scene:"classroom",text:"絶対に忘れない。"},
 {speaker:"高瀬",scene:"classroom",text:"疲れた……眠い。"},
@@ -1460,5 +1503,13 @@ function drawFinalScene(){
 loadCampaignProgress();readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
 initSettings();drawCards();chooseUI();drawMenuArt();mainMenu();requestAnimationFrame(frame);
 
+
+// Follow the actual visible viewport as browser chrome and orientation change.
+(function(){
+ const vv=window.visualViewport;
+ function syncViewport(){const h=vv?vv.height:window.innerHeight;if(!vv||Math.abs(vv.scale-1)<.02)document.documentElement.style.setProperty('--visible-h',Math.round(h)+'px');}
+ syncViewport();window.addEventListener('resize',syncViewport,{passive:true});window.addEventListener('orientationchange',syncViewport,{passive:true});if(vv)vv.addEventListener('resize',syncViewport,{passive:true});
+ document.addEventListener('dblclick',e=>{if(e.target.closest('button,.arena,.layout-preview')&&e.cancelable)e.preventDefault()},{passive:false});
+})();
 </script>
 </body></html>
