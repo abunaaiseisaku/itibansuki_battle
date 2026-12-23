@@ -633,7 +633,7 @@ function hit(a,t,damage,reach=44,opts={}){if(mode!=="fight"||t.hp<=0||a.ghost>0)
  if(a.extreme>0)damage*=1.5;if(a.six>0)damage*=1.35;if(anotherMode&&anotherStage===6&&a===p&&selected===1)damage*=ifFinalForm===2?1.35:1.23;if(a.id==="fighter2"){damage*=1+Math.pow(1-a.hp/a.max,1.25)*1.05;if(a.buff>0)damage*=1.18+(1-a.hp/a.max)*.42}if(a.weak>0)damage*=.60;if(a.borrowUp>0)damage*=1.3;if(a.borrowDown>0)damage*=.7;
  let armor=t===b&&t.action&&!t.action.done&&!opts.special&&((t.def.kind==="anaza"&&t.action.type==="branch")||(t.def.kind==="k"&&["command","causality","observe","result"].includes(t.action.type))||(phase>=2&&["collapse","teleport","bind"].includes(t.action.type)&&t.sink<.4&&t.weak<=0&&t.root<=0));
  if(armor){damage*=.8;floatText(t.x,FLOOR-t.y-103,"POWER","#f3b5ce")}
- let block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.12:.26):(t.trained&&t.six>0?.65:1))));t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,armor?.08:block?.11:opts.stun??.32);if(!armor&&!block&&t.action&&t.action.t<t.action.wind)t.action=null;t.x=clamp(t.x+Math.sign(t.x-a.x)*(armor?0:block?3:opts.heavy?12:6),24,W-24);shake=Math.max(shake,block?1:opts.heavy?5:2.5);if(!block){particles(t.x,FLOOR-t.y-61,opts.color||"#ffe5ad",opts.heavy?24:13);floatText(t.x,FLOOR-t.y-95,"-"+damage,opts.color||"#fff0cb")}else{ring(t.x,FLOOR-t.y-55,"#84d9f6",26);floatText(t.x,FLOOR-t.y-90,"GUARD","#b7edff")}sound(block?110:opts.heavy?76:174,block?.08:.13,"square",.045);
+ let block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.12:.26):(t.trained&&t.six>0?.65:1))));if(anotherMode&&anotherStage===6&&selected===0&&a===p&&t===b&&damage>=t.hp){startHighseBadEnd();return true;}t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,armor?.08:block?.11:opts.stun??.32);if(!armor&&!block&&t.action&&t.action.t<t.action.wind)t.action=null;t.x=clamp(t.x+Math.sign(t.x-a.x)*(armor?0:block?3:opts.heavy?12:6),24,W-24);shake=Math.max(shake,block?1:opts.heavy?5:2.5);if(!block){particles(t.x,FLOOR-t.y-61,opts.color||"#ffe5ad",opts.heavy?24:13);floatText(t.x,FLOOR-t.y-95,"-"+damage,opts.color||"#fff0cb")}else{ring(t.x,FLOOR-t.y-55,"#84d9f6",26);floatText(t.x,FLOOR-t.y-90,"GUARD","#b7edff")}sound(block?110:opts.heavy?76:174,block?.08:.13,"square",.045);
  if(a===p&&!block&&a.trained&&a.six>0&&opts.heavy&&t.hp>0){t.root=Math.max(t.root,.72);t.stun=Math.max(t.stun,.5);if(!armor)t.action=null;floatText(t.x,FLOOR-t.y-110,"拘束","#ffdb95")}
  if(a===p&&!block){combo=time-lastHit<1.3?combo+1:1;lastHit=time;p.sp=clamp(p.sp+4,0,100)}
  if(t===p&&t.hp<=0&&p.id==="fighter2"&&!p.revived&&campaign<4){p.revived=true;p.hp=Math.round(p.max*.43);p.inv=1.2;p.stun=0;p.command=0;p.root=0;p.bound=0;p.sink=0;p.buff=8;p.sp=100;p.action=null;ring(p.x,FLOOR-48,"#ffe0a5",85);particles(p.x,FLOOR-48,"#fff5b4",42);skillVisual(p,"revive",b,"もう一度");setLog("上村『もう一度』：一度だけ、立ち上がる！");flash=.35;sound(740,.4,"triangle",.05)}
@@ -1081,7 +1081,7 @@ $("selectStart").addEventListener("click",play);$("selectHelp").addEventListener
 if(document.fullscreenEnabled&&document.querySelector(".cabinet").requestFullscreen){
  $("fullscreen").hidden=false;$("fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else {await document.querySelector(".cabinet").requestFullscreen();if(isMobile())try{await screen.orientation?.lock?.("landscape")}catch{}}}catch{setLog("全画面に切り替えられませんでした。スマホは横向きがおすすめです。")}});
 }
-$("start").addEventListener("click",()=>{if(mode==="paused")togglePause();else if(mode==="select")play();else if(mode==="result"){if(result==="win"){if(anotherMode){mainMenu();return}if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
+$("start").addEventListener("click",()=>{if(mode==="paused")togglePause();else if(mode==="select")play();else if(mode==="result"){if(result==="win"||result==="badend"){if(anotherMode){mainMenu();return}if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
 $("storyNext").addEventListener("click",()=>nextDialogue());$("storySkip").addEventListener("click",()=>nextDialogue(true));$("storyToggle").addEventListener("change",()=>{if(mode==="select")selection()});
 $("return").addEventListener("click",selection);$("reset").addEventListener("click",mainMenu);$("titleReturn").addEventListener("click",mainMenu);$("storyMenu").addEventListener("click",mainMenu);$("pause").addEventListener("click",togglePause);$("difficulty").addEventListener("change",()=>{if(mode==="select")prepare()});$("mute").addEventListener("click",toggleMute);
 const actionLabels={a:"左移動",d:"右移動",w:"ジャンプ",s:"ガード",j:"弱攻撃",k:"強攻撃",l:"能力1",u:"能力2",i:"能力3",p:"一時停止"};
@@ -1821,16 +1821,16 @@ const anotherRoutes=[
  [["K","私の命令で旧宇宙は消えた。そして君の予測も完全に観測できる。"],["今村","予測は未来を固定する能力じゃない。僕が選び直すためのものだ。"],["K","ならば、結果そのものを変えよう。"]],
  [["ビーンズ師匠","読めても身体が追いつかないなら、攻撃を受けない方法を考えろ。"],["ナレーション","拳が今村の身体をすり抜けた。"],["今村","第三の能力……『透過』。",null,"ghost"],["ビーンズ師匠","透過中は相手にも触れられない。使う瞬間を見極めろ。"]],
  [["ナレーション","ビーンズが倒れた。今村は震える手で黒縁眼鏡を直した。"],["今村","感情だけで動いたら、師匠の教えを無駄にする。次を読め。"],["K","私の決めた行動はすべて観測済みだ。"],["今村","じゃあ、決められていない一手を作る。"]],
- [["今村","高瀬。あいつが不発弾を準備する瞬間を読む。型にエネルギーが流れないのが合図だ。"],["高瀬","分かった……俺の力、戻ってきた。",null,"recover"],["K","『不発弾』。",null,"misfire"],["今村","今だ！"],["高瀬","『一番好き・極』。成立する状態を変える！",null,"cancelMisfire"],["今村","因果掌握が途切れる瞬間を狙う。僕が決着をつける。"]]
+ [["今村","宇宙の崩壊を移せるなら、僕にできることがある。"],["高瀬","戦う場所は任せて。",null,"favor"]]
  ],
  after:[
  [["今村","予測だけじゃ勝てない。みんながいてくれたからだ。"],["バルグーノ","仲間……か。"]],
  [["ナレーション","追憶の能力者は退き、追跡の道が開いた。"],["今村","待っているだけじゃない。自分で帰るんだ。"]],
- [["ナレーション","今村が無事に帰ったことで、仲間の覚醒は命の喪失ではなく、守る意志から始まった。空に亀裂が走る。"],["高瀬","こんなの……『それはない』。",null,"cosmic"],["今村","未来はまだ決まってない。僕たちが選ぶんだ。"]],
- [["ナレーション","今村は仲間の危険を察したが、不発弾の結果は予測できなかった。高瀬が四人を取り戻した。",null,"cosmic"],["今村","次は、読んだ後に動ける力も必要だ。"]],
+ [["ナレーション","今村が無事に帰ったことで、仲間の覚醒は命の喪失ではなく、守る意志から始まった。空に亀裂が走る。"],["高瀬","『一番好き』を使っても、崩壊そのものは止められない。",null,"favor"],["今村","未来はまだ決まってない。僕たちが選ぶんだ。"]],
+ [["ナレーション","Kは四人を残して立ち去った。荒野には宇宙の亀裂だけが残っていた。",null,"collapseSky","ruin"],["今村","避けられた。でも故郷は守れなかった。"]],
  [["ビーンズ師匠","読むことと行動することを一つにできたな。"],["今村","ありがとうございます。次は、必ず役に立てます。"]],
  [["K","選択肢は尽きた。"],["今村","……いいえ。高瀬、まだお前の手が残ってる。"]],
- [["今村","因果掌握の解除、確認。……今度こそ終わりだ。"],["高瀬","故郷を、取り戻す。",null,"restore"],["ナレーション","今村は黒縁眼鏡を机に置いた。ここから先は、記録ではなく四人の未来。","classroom"],["今村","今日はラーメンにしよう。みんなの次の一手くらい、予測しなくても分かるから。","classroom"]]
+ [["今村","因果掌握の解除、確認。……今度こそ終わりだ。"],["ナレーション","宇宙の崩壊は止まった。四人で故郷を再建し、今村は黒縁眼鏡を机に置いた。ここから先は四人の未来。","classroom"],["今村","今日はラーメンにしよう。みんなの次の一手くらい、予測しなくても分かるから。","classroom"]]
  ]},
  {title:"花が咲く帰り道",hook:"もし松浦が戦場を守る場所へ変え、最後まで仲間を導いたら。",
  before:[
@@ -1848,8 +1848,8 @@ const anotherRoutes=[
  [["ナレーション","花が守る領域で今村を救出した。高瀬が宇宙の崩壊を打ち消した。",null,"cosmic"],["松浦","四人で帰ろう。今度は花を買いに行くか。"]],
  [["ナレーション","花は不発弾に吹き飛ばされたが、高瀬が仲間の命を取り戻した。",null,"cosmic"],["松浦","何も残ってないなら、またここから作ればいい。"]],
  [["ビーンズ師匠","能力の数ではなく、使い方だ。よく覚えておけ。"],["松浦","分かった。師匠。"]],
- [["ナレーション","Kが地面を砕いた。松浦は最後の花を高瀬の足元に咲かせた。花の種には、消える直前の故郷の価値が残っていた。"],["松浦","陽太、まだいけるだろ。俺が足場を作る。"]],
- [["ナレーション","花の領域がKを逃がさなかった。松浦は花の種に残した故郷の価値を地面へ移し、高瀬の現実改変が芽吹かせた。失われた街は緑に覆われた新しい街として戻った。",null,"restore"],["松浦","師匠にも、見せたかったな。"],["ナレーション","四人は校庭の一角に花を植えた。それは師匠の教えを忘れないための花だった。"],["松浦","今度の放課後、みんなで飯に行こうぜ。","classroom"]]
+ [["ナレーション","Kが地面を砕いた。松浦は再び花を咲かせ、四人が立てる場所を確保した。"],["松浦","陽太、まだいけるだろ。俺が足場を作る。"]],
+ [["ナレーション","花の領域がKを逃がさなかった。四人は失われた故郷の再建に取りかかった。"],["松浦","師匠にも、見せたかったな。"],["ナレーション","四人は校庭の一角に花を植えた。それは師匠の教えを忘れないための花だった。"],["松浦","今度の放課後、みんなで飯に行こうぜ。","classroom"]]
  ]}
 ];
 function routeLines(rows,part="before"){return rows.map(([speaker,text,scene,ifEvent,ifShot,ifActor])=>({speaker,text,ifPart:part,...(scene?{scene}:{}),...(ifEvent?{ifEvent}:{}),...(ifShot?{ifShot}:{}),...(ifActor?{ifActor}:{})}))}
@@ -2080,7 +2080,7 @@ const IF_ADDITIONS=[
    ["高瀬","じゃあ俺、寝る。",null,"sleep"]
   ],post:[
    ["今村","読めていたのに、止められなかった……。",null,null,"ruin"],
-   ["高瀬","全部は読めなくてもいいよ。みんな戻れた。",null,null,"ruin"],
+   ["高瀬","今村が教えてくれたから、全員生きてる。",null,null,"ruin"],
    ["上村","お前一人が背負うことじゃねえ。",null,"rescue","ruin"],
    ["松浦","次は体も、力も、一緒に鍛え直そう。",null,null,"ruin"]
   ]},
@@ -2093,13 +2093,13 @@ const IF_ADDITIONS=[
    ["今村","師匠、これなら予測した後に動ける。",null,"ghost","mentor"],
    ["上村","俺も六本全部の使い方が分かってきたぜ。",null,"six","mentor"],
    ["松浦","泥と花も、同時に出せるようになった。",null,"bloom","mentor"],
-   ["高瀬","俺は……直接放射で援護する。",null,"radiation","mentor"]
+   ["高瀬","俺は『寝落ち』と『一番好き』を、もっと上手く使えるようにする。",null,"favor","mentor"]
   ]},
   {pre:[
    ["上村","ふざけんな、師匠を……！",null,"mentorDown"],
    ["今村","上村、待って。正面の命令が来る。",null,"read"],
    ["松浦","花を咲かせる。今村の予測を通す。",null,"bloom"],
-   ["高瀬","直接放射、少しずつ使う。",null,"radiation"]
+   ["高瀬","『一番好き』で三人が動ける場所を作る。",null,"favor"]
   ],post:[
    ["上村","今村、体がもたねえぞ！",null,null,"group"],
    ["松浦","一人でやらなくていい。俺たちだって連携できる。",null,null,"group"],
@@ -2109,7 +2109,7 @@ const IF_ADDITIONS=[
    ["松浦","花を広げた。Kの観測が乱れたぞ！",null,"bloom"],
    ["上村","俺が六本の腕で押さえる！",null,"six"],
    ["今村","次は不発弾。『一手先』で準備を確認した。",null,"read"],
-   ["高瀬","今村が見た未来、俺が変える。",null,"extreme"]
+   ["高瀬","今村の一手が届くように、俺が援護する。",null,"favor"]
   ],post:[
    ["松浦","眼鏡、もうしまっていいのか？","classroom"],
    ["今村","うん。次に何が起きるか、全部知る必要はない。","classroom"],
@@ -2180,15 +2180,15 @@ const IF_ADDITIONS=[
    ["高瀬","師匠と過ごした時間は、消したくない。",null,null],
    ["松浦","師匠、見ててくれ。『開花』！",null,"bloom"]
   ],post:[
-   ["今村","種が残った。消えた街の価値が、わずかに残っている。",null,"read","group"],
-   ["上村","それを守れば、故郷も取り戻せるのか？",null,null,"group"],
-   ["松浦","分からない。でも、陽太ならこの結果を選べるはずだ。",null,null,"group"]
+   ["今村","Kは攻撃を結果ごと否定している。普通の攻撃では倒せない。",null,"read","group"],
+   ["上村","だったら、どうすりゃいいんだ？",null,null,"group"],
+   ["松浦","傷を負わせる以外の方法を考える。今度は俺が終わらせる。",null,null,"group"]
   ]},
   {pre:[
    ["今村","Kの移動先が乱れた！ 松浦の花が効いてる！",null,"read"],
    ["上村","泥の上にいる。今なら拘束できるぞ！",null,"six"],
-   ["松浦","種の価値を、失われた大地に移す準備はできた。",null,"steal"],
-   ["高瀬","その種が育つ世界を、俺が一番好きにする。",null,"extreme"]
+   ["松浦","沈む先を変えられたら……。",null,"sink"],
+   ["高瀬","松浦、任せた。"]
   ],post:[
    ["上村","すげえ、校庭に花畑ができた。",null,null,"garden"],
    ["今村","昔とは少し違う。でも、ここも僕たちの故郷だね。",null,null,"garden"],
@@ -2233,7 +2233,7 @@ const IF_FINAL_PRE=[
  ["ナレーション","空には亀裂が広がり続けていた。第零教室から続く宇宙の崩壊は、まだ止まっていない。",null,"collapseSky"],
  ["今村","アナザが見せた可能性の中に、空の亀裂がKへ集まっていく世界があった。崩壊を否定する以外にも方法があるはずだ。"],
  ["K","宇宙が滅びる前に、君たちを消してやろう。"],
- ["高瀬","今村、俺はまだ世界を変える力を取り戻せていない。"],
+ ["高瀬","今村、俺の『一番好き』だけじゃ宇宙の崩壊は止められない。戦う場所は任せて。"],
  ["上村","俺が足止めする！"],
  ["松浦","花を咲かせる。考える時間は作るよ。",null,"bloom"],
  ["今村","物体から役割を借りる。なら、現象そのものからも借りられるんじゃないか？"],
@@ -2285,7 +2285,7 @@ const IF_FINAL_AFTER=[
  [
  ["ナレーション","崩壊が止まった宇宙に、静けさが戻った。失われた故郷は四人で再建していく。"],
  ["上村","今村、本当に宇宙を救ったのかよ！"],
- ["今村","誰かの力を借りなくても、僕にできることがあった。"],
+ ["今村","僕にも、みんなを守ることができた。"],
  ["ナレーション","時が経ち、四人は再建された学校へ。今村は黒縁眼鏡を机に置いた。ここから先は四人の未来。","classroom"],
  ["松浦","眼鏡、もうしまっていいのか？","classroom"],
  ["今村","うん。次に何が起きるか、全部知る必要はない。","classroom"],
@@ -2293,7 +2293,8 @@ const IF_FINAL_AFTER=[
  ["今村","それだけは予測通りだね。","classroom"]
  ],
  [
- ["ナレーション","Kの能力は途絶えた。松浦は残していた種を荒野へ植えた。失われた土地に花が咲き、四人は新しい街を作り始めた。",null,null,"garden"],
+ ["ナレーション","Kの能力は途絶えた。故郷は消えたままだった。四人は自分たちの手で、一から街を再建していくことを決めた。",null,null,"ruin"],
+ ["ナレーション","長い時間が経った。再建した学校の校庭に、松浦が花を咲かせた。四人は師匠への感謝を込めて花壇を作った。",null,"bloom","garden"],
  ["松浦","師匠にも見せたかったな。",null,null,"garden"],
  ["上村","すげえ、花畑だ。",null,null,"garden"],
  ["今村","昔とは違う。でも、ここも僕たちの故郷だね。",null,null,"garden"],
@@ -2313,7 +2314,28 @@ const IF_FUSION=[
  ["ナレーション","十四本腕が覚醒。能力3で連打して因果掌握を破り、最後まで戦え！"]
 ];
 
+const HIGHSE_BAD_END=[
+ ["高瀬","これで終わりだ。『一番好き・極』！",null,"lastExtreme","badend"],
+ ["ナレーション","Kを倒す最後の一撃を放とうとした、その瞬間。背後から一人の男が近づいた。",null,"anazaEnter","badend"],
+ ["アナザ","高瀬。その一撃は、ここで止める。『分岐』。",null,"branchStop","badend"],
+ ["ナレーション","目の前に、仲間がいなくなる数々の可能性が浮かんだ。それは現実ではない。だが、高瀬の動きが止まった。",null,"branchStop","badend"],
+ ["高瀬","……っ！ 身体が……動かない……！",null,"highseFrozen","badend"],
+ ["ナレーション","硬直した高瀬は直接放射を維持できなかった。『一番好き・極』が途切れる。",null,"extremeLost","badend"],
+ ["K","なるほど。ようやく隙ができた。『因果掌握』。",null,"kRegain","badend"],
+ ["K","結果を変更する。お前はここで倒れる。",null,"kCounter","badend"],
+ ["ナレーション","Kの反撃を受け、高瀬は地面に倒れた。最後の一撃は届かなかった。",null,"highseDown","badend"],
+ ["高瀬","……みんな……ごめん。",null,"highseDown","badend"],
+ ["アナザ","……もう、お前は現実を書き換えられない。",null,"badAfter","badend"],
+ ["K","終わりだ。",null,"badAfter","badend"],
+ ["ナレーション","師匠と仲間の力を重ねても、Kを倒すことはできなかった。失われた故郷も戻らない。",null,"badAfter","badend"],
+ ["ナレーション","もう一度、みんなと笑い合えるはずだった日常。\nその未来は、選ばれなかった。",null,"badAfter","badend"]
+];
 function composeAnotherStory(hero,n,part){
+ if(n===6&&hero===0){
+  if(part==="after")return routeLines(HIGHSE_BAD_END,"after");
+  const lines=[{speaker:"ナレーション",text:"上村、今村、松浦はKの反撃を受けて戦闘不能となった。残された高瀬が立ち上がる。",event:"alliesDown"},...s5Story[3]];
+  return routeLines(lines.map(l=>[l.speaker,l.text,l.scene,l.event,"canonFinal"]),"before");
+ }
  if(n===7)return routeLines(ANAZA_TRIAL[part],part);
  if(n===6&&hero!==0)return routeLines(part==="before"?IF_FINAL_PRE[hero]:IF_FINAL_AFTER[hero],part);
  const base=anotherRoutes[hero][part],extra=IF_ADDITIONS[hero][n][part==="before"?"pre":"post"];
@@ -2323,19 +2345,18 @@ function composeAnotherStory(hero,n,part){
   if(where<0)where=Math.max(1,start.length-1);
   rows=[...(n===0?IF_OPENINGS[hero]:[]),...start.slice(0,where),...extra,...start.slice(where)];
  }else rows=[...base[n],...extra];
- if(hero===0&&n===6&&part==="before"){rows.splice(1,0,["アナザ","俺が見せた未来は、確定したものじゃない。現実を変えるお前が何を選ぶのか、見届ける。",null,"branch","anaza"],["高瀬","可能性を増やしたいんじゃない。みんなと帰れる場所を選びたいだけなんだ。"]);}
+
  if(hero===1&&n===4&&part==="after"){rows.push(["アナザ","『分岐』。見えるか？ 腕だけでなく、お前自身が三人いる可能性だ。腕を増やしたのか。それとも、二本を三倍にしたのか？",null,"branch","anaza"],["上村","んなもん、どっちでも一緒だろ。"],["ビーンズ師匠","能力の型だけに囚われるな。何が増えたのか、考えておけ。"]);}
  if(hero===2&&n===1&&part==="before"){rows.splice(1,0,["アナザ","今村。見えるか？ 宇宙の崩壊が、宇宙ではないものに移っていく可能性がある。",null,"branch","anaza"],["今村","崩壊を……利用する？"],["アナザ","何が起きるかは、お前の選択次第だ。俺は可能性を見せることしかできない。",null,null,"anaza"]);}
- if(hero===2&&n===2&&part==="after"){rows=rows.filter(r=>r[3]!=="cosmic"&&!/宇宙.*(戻った|救われた|食い止め|崩壊を止め|崩壊を打ち消)/.test(r[1]));rows.splice(1,0,["今村","高瀬、待って。崩壊するという現象を、僕はまだ確かめたい。",null,"collapseSky"],["高瀬","分かった。全員を守る方法、考えよう。"],["ナレーション","仲間は救出された。しかし、宇宙の崩壊は止まらなかった。",null,"collapseSky"]);}
+ if(hero===2&&n===2&&part==="after"){rows.splice(2,0,["今村","アナザが見せた可能性……崩壊そのものを移す方法を探そう。",null,"collapseSky"],["ナレーション","今村は生き延びた。高瀬の第三の能力は覚醒せず、宇宙の崩壊は止まらなかった。",null,"collapseSky"]);}
  if(hero===2&&n===5&&part==="after"){rows=rows.map(r=>r[1].includes("高瀬、まだお前の手")?["今村","……まだ、僕には手が残っている。あの亀裂こそが鍵だ。",null,"collapseSky"]:r);}
- if(hero===3&&n===5&&part==="after"){rows=rows.map(r=>r[1].includes("陽太ならこの結果")?["松浦","分からない。でも、この種を残せば、俺たちはまた街を作れる。"]:r);}
  return routeLines(rows,part);
 }
 
 function loadAnother(){
  try{anotherUnlockSeen=localStorage.getItem(ANOTHER_UNLOCK_SEEN_KEY)==="1"}catch{}
  try{const cp=JSON.parse(localStorage.getItem(ANOTHER_KEY)||"null");if(cp&&Number.isInteger(cp.character)&&roster[cp.character]&&Number.isInteger(cp.stage)&&anotherStages[cp.stage]&&(cp.stage!==7||cp.character===0)&&["easy","normal","hard"].includes(cp.difficulty))anotherCheckpoint=cp;
- anotherCleared=JSON.parse(localStorage.getItem(ANOTHER_CLEAR_KEY)||"{}")||{}}catch{}
+ anotherCleared=JSON.parse(localStorage.getItem(ANOTHER_CLEAR_KEY)||"{}")||{};if(anotherCleared[0]===true)delete anotherCleared[0]}catch{}
 }
 
 function showAnotherUnlock(){
@@ -2386,7 +2407,7 @@ function anotherSelectionUI(){
  $("selectStart").textContent="IFストーリー開始 ▶";
  $("ifDebugWrap").hidden=!DEBUG_ALL;
  if(DEBUG_ALL){const select=$("ifDebugSection");for(const option of Array.from(select.options||[])){if(Number(option.value)===7){option.hidden=option.disabled=selected!==0;if(option.disabled&&Number(select.value)===7)select.value="4";}}}
- document.querySelectorAll(".char-card").forEach((el,i)=>{el.disabled=false;el.classList.remove("captive");let role=el.querySelector(".char-caption small");if(role)role.textContent=anotherRoutes[i].title+(anotherCleared[i]?" / CLEAR":"")});
+ document.querySelectorAll(".char-card").forEach((el,i)=>{el.disabled=false;el.classList.remove("captive");let role=el.querySelector(".char-caption small");if(role)role.textContent=anotherRoutes[i].title+(anotherCleared[i]==="badend"?" / BAD END":anotherCleared[i]?" / CLEAR":"")});
 }
 function saveAnother(){
  anotherCheckpoint={stage:anotherStage,character:selected,difficulty:$("difficulty").value,revived:!!p.revived};
@@ -2407,6 +2428,7 @@ function startAnotherStage(n,hero=selected,difficulty=$("difficulty").value,revi
  if(n>=3&&hero===0)p.awakened=true;
  if(n>=4){p.trained=true;p.revived=hero===1;if(hero===0){p.abilitiesLost=n<6;p.radiation=true;p.extremeReady=n===6;p.awakened=true}else p.awakened=true;}
  if(n===7){p.abilitiesLost=true;p.radiation=false;p.extremeReady=false;p.awakened=false;p.trained=false;}
+ if(n===6&&hero===0){b.hp=b.max=makeFighter(s5BossDef,354,-1,difficulty).max;b.observing=true;p.sp=100;}
  if(n===6&&hero!==0){b.causal=0;b.observing=false;b.max=b.hp=Math.round(b.max*(hero===1?.87:.76));}
  ifFinalForm=n===6&&hero===1?1:0;ifFinishStarted=false;ifFinisherReady=false;anotherAssist=0;
  $("difficulty").disabled=true;$("storyToggle").disabled=true;$("stateDot").style.background="#fbbd7b";
@@ -2421,18 +2443,29 @@ const ifVisualKinds={read:"read",borrow:"borrow",ghost:"ghost",six:"six",bloom:"
 Object.assign(ifEventActors,{branch:"anaza",triple:"fighter2",fusion:"fighter2",borrowCosmic:"fighter3",giveCosmic:"fighter3",indent:"fighter4",giveAwake:"fighter3",indentAwake:"fighter4",collapseSky:"fighter3"});
 Object.assign(ifTechniqueNames,{branch:"分岐",triple:"三倍化",fusion:"十四本腕",borrowCosmic:"それ、借りるね",giveCosmic:"それ、あげるね",indent:"陥没",giveAwake:"それ、あげるね",indentAwake:"陥没"});
 Object.assign(ifVisualKinds,{branch:"branch",triple:"six",fusion:"six",borrowCosmic:"borrow",giveCosmic:"cosmic",indent:"sink",giveAwake:"borrow",indentAwake:"sink"});
+Object.assign(ifEventActors,{lastExtreme:"fighter1",anazaEnter:"anaza",branchStop:"anaza",highseFrozen:"fighter1",extremeLost:"fighter1",kRegain:"k",kCounter:"k",highseDown:"fighter1"});
+Object.assign(ifTechniqueNames,{lastExtreme:"一番好き・極",branchStop:"分岐",kRegain:"因果掌握",kCounter:"因果掌握・結果変更"});
+Object.assign(ifVisualKinds,{lastExtreme:"extreme",branchStop:"branch",kRegain:"causality",kCounter:"result"});
 function ifStoryHistory(line){return dialogue?.lines?.slice(0,dialogue.i+1)||[line]}
 function ifShotLayout(line){
  const n=anotherStage,hero=selected,e=line.ifEvent,history=ifStoryHistory(line),had=x=>history.some(l=>l.ifEvent===x);
  let room=line.scene==="classroom"||line.ifShot==="classroom",shot=line.ifShot||"";
  if(!shot&&n===6&&hero===0&&line.speaker==="ナレーション"&&line.text.includes("夢の中"))shot="dream";
  if(room)shot="classroom";
+ if(hero===0&&n===6&&(shot==="canonFinal"||shot==="badend")){
+  const ending=shot==="badend",arrived=ending&&(had("anazaEnter")||had("branchStop")),frozen=ending&&had("branchStop"),down=ending&&had("highseDown");
+  const cast=[{id:"fighter2",x:48,y:FLOOR,face:1,pose:"ko",scale:.74,index:1},{id:"fighter3",x:100,y:FLOOR,face:1,pose:"ko",scale:.74,index:2},{id:"fighter4",x:146,y:FLOOR,face:1,pose:"ko",scale:.74,index:3},
+   {id:"fighter1",x:252,y:FLOOR,face:1,pose:down?"ko":frozen?"skill":"idle",scale:1,index:0,frozen:frozen&&!down},
+   {id:"k",x:388,y:FLOOR,face:-1,pose:ending&&!had("kRegain")?"hurt":"idle",scale:1.02,enemy:true}];
+  if(arrived)cast.push({id:"anaza",x:184,y:FLOOR,face:1,pose:"idle",scale:.91});
+  return {cast,shot,room:false,prison:false,ruined:false,restored:false,bossId:"k",badEnding:ending,frozen,down};
+ }
  const post=line.ifPart==="after",rescued=had("rescue")||had("cosmic")||shot==="group";
  const ruined=had("blast")||shot==="ruin",restored=had("restore")||shot==="garden";
  const prison=!room&&!(hero===2&&n===1&&had("borrow")&&e!=="borrow")&&(shot==="prison"||((n===1||n===2)&&!rescued&&(!post||n===1)&&!(hero===2&&n===2)));
  const noCombat=room||(shot==="group"&&e!=="vanish")||shot==="garden"||shot==="dream";
  let bossId=anotherStages[n].boss.sprite||anotherStages[n].boss.id;
- if((n===0||n===7)&&had("vanish")&&e!=="vanish")bossId=null;if(n===6&&post&&hero>=2)bossId=null;
+ if((n===0||n===7||n===3&&hero===2)&&had("vanish")&&e!=="vanish")bossId=null;if(n===6&&post&&hero>=2)bossId=null;
  let list=[],order=[...roster.map((_,i)=>i).filter(i=>i!==hero),hero];
  // Four classmates, arranged so the protagonist faces the active opponent.
  for(let j=0;j<4;j++){
@@ -2440,7 +2473,7 @@ function ifShotLayout(line){
   if(room&&hero===1&&n===6&&post){x=52+i*91;scale=.76}
   if(prison&&i===2){x=286;pose="guard";scale=.78}
   if(prison&&i!==2){const others=order.filter(k=>k!==2);x=56+others.indexOf(i)*68}
-  if(ruined&&!had("cosmic")&&i!==0){pose="ko";x=56+i*64}
+  if(ruined&&hero!==2&&!(n===6&&hero===3&&post)&&!had("cosmic")&&i!==0){pose="ko";x=56+i*64}
   if(e==="cosmic"&&i!==0)pose="idle";
   if(shot==="dream"&&i===0)pose="sleep";
   if(shot==="garden")y=FLOOR;
@@ -2501,7 +2534,10 @@ function drawAnotherCinematic(line){
   let {x,y,pose,scale,face}=a,active=a.id===actor&&!a.dream,spoken=a.id===speaker&&!a.dream,six=a.six||false;
   if((a.id==="fighter2"&&anotherStage>=2&&["six","strike","guard","mentorSave"].includes(e)&&active)||(a.id==="fighter2"&&anotherStage>=4&&e==="misfire"))six=true;
   if(pose!=="ko"){
-   if(active&&e==="sleep")pose="sleep";
+   if(a.frozen){pose="skill";}
+   else if(active&&e==="anazaEnter"){pose=t<.8?"walk":"idle";x-=32*Math.max(0,1-t/.8);}
+   else if(active&&e==="kCounter"){pose=t<.2?"prep-result":t<.9?"skill":"idle";}
+   else if(active&&e==="sleep")pose="sleep";
    else if(active&&["strike","dash","mentorSave"].includes(e)){pose=t<.18?"prep-heavy":t<.72?"heavy":"idle";x+=face*48*pulse;}
    else if(active&&e==="rescue"){pose=t<.8?"walk":"idle";x+=face*38*pulse;}
    else if(active&&e==="ghost"){pose="skill";x+=52*pulse}
@@ -2509,6 +2545,8 @@ function drawAnotherCinematic(line){
    else if(spoken)pose=t<.55?"skill":"idle";
    if(["blast","misfire","pressure","mentorDown"].includes(e)&&!active&&!a.enemy&&!layout.room&&t>.2&&t<.95){pose="hurt";x-=18*pulse;y-=9*pulse}
    if(e==="revive"&&a.enemy){pose=t<.3?"ko":"skill";y-=14*pulse}
+   if(e==="kCounter"&&a.id==="fighter1"){pose=t<.22?"skill":"hurt";x-=25*pulse;}
+   if(a.frozen&&e!=="kCounter")pose="skill";
    if(e==="mentorSave"&&a.id==="beans"){pose="hurt";x-=12*pulse}
   }
   if(e==="cosmic"&&a.index!==undefined&&a.id!=="fighter1"){pose=t<.24?"ko":"idle";if(t>.24&&t<1.15)dotRing(x,y-56,30,50,rgba("#fff2bd",.8),36,lastTime*.002)}
@@ -2516,7 +2554,7 @@ function drawAnotherCinematic(line){
   ellipse(ctx,x,y+1,scale*22,3,rgba("#171a2f",.42));
   if(a.id==="k"&&e==="indent"){const q=clamp(t/.95,0,1);ctx.save();ctx.translate(x,y-47);ctx.scale(1-.42*q,1-.83*q);drawFighter(ctx,a.id,0,47,face,"hurt",lastTime*.001,scale,false);ctx.restore();dotRing(x,y-47,20+12*q,39-25*q,"#b29af4",32);}
   else if(a.id==="k"&&e==="giveCosmic"){ctx.globalAlpha=Math.max(0,1-t/1.4);drawFighter(ctx,a.id,x,y,face,"hurt",lastTime*.001,scale,six);for(let i=0;i<22;i++)rect(ctx,x+(i*17%58)-29,y-93+i*13%85,2,6,rgba("#d9c5ff",Math.max(0,1-t/1.8)));}
-  else drawFighter(ctx,a.id,x,y,face,pose,lastTime*.001,scale,six);
+  else drawFighter(ctx,a.id,x,y,face,pose,a.frozen?0:lastTime*.001,scale,six);
   ctx.restore();
   // Keep cast identities readable even at 480x270; names are shown only for the current speaker/actor.
   if((spoken||active)&&!a.dream){let label=Object.keys(charIds).find(k=>charIds[k]===a.id)||"";if(a.index!==undefined)label=roster[a.index].name;ctx.font="bold 9px sans-serif";ctx.textAlign="center";ctx.fillStyle="#101827";ctx.fillRect(x-24,y-113,48,13);ctx.fillStyle=a.index!==undefined?roster[a.index].color:"#f3dcae";ctx.fillText(label,x,y-103);ctx.textAlign="start"}
@@ -2525,10 +2563,16 @@ function drawAnotherCinematic(line){
  if(e==="misfire"||e==="blast"){let r=Math.min(250,t*150);dotRing(390,FLOOR-56,r,r*.6,rgba("#ffccb4",.9*(1-Math.min(1,t/1.8))),64,0,3)}
  if(e==="cancelMisfire"||e==="extreme"||e==="cosmic"){let a=layout.cast.find(a=>a.id==="fighter1");if(a){dotRing(a.x,a.y-45,24+70*Math.min(1,t),38+25*Math.min(1,t),"#fff0bc",48,-lastTime*.003)}}
  if(e==="mentorSave"){stripe(ctx,[216,FLOOR-57],[330,FLOOR-57],4,rgba("#f9cb90",pulse))}
+ if(layout.badEnding&&layout.frozen&&!layout.down){
+  const x=layout.cast.find(a=>a.id==="fighter1").x;
+  if(e==="branchStop"||e==="highseFrozen"){for(let j=0;j<3;j++){ctx.save();ctx.globalAlpha=.16;drawFighter(ctx,"fighter1",x+(j-1)*25,FLOOR,j===0?-1:1,"skill",0,.94);ctx.restore()}dotRing(x,FLOOR-53,34,50,"#a2fce1",48,0);for(let i=0;i<4;i++)stripe(ctx,[x-45+i*30,45],[x-25+i*30,125],1,rgba("#98e6d5",.6));}
+  if(e==="kCounter")stripe(ctx,[388,FLOOR-62],[x,FLOOR-62],5,rgba("#f4b5e0",pulse));
+ }
+ if(layout.badEnding&&layout.down){rect(ctx,0,0,W,H,rgba("#121320",.27));}
  if(e==="branch"){
   const id=roster[heroIndexForVision()].id;for(let j=0;j<3;j++){ctx.save();ctx.globalAlpha=.25;drawFighter(ctx,id,210+(j-1)*29,FLOOR,j===0?-1:1,j===2?"guard":"idle",0,.88,selected===1&&j===2?14:false);ctx.restore()}
   for(let i=0;i<4;i++){const x=390+i*14-21;stripe(ctx,[x,22],[x-35,115],2,"#85f5d7");dotRing(x,110,18,46,"#acafff",34,t);}}
- if(e==="collapseSky"||selected===2&&anotherStage>=3&&anotherStage<=6&&line.ifPart!=="after"&&e!=="giveCosmic"&&!hadGiveVision(line)){
+ if(e==="collapseSky"||selected===2&&anotherStage>=3&&anotherStage<=6&&!(anotherStage===6&&line.ifPart==="after")&&!layout.room&&e!=="giveCosmic"&&!hadGiveVision(line)){
   drawIfCracks(e==="borrowCosmic"?Math.max(.15,1-t*.6):1);
  }
  if(e==="borrowCosmic"||e==="giveCosmic"){const x=e==="borrowCosmic"?240:390;for(let i=0;i<28;i++){const ang=i*2.4+t*3,rr=(i%7+1)*9;rect(ctx,x+Math.cos(ang)*rr,FLOOR-60+Math.sin(ang)*rr,3,3,"#d8bbff")}}
@@ -2545,7 +2589,17 @@ function anotherStoryCue(line){
  const actor=makeFighter(def,at?.x??210,at?.face??1),enemy=layout.cast.find(a=>a.enemy),target={...b,x:enemy?.x??390,y:0};
  const kind=ifVisualKinds[e],name=ifTechniqueNames[e];
  document.querySelector(".cabinet").dataset.kEvent=name?"special":"";
- if(kind){if(e==="cancelMisfire")skillFx=skillFx.filter(f=>f.kind!=="failure");skillVisual(actor,kind,["cosmic","restore","recover","sleep","ghost","six"].includes(e)?actor:target,name)}
+ if(kind){if(e==="cancelMisfire")skillFx=skillFx.filter(f=>f.kind!=="failure");
+  const hero=layout.cast.find(a=>a.id==="fighter1");
+  const destination=["branchStop","kCounter"].includes(e)?{...p,x:hero?.x??252,y:0}:["cosmic","restore","recover","sleep","ghost","six"].includes(e)?actor:target;
+  skillVisual(actor,kind,destination,name)}
+ if(e==="lastExtreme"){p.extreme=4;ring(actor.x,FLOOR-54,"#fff3ac",70)}
+ if(e==="branchStop"){p.stun=1.7;p.branchVision=1.7;p.action=null;p.guard=false;skillFx=skillFx.filter(f=>f.kind!=="extreme");ring(252,FLOOR-52,"#94f9dc",65);sound(290,.24,"sine",.04)}
+ if(e==="extremeLost"){p.extreme=0;skillFx=skillFx.filter(f=>f.kind!=="extreme");}
+ if(e==="kRegain"){b.causal=2.1;ring(actor.x,FLOOR-55,"#dcb9ff",55)}
+ if(e==="kCounter"){p.extreme=0;shake=7;flash=.16;sound(75,.22,"triangle",.06);}
+ if(e==="highseDown"){p.hp=0;p.extreme=0;p.stun=0;}
+
  if(e==="read"){ring(actor.x,FLOOR-64,"#a8f5df",45);sound(540,.15,"sine",.03)}
  if(e==="strike"||e==="mentorSave"||e==="pressure"){ring(target.x,FLOOR-45,"#ffd5a1",54);particles(actor.x,FLOOR-50,"#ffdfb4",24);shake=4;sound(85,.18,"triangle",.05)}
  if(e==="rescue"){ring(200,FLOOR-45,"#b8eedc",75);particles(205,FLOOR-55,"#fff3be",22)}
@@ -2558,14 +2612,30 @@ function anotherStoryCue(line){
  if(e==="restore"){s5Restored=true;s5RestoreProgress=1.4}
 }
 
+function startHighseBadEnd(){
+ if(mode!=="fight"||!anotherMode||anotherStage!==6||selected!==0)return;
+ b.hp=Math.max(1,b.hp);p.action=b.action=null;p.guard=b.guard=false;
+ for(const k of Object.keys(keys))input(k,false);pressed={};zones=[];fx=[];skillFx=[];shake=flash=0;
+ $("clearScene").hidden=true;$("skillBanner").classList.remove("show");$("callout").classList.remove("show");
+ startDialogue(composeAnotherStory(0,6,"after"),"IF 最終話　選ばれなかった未来",()=>{
+  p.hp=0;p.extreme=0;p.stun=0;p.branchVision=0;b.hp=Math.max(1,b.hp);b.causal=0;
+  anotherCleared[0]="badend";anotherCheckpoint=null;
+  try{localStorage.setItem(ANOTHER_CLEAR_KEY,JSON.stringify(anotherCleared));localStorage.removeItem(ANOTHER_KEY)}catch{}
+  delete document.querySelector(".cabinet").dataset.ifStory;$("playfield").append($("storyPanel"));mode="result";result="badend";
+  $("battleState").textContent="IFルート 終幕";$("stateDot").style.background="#f38585";$("overlayStats").textContent="高瀬編『選ばれなかった未来』 完";
+  overlay(true,"BAD END","Kに敗北した。失われた日常は戻らなかった。","タイトルへ戻る",true);sound(100,.55,"sine",.025);
+ });
+}
 function endAnother(win,timeout=false){
+ if(anotherStage===6&&selected===0&&win){startHighseBadEnd();return}
  if(anotherStage===6&&selected===1&&ifFinalForm===1&&!timeout){startIfFusion();return}
  if(anotherStage===6&&selected>=2&&win&&!ifFinishStarted){if(ifFinisherReady)startIfFinisher();else unlockIfFinisher();return}
  if(!win){delete document.querySelector(".cabinet").dataset.ifStory;$("playfield").append($("storyPanel"));mode="result";result="lose";for(const k of Object.keys(keys))input(k,false);pressed={};$("battleState").textContent="敗北";overlay(true,timeout?"TIME UP":"YOU LOSE","このIFセクションから再挑戦できます。","再挑戦",true);return}
  const stage=anotherStages[anotherStage],hero=selected,n=anotherStage;
  startVictory(()=>{
   let lines=composeAnotherStory(hero,n,"after");
-  if(n===3)lines=[...routeLines([["ナレーション","Kが倒れた。戦闘には勝利した。"],["上村","やったのか……？"],["松浦","いや、まだ能力の気配がある！"],["K","結果を変更する。『因果掌握』。",null,"revive"],["今村","型にエネルギーが流れてない！ 全員、離れろ！",null,"read"],["高瀬","みんな、こっちへ！",null,"favor"],["K","『不発弾』。",null,"blast"],["ナレーション","故郷は消失し、四人の戦いは敗北に変わった。",null,null,"ruin"]],"after"),...lines];
+  if(n===3&&hero===2)lines=[...routeLines([["ナレーション","Kが倒れた。戦闘には勝利した。"],["上村","やったのか……？"],["松浦","いや、まだ能力の気配がある！"],["K","結果を変更する。『因果掌握』。",null,"revive"],["今村","型にエネルギーが流れてない！ 危ない、全員集まって！",null,"read"],["高瀬","『一番好き』。四人が生き残れる場所を！",null,"favor"],["上村","松浦、足場を頼む！",null,"dash"],["松浦","任せろ！",null,"sink"],["K","『不発弾』。",null,"blast"],["ナレーション","故郷は消失した。しかし、四人は今村の予測と仲間の連携で崩壊から逃れた。",null,"survived","ruin"],["K","どうせこの宇宙は崩壊する。",null,"vanish","ruin"]],"after"),...lines];
+  else if(n===3)lines=[...routeLines([["ナレーション","Kが倒れた。戦闘には勝利した。"],["上村","やったのか……？"],["松浦","いや、まだ能力の気配がある！"],["K","結果を変更する。『因果掌握』。",null,"revive"],["今村","型にエネルギーが流れてない！ 全員、離れろ！",null,"read"],["高瀬","みんな、こっちへ！",null,"favor"],["K","『不発弾』。",null,"blast"],["ナレーション","故郷は消失し、四人の戦いは敗北に変わった。",null,null,"ruin"]],"after"),...lines];
   startDialogue(lines,"IF 第"+stage.chapter+"章　"+stage.title,()=>{
    const next=n===7?4:n===3&&hero===0?7:n<6?n+1:null;
    if(next!==null){startAnotherStage(next,hero,$("difficulty").value,!!p.revived);return}
