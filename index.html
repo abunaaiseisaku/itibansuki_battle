@@ -321,7 +321,10 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 
 </style>
 <style>
-.online-screen[hidden],#onlineExchange[hidden],#onlineDisconnect[hidden]{display:none!important}
+.online-screen[hidden],#onlineExchange[hidden],#onlineDisconnect[hidden],#cpuOptions[hidden],#onlineOptions[hidden]{display:none!important}
+.versus-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 13px}.versus-tabs button{min-height:47px;text-align:center;line-height:1.3;font-weight:800;font-size:14px;padding:8px;white-space:normal}.versus-tabs button small{display:block;font-size:10px;color:#a9b9cc;font-weight:400;margin-top:3px}.versus-tabs button[aria-pressed="true"]{color:#fff5da;background:#344e64;border-color:#dfc89b;box-shadow:inset 0 -3px #dfc89b}.versus-tabs button[aria-pressed="true"] small{color:#e5d9bc}#cpuDifficultyHint{margin:0}#cpuSkillList{margin-top:0}.online-screen[data-versus="cpu"] .online-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px) and (orientation:portrait){.online-screen[data-versus="cpu"] .online-grid{grid-template-columns:1fr}}@media(orientation:landscape) and (max-height:610px){.versus-tabs{margin-bottom:7px;gap:5px}.versus-tabs button{min-height:36px;padding:4px;font-size:12px}.versus-tabs button small{font-size:9px;margin-top:1px}}
+
 .online-screen{padding:clamp(14px,2.7vw,30px);background:#151f30;border:1px solid #586d8b;box-shadow:0 18px 60px #0008;color:#eaf1f7}
 .online-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.online-head h1{font-size:clamp(24px,4vw,40px);margin:4px 0 8px}.online-head p{font-size:13px;margin:0;color:#acbfd3}.online-head .overline{color:#8ce3d0;font-size:11px;font-weight:800;letter-spacing:.13em}
 .online-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:15px}.online-card{min-width:0;border:1px solid #475e79;background:#202d41;padding:clamp(10px,2vw,20px);display:flex;flex-direction:column;gap:11px}.online-card h2{font-size:17px;margin:0 0 2px;color:#e8dac1}.online-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#bdd0df}.online-card select,.online-card input,.online-card textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #657c94;border-radius:4px;background:#101b2a;color:#eef6ff;padding:10px;font:inherit;min-width:0}.online-card textarea{resize:vertical;min-height:70px;font:12px/1.35 monospace;overflow-wrap:anywhere;user-select:text;touch-action:auto}.online-card input,.online-card select{min-height:40px;font-size:16px}.online-card button{min-height:38px}.online-preview{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#101a2a;border:1px solid #3d526a;padding:8px;text-align:center}.online-preview div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.online-preview canvas{width:min(100%,120px);height:auto;image-rendering:pixelated;background:linear-gradient(180deg,#27384c,#182437)}.online-preview span{font-size:20px;font-weight:900;color:#f8ce8c}.online-preview strong{font-size:13px;overflow-wrap:anywhere}.online-preview small{font-size:10px;color:#acbfd3}.online-status{font-size:13px;line-height:1.5;color:#a9f0d7;background:#152d35;border-left:3px solid #78d6ba;padding:9px;margin:0;overflow-wrap:anywhere}.online-status[data-error="1"]{color:#ffd5ca;background:#392a33;border-color:#f18c85}.online-actions{display:flex;flex-wrap:wrap;gap:7px}.online-actions>*{flex:1;min-width:110px}.online-skill-list{padding:0;margin:0;list-style:none;display:grid;gap:5px}.online-skill-list li{display:flex;gap:8px;align-items:start;justify-content:space-between;font-size:12px;background:#182335;padding:6px 8px}.online-skill-list small{color:#a7bed3;white-space:nowrap}.online-detail{border-top:1px solid #536477;padding-top:8px;font-size:12px;color:#bbcede}.online-detail summary{cursor:pointer}.online-detail p,.online-note{font-size:12px;line-height:1.5;color:#b6c7d8;margin:6px 0}.online-detail label{margin:6px 0}#onlineExchange{display:flex;flex-direction:column;gap:7px}#onlineStart{margin-top:auto}#onlineStart:disabled,#onlineAccept:disabled,#onlineCopy:disabled{opacity:.48;cursor:not-allowed}.cabinet[data-online="1"] .stage-label{display:none}.cabinet[data-online="1"] .overline{letter-spacing:.07em}
@@ -390,7 +393,7 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
  <div class="menu-body"><h2>メインメニュー</h2><div class="menu-difficulty"><label for="difficulty">難易度設定 <select id="difficulty"><option value="easy">EASY</option><option selected value="normal">NORMAL</option><option value="hard">HARD</option></select></label></div>
  <button id="menuStory" class="menu-action primary">ストーリーモード<span>▶</span></button>
  <button id="menuAnother" class="menu-action" disabled>アナザーストーリー<span id="anotherLock">第5章クリアで解放</span></button><button id="menuAnotherContinue" class="menu-action" hidden>IFの続きから<span id="anotherResumeLabel">▶</span></button>
- <button id="menuOnline" class="menu-action">オンライン対戦<span>1 VS 1</span></button>
+ <button id="menuOnline" class="menu-action">対戦モード<span>1 VS 1</span></button>
  <button id="menuQuit" class="menu-action">ゲームを終わる<span>×</span></button>
  <div class="menu-aux"><button id="menuSettings" class="secondary">⚙ 設定</button><button id="menuHelp" class="secondary">？ ヘルプ</button></div>
  </div>
@@ -411,18 +414,28 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
  <p id="episodeLockHint" class="episode-hint">前の章をクリアすると次の章が解放されます。</p>
  <p id="episodeSaveNotice" class="episode-hint episode-save-notice" hidden>章を最初から始めると、現在の途中データは上書きされます。</p>
 </section>
-<section id="onlineScreen" class="online-screen" hidden aria-label="オンライン対戦">
- <header class="online-head"><div><p class="overline">NEW UNIVERSE / VERSUS</p><h1>オンライン対戦</h1><p>友達と1対1。原作・IFのセーブデータは変更されません。</p></div><button class="secondary" id="onlineBack">タイトルへ</button></header>
+<section id="onlineScreen" class="online-screen" data-versus="cpu" hidden aria-label="対戦モード">
+ <header class="online-head"><div><p class="overline">NEW UNIVERSE / VERSUS</p><h1>対戦モード</h1><p>原作・IFのセーブデータは変更されません。</p></div><button class="secondary" id="onlineBack">タイトルへ</button></header>
+ <div class="versus-tabs" role="group" aria-label="対戦方式"><button id="versusCPU" class="secondary" aria-pressed="true">CPU対戦 <small>ひとりで遊ぶ</small></button><button id="versusOnline" class="secondary" aria-pressed="false">オンライン対戦 <small>友達と遊ぶ</small></button></div>
  <div class="online-grid">
   <section class="online-card">
    <h2>対戦キャラクター</h2>
    <label>自分のキャラクター<select id="onlineChoice"></select></label>
-   <div class="online-preview"><div><canvas id="onlineFace" width="120" height="110"></canvas><strong id="onlineName">高瀬</strong><small>あなた</small></div><span>VS</span><div><canvas id="onlineOpponentFace" width="120" height="110"></canvas><strong id="onlineOpponentName">未接続</strong><small>相手</small></div></div>
+   <div class="online-preview"><div><canvas id="onlineFace" width="120" height="110"></canvas><strong id="onlineName">高瀬</strong><small>あなた</small></div><span>VS</span><div><canvas id="onlineOpponentFace" width="120" height="110"></canvas><strong id="onlineOpponentName">未接続</strong><small id="versusOpponentLabel">相手</small></div></div>
    <ul id="onlineSkillList" class="online-skill-list"></ul>
-   <label>ステージ（ホストが選択）<select id="onlineStage"><option value="school">とある高専・校庭</option><option value="wild">荒野</option><option value="void">第零教室・異空間</option></select></label>
+   <label><span id="versusStageLabel">ステージ</span><select id="onlineStage"><option value="school">とある高専・校庭</option><option value="wild">荒野</option><option value="void">第零教室・異空間</option></select></label>
    <button class="primary" id="onlineStart" disabled>接続待ち</button>
   </section>
-  <section class="online-card">
+  <section class="online-card" id="cpuOptions">
+   <h2>CPU設定</h2>
+   <label>相手のキャラクター<select id="cpuChoice"></select></label>
+   <label>難易度<select id="cpuDifficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option></select></label>
+   <p id="cpuDifficultyHint" class="online-note" aria-live="polite">標準的な反応速度と能力の使い方で戦います。</p>
+   <h2>相手の能力</h2>
+   <ul id="cpuSkillList" class="online-skill-list"></ul>
+   <p class="online-note">120秒の1本勝負。倒すか、時間切れ時に残りHPの割合が高い方が勝利します。</p>
+  </section>
+  <section class="online-card" id="onlineOptions" hidden>
    <h2>ルーム接続</h2>
    <p id="onlineStatus" class="online-status" role="status" aria-live="polite">ルームを作るか、友達の招待を受け取ってください。</p>
    <div class="online-actions"><button class="primary" id="onlineHost">ルームを作成</button><button class="secondary" id="onlineGuest">招待を受け取る</button></div>
@@ -439,7 +452,7 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
    <p class="online-note">ホストが招待コードを送信 → 参加者が返信コードを生成 → ホストが返信コードを入力。LINEなどでコードを交換してください。HTTPSでの利用を推奨します。</p>
   </section>
  </div>
- <p class="online-note">オンライン対戦では原作・IFの覚醒形態やボスを選択できます。能力・HPは対戦用に調整しています。スマートフォンは対戦前に横画面にしてください。対戦中は一時停止できません。</p>
+ <p id="versusNote" class="online-note">原作・IFの覚醒形態やボスを選択できます。能力・HPは対戦用に調整しています。</p>
 </section>
 
 <section id="quitScreen" class="quit-screen" hidden aria-label="ゲーム終了"><h1>ゲームを終了しました</h1><p id="quitInfo">ブラウザーのタブを閉じて終了できます。</p><button class="primary" id="quitReturn">タイトルに戻る</button></section>
@@ -524,7 +537,7 @@ const anazaDef={id:"boss",sprite:"anaza",kind:"anaza",name:"アナザ",color:"#8
 let season4Clear=false,season5Clear=false,s4MentorDown=false,s4KArrived=false,s5Restored=false,s5RestoreProgress=0;
 let campaign=1,season1Clear=false,season2Clear=false,season3Clear=false,cosmicTime=0,cosmicResolved=false,kRuin=false,kGone=false;
 const thirdSkills={fighter1:["それはない","嫌う事象を無かったことにする。第3章の対戦中は直前に受けたダメージと不利な効果を取り消す。",50],fighter2:["六本腕","8秒間、腕が6本になる。攻撃力35%増加、通常攻撃速度35%短縮。修業後は被ダメージ35%軽減。",45],fighter4:["開花","8秒間、花が咲く領域内の敵を減速・攻撃力弱体化。",45]};
-let onlineSession=null,onlineActive=false;
+let onlineSession=null,onlineActive=false,versusType="cpu";
 let helpResume=false;let selected=0,mode="select",prevMode="fight",p,b,keys={},pressed={},clock=180,fx=[],zones=[],dialogue=null,storyEnabled=true,shake=0,flash=0,phase=1,combo=0,lastHit=0,lastTime=0,lastFrame=0,serial=0,announceToken=0,muted=false,audioCtx,result="",time=0;
 let bestWins=0;try{bestWins=Number(localStorage.getItem("ichiban-fighters-wins")||0)}catch{}
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1165,7 +1178,7 @@ function render(dt){
  if(a.ward>0&&a.id==="fighter1"){ctx.fillStyle="#c8faff";ctx.font="bold 9px monospace";ctx.fillText("Z",a.x+18,y-103);ctx.fillText("z",a.x+25,y-112)}
  if(a.borrowDown>0){for(let i=0;i<5;i++)rect(ctx,a.x-22+i*10,y-100+(i%2)*5,3,3,rgba("#a8a6ba",.75))}if(a.weak>0){for(let i=0;i<4;i++)rect(ctx,a.x+a.face*(15+i%2*3),y-50+i*4,3,5,"#8b7299")};if(a.bound>0||a.stun>0&&a.root>0){rect(ctx,a.x-10,y-110,3,3,"#cda2ff");rect(ctx,a.x+7,y-106,3,3,"#cda2ff")}
  }
- if(onlineActive&&mode==="fight"){for(const a of [p,b]){const label=a===p?"YOU":"RIVAL",y=clamp(FLOOR-a.y-129,75,FLOOR-100),x=clamp(a.x,28,W-28);rect(ctx,x-19,y-11,38,13,a===p?"#215c70":"#6c435a");pixelText(ctx,label,x,y-2,8,"#ffffff")}}
+ if(onlineActive&&mode==="fight"){for(const a of [p,b]){const label=a===p?"YOU":onlineSession?.cpu?"CPU":"RIVAL",y=clamp(FLOOR-a.y-129,75,FLOOR-100),x=clamp(a.x,28,W-28);rect(ctx,x-19,y-11,38,13,a===p?"#215c70":"#6c435a");pixelText(ctx,label,x,y-2,8,"#ffffff")}}
  if(awakeningCut)drawAwakeningCutscene(dialogue.i);
  if(!anotherMode&&mode==="story"){if(campaign===3&&kRuin)drawKRuinAllies();if(campaign===4&&phase===5)drawMentorScene();if(campaign===5)drawFinalScene();}
  } // arena characters and terrain
@@ -1188,7 +1201,7 @@ function frame(now){let dt=Math.min(.035,(now-lastFrame||16)/1000);lastFrame=now
  lastTime+=dt*1000;onlineFrame(dt);if(!onlineActive&&mode==="fight"&&!portraitBlocked())step(dt);if(mode==="clear"&&!portraitBlocked())tickVictory(dt);if(mode==="awakening"&&!portraitBlocked())tickCosmic(dt);
  pressed={};render(dt);updateHUD();requestAnimationFrame(frame)
 }
-function overlay(show,title,description,button,back=false){$("overlay").classList.toggle("hidden",!show);$("overlayTitle").textContent=title||"";$("overlayDesc").textContent=description||"";$("start").innerHTML=button?button+' <span>▶</span>':"";$("return").hidden=!back;$("overlayHelp").hidden=!back;$("overlaySettings").hidden=!back;$("titleReturn").hidden=!back}
+function overlay(show,title,description,button,back=false){$("overlay").classList.toggle("hidden",!show);$("overlayTitle").textContent=title||"";$("overlayDesc").textContent=description||"";$("start").innerHTML=button?button+' <span>▶</span>':"";$("return").hidden=!back;$("return").textContent=onlineSession?.cpu?"キャラクター選択へ":"原作ストーリー確認";$("overlayHelp").hidden=!back;$("overlaySettings").hidden=!back;$("titleReturn").hidden=!back}
 const introStory=[
  {speaker:"ナレーション",scene:"classroom",text:"午前10時30分。とある高専。\n窓から朝の光が差し込む。いつもの教室、いつもの4人。\n"},
  {speaker:"上村",scene:"classroom",text:"「高瀬、起きろ！ もう授業だぞ」"},
@@ -1295,7 +1308,7 @@ function retrySection(){
  else play();
 }
 
-function pauseGame(){if(onlineActive){setLog("オンライン対戦中は一時停止できません。");return}if(mode!=="fight")return;for(const k of Object.keys(keys))input(k,false);pressed={};mode="paused";$("pause").textContent="▶";$("battleState").textContent="一時停止";overlay(true,"PAUSE","対戦を一時停止しました。","再開",true)}
+function pauseGame(){if(onlineActive&&!onlineSession?.cpu){setLog("オンライン対戦中は一時停止できません。");return}if(mode!=="fight")return;for(const k of Object.keys(keys))input(k,false);pressed={};mode="paused";$("pause").textContent="▶";$("battleState").textContent="一時停止";overlay(true,"PAUSE","対戦を一時停止しました。","再開",true)}
 function togglePause(){if(mode==="fight")pauseGame();else if(mode==="paused"&&!portraitBlocked()){requestAnimationFrame(applyLayout);mode="fight";$("pause").textContent="Ⅱ";$("battleState").textContent="対戦中";overlay(false);announce("FIGHT!")}}
 function end(win,timeout=false){
  if(mode!=="fight")return;if(anotherMode){endAnother(win,timeout);return}if(earlyBattle){const e=earlyBattle;if(win){earlyBattle=null;chapterOneActive=true;startVictory(e.after);}else{mode="result";result="lose";overlay(true,"YOU LOSE","この戦闘から再挑戦できます。","再挑戦",true);}return;}if(win&&campaign>=4){advanceLaterSeason();return}if(win&&(campaign===1||campaign===3)&&phase<4){advanceRelay();return}if(win&&campaign===3){finishKBattle();return}if(win&&campaign===2){nextSeasonSection();return}
@@ -1329,9 +1342,9 @@ $("selectStart").addEventListener("click",play);$("selectHelp").addEventListener
 if(document.fullscreenEnabled&&document.querySelector(".cabinet").requestFullscreen){
  $("fullscreen").hidden=false;$("fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else {await document.querySelector(".cabinet").requestFullscreen();if(isMobile())try{await screen.orientation?.lock?.("landscape")}catch{}}}catch{setLog("全画面に切り替えられませんでした。スマホは横向きがおすすめです。")}});
 }
-$("start").addEventListener("click",()=>{if(onlineActive){onlineRequestRematch();return}if(mode==="paused")togglePause();else if(mode==="select")play();else if(mode==="result"){if(result==="win"||result==="badend"){if(anotherMode){mainMenu();return}if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
+$("start").addEventListener("click",()=>{if(mode==="paused"){togglePause();return}if(onlineActive){onlineRequestRematch();return}if(mode==="select")play();else if(mode==="result"){if(result==="win"||result==="badend"){if(anotherMode){mainMenu();return}if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
 $("storyNext").addEventListener("click",()=>nextDialogue());$("storySkip").addEventListener("click",()=>nextDialogue(true));$("storyToggle").addEventListener("change",()=>{if(mode==="select")selection()});
-$("return").addEventListener("click",selection);$("reset").addEventListener("click",mainMenu);$("titleReturn").addEventListener("click",mainMenu);$("storyMenu").addEventListener("click",mainMenu);$("pause").addEventListener("click",togglePause);$("difficulty").addEventListener("change",()=>{if(mode==="select")prepare()});$("mute").addEventListener("click",toggleMute);
+$("return").addEventListener("click",()=>onlineSession?.cpu?cpuReturnLobby():selection());$("reset").addEventListener("click",mainMenu);$("titleReturn").addEventListener("click",mainMenu);$("storyMenu").addEventListener("click",mainMenu);$("pause").addEventListener("click",togglePause);$("difficulty").addEventListener("change",()=>{if(mode==="select")prepare()});$("mute").addEventListener("click",toggleMute);
 const actionLabels={a:"左移動",d:"右移動",w:"ジャンプ",s:"ガード",j:"弱攻撃",k:"強攻撃",l:"能力1",u:"能力2",i:"能力3",p:"一時停止"};
 const defaultKeys={a:"a",d:"d",w:"space",s:"g",j:"h",k:"j",l:"k",u:"l",i:"i",p:"p"};
 const defaultPositions={desktop:{a:[5,91],w:[12,91],d:[19,91],s:[26,91],j:[74,91],k:[81,91],l:[88,91],u:[95,91],i:[95,77]},mobile:{a:[8,83],d:[20,83],w:[8,63],s:[20,63],j:[80,63],k:[92,63],l:[80,83],u:[92,83],i:[92,43]}};
@@ -3425,32 +3438,44 @@ function onlinePortrait(canvas,key){
 
 }
 function dotPortraitIF(c,d){rect(c,3,3,22,12,"#283446");pixelText(c,"IF",14,12,9,"#ffe4a7");}
+function cpuCurrentChoice(){const c=$("cpuChoice").value;return onlineValidChoice(c)?c:"k"}
+function versusSkillList(id,d){const list=$(id);list.replaceChildren();d.skills.forEach((s,i)=>{const row=document.createElement("li"),label=document.createElement("span"),cost=document.createElement("small");label.textContent=(i+1)+". "+s[0];cost.textContent=typeof s[2]==="number"?"SP "+s[2]:s[2];row.append(label,cost);list.append(row)})}
+const cpuDifficultyHints={easy:"攻撃の間隔が長く、ガードや能力を控えめに使います。",normal:"標準的な反応速度と能力の使い方で戦います。",hard:"距離を見て能力を組み合わせ、攻撃予備動作に素早く反応します。"};
 function onlineRefreshLobby(){
  const session=onlineSession,key=onlineCurrentChoice(),d=onlineRoster[key],connected=!!session?.ready;
+ const cpu=versusType==="cpu",opponent=cpu?cpuCurrentChoice():session?.remoteChoice;
+ $("onlineScreen").dataset.versus=versusType;$("versusCPU").setAttribute("aria-pressed",String(cpu));$("versusOnline").setAttribute("aria-pressed",String(!cpu));
+ $("cpuOptions").hidden=!cpu;$("onlineOptions").hidden=cpu;$("versusOpponentLabel").textContent=cpu?"CPU":"相手";$("versusStageLabel").textContent=cpu?"ステージ":"ステージ（ホストが選択）";
+ $("versusNote").textContent=cpu?"原作・IFの覚醒形態、ボスを使って練習できます。通信不要・一時停止可能。":"能力・HPは対戦用に調整しています。スマートフォンは横画面でプレイしてください。対戦中は一時停止できません。";
+ if(cpu){versusSkillList("cpuSkillList",onlineRoster[opponent]);$("cpuDifficultyHint").textContent=cpuDifficultyHints[$("cpuDifficulty").value]||cpuDifficultyHints.normal}
+
  $("onlineName").textContent=onlineDisplayName(key);onlinePortrait($("onlineFace"),key);
- $("onlineOpponentName").textContent=onlineDisplayName(session?.remoteChoice);onlinePortrait($("onlineOpponentFace"),session?.remoteChoice);
- const list=$("onlineSkillList");list.replaceChildren();d.skills.forEach((s,i)=>{const row=document.createElement("li"),label=document.createElement("span"),cost=document.createElement("small");label.textContent=(i+1)+". "+s[0];cost.textContent=typeof s[2]==="number"?"SP "+s[2]:s[2];row.append(label,cost);list.append(row)});
+ $("onlineOpponentName").textContent=onlineDisplayName(opponent);onlinePortrait($("onlineOpponentFace"),opponent);
+ versusSkillList("onlineSkillList",d);
  $("onlineHost").disabled=!!session;$("onlineGuest").disabled=!!session;
  $("onlineStage").disabled=session?.role==="guest";
  $("onlineDisconnect").hidden=!session;$("onlineChoice").disabled=onlineActive;
- $("onlineStart").disabled=!(connected&&session.role==="host"&&onlineValidChoice(session.remoteChoice));
- $("onlineStart").textContent=connected?(session.role==="host"?"対戦開始 ▶":"ホストの開始を待っています"):"接続待ち";
+ $("onlineStart").disabled=cpu?false:!(connected&&session.role==="host"&&onlineValidChoice(session.remoteChoice));
+ $("onlineStart").textContent=cpu?"対戦開始 ▶":connected?(session.role==="host"?"対戦開始 ▶":"ホストの開始を待っています"):"接続待ち";
  $("onlineNetworkOptions").hidden=!!session;
 }
 function onlineInit(){
- const sel=$("onlineChoice");
+ for(const sel of [$("onlineChoice"),$("cpuChoice")]){
  for(const [label,filter] of [["原作キャラクター",d=>d.id!=="boss"&&!d.ifForm],["アナザーストーリー・覚醒",d=>!!d.ifForm],["敵キャラクター",d=>d.id==="boss"]]){
   const group=document.createElement("optgroup");group.label=label;
   for(const [key,d] of Object.entries(onlineRoster)){if(!filter(d))continue;const o=document.createElement("option");o.value=key;o.textContent=onlineDisplayName(key);group.append(o)}
   sel.append(group);
  }
- sel.value="takase";$("menuOnline").addEventListener("click",enterOnline);$("onlineBack").addEventListener("click",mainMenu);
+ }
+ const sel=$("onlineChoice");sel.value="takase";$("cpuChoice").value="k";$("cpuDifficulty").value="normal";$("menuOnline").addEventListener("click",enterOnline);$("onlineBack").addEventListener("click",mainMenu);
  $("onlineHost").addEventListener("click",()=>onlineCreate("host"));$("onlineGuest").addEventListener("click",()=>onlineCreate("guest"));
  $("onlineAccept").addEventListener("click",onlineAcceptCode);$("onlineCopy").addEventListener("click",onlineCopyCode);
  $("onlineDisconnect").addEventListener("click",()=>{onlineClose();onlineResetLobby();onlineStatus("接続を解除しました。新しいルームを作成できます。")});
  sel.addEventListener("change",()=>{onlineRefreshLobby();onlineSend({type:"choice",choice:onlineCurrentChoice()})});
  $("onlineStage").addEventListener("change",()=>onlineSend({type:"stage",stage:$("onlineStage").value}));
- $("onlineStart").addEventListener("click",onlineStartMatch);
+ $("onlineStart").addEventListener("click",()=>versusType==="cpu"?cpuStartMatch():onlineStartMatch());
+ $("versusCPU").addEventListener("click",()=>switchVersus("cpu"));$("versusOnline").addEventListener("click",()=>switchVersus("online"));
+ $("cpuChoice").addEventListener("change",onlineRefreshLobby);$("cpuDifficulty").addEventListener("change",onlineRefreshLobby);
  window.addEventListener("pagehide",()=>{onlineSend({type:"leave"});onlineSession?.pc?.close()});
 }
 function onlineResetLobby(){
@@ -3461,6 +3486,22 @@ function onlineResetLobby(){
 function enterOnline(){
  onlineClose();anotherMode=false;earlyBattle=null;chapterOneActive=false;stopToScreen("online");onlineResetLobby();
  onlineStatus(typeof RTCPeerConnection==="undefined"?"このブラウザーはWebRTCに対応していません。Chrome、Safariなどで開いてください。":"ルームを作るか、友達の招待を受け取ってください。",typeof RTCPeerConnection==="undefined");
+}
+function switchVersus(type){
+ if(type===versusType)return;
+ if(onlineSession&&!onlineSession.cpu&&!confirm("接続を解除して対戦方式を切り替えますか？"))return;
+ onlineClose();versusType=type;onlineResetLobby();
+ if(type==="online")onlineStatus(typeof RTCPeerConnection==="undefined"?"このブラウザーはWebRTCに対応していません。":"ルームを作るか、友達の招待を受け取ってください。",typeof RTCPeerConnection==="undefined");
+}
+function cpuStartMatch(){
+ if(versusType!=="cpu")return;
+ if(portraitBlocked()){const note=$("versusNote");note.textContent="スマートフォンを横向きにしてから対戦を開始してください。";return}
+ const difficulty=Object.hasOwn(cpuProfiles,$("cpuDifficulty").value)?$("cpuDifficulty").value:"normal";
+ onlineClose();onlineSession={cpu:true,role:"host",ready:true,dead:false,match:0,difficulty};
+ onlineBegin({match:1,host:onlineCurrentChoice(),guest:cpuCurrentChoice(),stage:$("onlineStage").value});
+}
+function cpuReturnLobby(){
+ onlineClose();versusType="cpu";enterOnline();
 }
 function onlineClose(){
  const s=onlineSession;onlineSession=null;onlineActive=false;
@@ -3576,12 +3617,12 @@ function onlineMakeFighter(key,x,face,side){
 }
 function onlineBegin(m){
  const s=onlineSession;if(!s||s.dead)return;
- s.match=m.match;s.hostChoice=m.host;s.guestChoice=m.guest;s.stage=m.stage;s.remoteKeys={};s.remotePress={};s.inputSeq=0;s.lastInputSeq=0;s.events=[];s.eventId=0;s.lastEvent=0;s.lastSnapshot=0;s.localRematch=s.remoteRematch=false;s.lastSeen=performance.now();
+ s.match=m.match;s.hostChoice=m.host;s.guestChoice=m.guest;s.stage=m.stage;s.remoteKeys={};s.remotePress={};s.inputSeq=0;s.lastInputSeq=0;s.events=[];s.eventId=0;s.lastEvent=0;s.lastSnapshot=0;s.localRematch=s.remoteRematch=false;s.lastSeen=performance.now();if(s.cpu)s.brain={decisionAt:.2,action:null,reactAt:Infinity,guardUntil:0,retreatUntil:0};
  onlineActive=true;anotherMode=false;earlyBattle=null;chapterOneActive=false;campaign=5;phase=1;s5Restored=false;kRuin=kGone=false;
  for(const k of Object.keys(keys))input(k,false);pressed={};prepare();clock=120;storyEnabled=false;
  const h=onlineMakeFighter(m.host,125,1,"host"),g=onlineMakeFighter(m.guest,354,-1,"guest");p=s.role==="host"?h:g;b=s.role==="host"?g:h;
  selected=Math.max(0,roster.findIndex(r=>r.id===p.id));mode="fight";document.querySelector(".cabinet").dataset.online="1";document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");
- setScreens("game");$("difficulty").disabled=true;$("storyPanel").hidden=true;$("clearScene").hidden=true;$("helpPanel").hidden=true;$("settingsPanel").hidden=true;$("pause").textContent="Ⅱ";$("battleState").textContent="オンライン対戦";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="";overlay(false);onlineChooseUI();requestAnimationFrame(applyLayout);announce("FIGHT!");setLog("オンライン対戦：相手とリアルタイムで対戦中");
+ setScreens("game");$("difficulty").disabled=true;$("storyPanel").hidden=true;$("clearScene").hidden=true;$("helpPanel").hidden=true;$("settingsPanel").hidden=true;$("pause").textContent="Ⅱ";$("battleState").textContent=s.cpu?"CPU対戦":"オンライン対戦";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="";overlay(false);onlineChooseUI();requestAnimationFrame(applyLayout);announce("FIGHT!");setLog(s.cpu?"CPU対戦："+s.difficulty.toUpperCase():"オンライン対戦：相手とリアルタイムで対戦中");
 }
 function onlineChooseUI(){
  if(!p?.def?.skills)return;
@@ -3591,14 +3632,14 @@ function onlineChooseUI(){
   $( "buttonSkill"+(i+1)).textContent=s?s[0]:"能力なし";if(button){button.disabled=!s||typeof s[2]!=="number";button.hidden=i===2&&!s;}
   $("skill"+(i+1)).textContent=s?s[0]:"能力なし";$("desc"+(i+1)).textContent=s?s[1]:"このキャラクターには設定されていません。";$("cost"+(i+1)).textContent=s?(typeof s[2]==="number"?"SP "+s[2]:s[2]):"—";
  }
- $("skill3Info").hidden=!r.skills[2];$("abilityTip").textContent="相手も人間が操作しています。予備動作を見てガードや回避をしましょう。オンライン対戦中は一時停止できません。";
+ $("skill3Info").hidden=!r.skills[2]; $("abilityTip").textContent=onlineSession?.cpu?"CPUの予備動作を見てガードや回避をしましょう。":"相手も人間が操作しています。予備動作を見てガードや回避をしましょう。オンライン対戦中は一時停止できません。";
  $("buttonSkill2Key").textContent=r.skills[1]?.[2]==="自動"?"自動":keyLabel(settings.keys.u);
 }
 function onlineHud(){
  if(!onlineActive)return;const s=onlineSession;
- const edition=document.querySelector(".edition");if(edition&&edition.textContent!=="ONLINE / 2 PLAYERS")edition.textContent="ONLINE / 2 PLAYERS";
- $("stageName").textContent=onlineStages[s?.stage]||"校庭";$("phaseLabel").textContent="ONLINE / 1 VS 1";$("round").textContent="対戦 "+(s?.match||1);
- const tags=document.querySelectorAll(".fighter-name .tag");if(tags.length>=2){tags[0].textContent="YOU";tags[1].textContent="RIVAL"}
+ const edition=document.querySelector(".edition");if(edition)edition.textContent=s?.cpu?"VERSUS / 1 PLAYER":"ONLINE / 2 PLAYERS";
+ $("stageName").textContent=onlineStages[s?.stage]||"校庭"; $("phaseLabel").textContent=s?.cpu?"CPU / "+s.difficulty.toUpperCase():"ONLINE / 1 VS 1";$("round").textContent="対戦 "+(s?.match||1);
+ const tags=document.querySelectorAll(".fighter-name .tag");if(tags.length>=2){tags[0].textContent="YOU";tags[1].textContent=s?.cpu?"CPU":"RIVAL"}
  if(p.def.ifForm)$("pname").textContent=p.name+" IF";if(b.def.ifForm)$("bossName").textContent=b.name+" IF";
  if(p.def.ifForm==="triple"||p.def.ifForm==="fourteen")$("pstatus").textContent=p.def.ifForm==="triple"?"三倍化 / 2+6+6":"十四本腕";
  $("bossAbilities").textContent="SP "+Math.floor(b.sp);$("bstatus").textContent=b.ghost>0?"透過中":b.extreme>0?"現実改変":b.def.ifForm==="triple"?"三倍化":b.def.ifForm==="fourteen"?"十四本腕":b.six>0?"六本腕":b.causal>0?"因果掌握":b.command>0?"絶対命令":b.guard?"GUARD":"";
@@ -3746,6 +3787,96 @@ function onlineControl(a,t,k,press,dt){
  }
  if(press.l)onlineStartAbility(a,t,0);else if(press.u)onlineStartAbility(a,t,1);else if(press.i)onlineStartAbility(a,t,2);else if(k.k||press.k)onlineMelee(a,t,"heavy");else if(k.j||press.j)onlineMelee(a,t,"jab");
 }
+// The CPU uses the same input and resolution APIs as a human opponent.
+// Difficulty changes decisions, not HP, damage, SP recovery or invulnerability.
+const cpuProfiles={
+ easy:{delay:.45,interval:.44,react:.44,defend:.27,skill:.29,attack:.55,heavy:.23},
+ normal:{delay:.26,interval:.27,react:.26,defend:.61,skill:.59,attack:.81,heavy:.44},
+ hard:{delay:.13,interval:.15,react:.16,defend:.83,skill:.79,attack:.94,heavy:.56}
+};
+const cpuNonThreat=new Set(["sleep","favor","dog","read","borrow","six","ghost","cosmic","extreme","bloom","causality","observe","revive"]);
+const cpuReach={jab:49,heavy:60,steal:49,bind:48,triple:104,fourteen:88,indent:70,teleport:180,collapse:108,pressure:80,crush:100,branch:140,command:140,memory:135,distort:140,result:140,give:180,sink:140};
+function cpuSkillWeight(a,t,skill,dist,brain){
+ const [, ,cost,effect]=skill;
+ if(typeof cost!=="number"||a.sp<(effect==="causality"&&a.causal>0?18:cost))return 0;
+ const incoming=!!t.action&&!t.action.done&&!cpuNonThreat.has(t.action.type);
+ const near=dist<95,ground=t.y<24,low=a.hp/a.max<.55;
+ const protectedTarget=t.ghost>0||t.extreme>0||t.ward>0||t.inv>0;
+ const canHit=!protectedTarget&&ground&&(!t.causal||["triple","fourteen","indent","give"].includes(effect)||a.extreme>0);
+ switch(effect){
+  case "sleep":return !a.ward&&near&&incoming&&!a.extreme?3.2:0;
+  case "favor":return !a.favor&&dist<125&&!a.extreme?1.5:0;
+  case "dog":return !a.buff&&dist<150?2.1:0;
+  case "read":return !a.read&&dist<180?1.9:0;
+  case "borrow":return !a.borrowUp&&dist<175?3.0:0;
+  case "six":return !a.six&&dist<145?3.2:0;
+  case "ghost":return !a.ghost&&incoming&&near?3.4:0;
+  case "cosmic":return a.lastDamage>=10&&a.max-a.hp>=10?(low?5:2.5):0;
+  case "extreme":return !a.extreme&&dist<120?5.0:0;
+  case "bloom":return a.y===0&&!zones.some(z=>z.kind==="bloom"&&z.owner===a.netSide)&&dist<148?3.5:0;
+  case "sink":return a.y===0&&ground&&dist<116&&!zones.some(z=>z.kind==="mud"&&Math.abs(z.x-t.x)<25)?2.1:0;
+  case "causality":return a.causal>0?(canHit&&dist<145?3.5:0):incoming&&dist<130?2.6:near?1.3:0;
+  case "observe":return !a.netObserve&&dist<145?1.6:0;
+  case "give":return canHit&&dist<165?(a.borrowUp>0?5.5:1.7):0;
+  case "indent":return canHit&&dist<=69?4.3:0;
+  case "triple":case "fourteen":return canHit&&dist<cpuReach[effect]-8?4.0:0;
+  case "steal":return canHit&&(dist<47||(a.trained&&onlineBloomAt(a,t)))&&t.weak<.5?3.0:0;
+  case "collapse":return a.y===0&&canHit&&dist<89?3.2:0;
+  case "bind":return canHit&&dist<48&&!t.bound?2.5:0;
+  case "teleport":return !protectedTarget&&dist>55&&dist<205?2.0:0;
+  case "command":case "pressure":case "crush":case "branch":case "memory":case "distort":
+   return canHit&&dist<cpuReach[effect]&&t.bound<=0&&t.command<=0?2.4:0;
+  default:return 0;
+ }
+}
+function cpuThink(s,a,t){
+ const brain=s.brain,profile=cpuProfiles[s.difficulty]||cpuProfiles.normal,k={},press={};
+ s.remoteKeys=k;s.remotePress=press;
+ const dist=Math.abs(a.x-t.x),toward=t.x>a.x?"d":"a",away=toward==="d"?"a":"d";
+ // Detect visible wind-up, then react after a difficulty-dependent delay.
+ const action=t.action;
+ if(action!==brain.action){
+  brain.action=action;brain.reactAt=Infinity;
+  if(action&&!action.done&&!cpuNonThreat.has(action.type)&&Math.random()<profile.defend){
+   const type=action.type,reach=cpuReach[type]||80;
+   const targeted=typeof action.target==="number"&&!["collapse","jab","heavy","steal","bind","triple","fourteen","indent","teleport"].includes(type);
+   if(targeted?Math.abs(a.x-action.target)<(action.radius||57)+20:dist<reach+21){
+    brain.reactAt=time+profile.react*rnd(.78,1.25);
+    brain.reactType=type;
+   }
+  }
+ }
+ if(!a.action&&a.stun<=0&&a.command<=0&&a.bound<=0&&time>=brain.reactAt){
+  brain.reactAt=Infinity;
+  if(action&&!action.done){
+   const type=brain.reactType;
+   if(["collapse","sink","steal"].includes(type)&&a.root<=0&&a.y<=0){press.w=true;k[away]=true;brain.retreatUntil=time+.32;}
+   else if(a.y===0){brain.guardUntil=time+Math.max(.16,action.wind-action.t+.11);}
+  }
+ }
+ if(a.ghost>0){if(time>=brain.decisionAt&&dist<70&&a.ghost<1.5){press.i=true;brain.decisionAt=time+profile.interval}return}
+ if(a.ward>0){if(!action&&time>=brain.decisionAt&&a.ward<1.5){press.l=true;brain.decisionAt=time+profile.interval}return}
+ if(a.action||a.stun>0||a.command>0||a.bound>0)return;
+ if(time<brain.guardUntil&&a.y===0){k.s=true;return}
+ if(time<brain.retreatUntil){k[away]=true;return}
+ if(press.w)return;
+ // Walk into striking range. A skill or attack is selected on a slower decision clock.
+ if(dist>46&&a.root<=0){k[toward]=true}
+ if(a.cool>0||time<brain.decisionAt)return;
+ brain.decisionAt=time+profile.interval*rnd(.75,1.45);
+ if(Math.random()<profile.skill){
+  const choices=a.def.skills.map((skill,i)=>({i,w:cpuSkillWeight(a,t,skill,dist,brain)})).filter(v=>v.w>0);
+  let total=choices.reduce((sum,v)=>sum+v.w,0);
+  if(total>0){let pick=Math.random()*total;for(const choice of choices){pick-=choice.w;if(pick<=0){press[["l","u","i"][choice.i]]=true;k[toward]=false;return}}}
+ }
+ if(dist<=58&&Math.abs(a.y-t.y)<31&&Math.random()<profile.attack){
+  // At longer melee distance choose heavy, otherwise mix light and heavy.
+  press[dist>47||Math.random()<profile.heavy?"k":"j"]=true;k[toward]=false;
+ }else if(dist<45&&Math.random()<.15&&a.root<=0&&a.y===0){
+  k[away]=true;brain.retreatUntil=time+profile.delay*.75;
+ }
+}
+
 function onlineStep(dt){
  const s=onlineSession;if(!s||s.role!=="host"||mode!=="fight")return;
  clock=Math.max(0,clock-dt);time+=dt;
@@ -3756,14 +3887,14 @@ function onlineStep(dt){
   if(a.y<18&&zones.some(z=>z.ttl>0&&z.kind==="bloom"&&z.owner!==a.netSide&&Math.abs(a.x-z.x)<=z.radius)){a.bloomSlow=.25;a.weak=Math.max(a.weak,.25)}
  }
  for(const z of zones)z.ttl-=dt;zones=zones.filter(z=>z.ttl>0);
- onlineControl(p,b,keys,pressed,dt);onlineControl(b,p,s.remoteKeys,s.remotePress,dt);s.remotePress={};
+ onlineControl(p,b,keys,pressed,dt);if(s.cpu)cpuThink(s,b,p);onlineControl(b,p,s.remoteKeys,s.remotePress,dt);s.remotePress={};
  if(p.ghost<=0&&b.ghost<=0&&p.y<18&&b.y<18&&Math.abs(p.x-b.x)<24){const dir=p.x<=b.x?-1:1,gap=(24-Math.abs(p.x-b.x))*.5;p.x+=dir*gap;b.x-=dir*gap}
  p.x=clamp(p.x,24,W-24);b.x=clamp(b.x,24,W-24);
  // Alternate resolution order on each frame to avoid always favoring the host.
  s.tick=(s.tick||0)+1;if(s.tick%2){onlineUpdateAction(p,b,dt);if(mode==="fight")onlineUpdateAction(b,p,dt)}else{onlineUpdateAction(b,p,dt);if(mode==="fight")onlineUpdateAction(p,b,dt)}
 }
 function onlineFrame(dt){
- const s=onlineSession;if(!s||s.dead)return;const now=performance.now();if(!s.ready){if(s.connectStarted&&now-s.connectStarted>30000)onlineLost("接続がタイムアウトしました。コードを作り直すか、TURN設定をご利用ください。");return;}
+ const s=onlineSession;if(!s||s.dead)return;if(s.cpu){if(onlineActive&&mode==="fight"&&!portraitBlocked())onlineStep(dt);return}const now=performance.now();if(!s.ready){if(s.connectStarted&&now-s.connectStarted>30000)onlineLost("接続がタイムアウトしました。コードを作り直すか、TURN設定をご利用ください。");return;}
  if(now-s.lastSeen>16000){onlineLost("通信がタイムアウトしました。");return}
  if(now-s.lastHeartbeat>1000){s.lastHeartbeat=now;onlineSend({type:"ping"});if(onlineActive&&s.role==="guest"&&mode==="fight")onlineInputPacket()}
  if(!onlineActive||mode!=="fight")return;
@@ -3771,16 +3902,16 @@ function onlineFrame(dt){
 }
 function onlineFinish(winner,reason,transmit){
  const s=onlineSession;if(!s||!onlineActive)return;
- if(transmit)onlineSend({type:"finish",match:s.match,winner,reason,state:onlineSnapshot()});
+ if(transmit&&!s.cpu)onlineSend({type:"finish",match:s.match,winner,reason,state:onlineSnapshot()});
  for(const k of Object.keys(keys))input(k,false);pressed={};mode="result";p.action=b.action=null;p.guard=b.guard=false;
  result=reason==="disconnect"?"disconnect":winner===null?"draw":winner===s.role?"win":"lose";
  const title=result==="disconnect"?"通信切断":result==="draw"?"DRAW":result==="win"?"YOU WIN":"YOU LOSE";
- const desc=reason==="disconnect"?"相手との接続が切れました。":reason==="time"?"時間切れ。残りHPの割合で判定しました。":"オンライン対戦終了。";
- cancelAbilityCut();$("battleState").textContent=title;$("overlayStats").textContent=p.name+" "+Math.ceil(p.hp)+" / "+p.max+"　｜　"+b.name+" "+Math.ceil(b.hp)+" / "+b.max;overlay(true,title,desc,result==="disconnect"?"タイトルへ":"再戦を希望",true);$("return").hidden=true;s.localRematch=s.remoteRematch=false;
+ const desc=reason==="disconnect"?"相手との接続が切れました。":reason==="time"?"時間切れ。残りHPの割合で判定しました。":s.cpu?"CPU対戦終了。":"オンライン対戦終了。";
+ cancelAbilityCut();$("battleState").textContent=title;$("overlayStats").textContent=p.name+" "+Math.ceil(p.hp)+" / "+p.max+"　｜　"+b.name+" "+Math.ceil(b.hp)+" / "+b.max;overlay(true,title,desc,result==="disconnect"?"タイトルへ":s.cpu?"もう一度対戦":"再戦を希望",true);$("return").hidden=!s.cpu;s.localRematch=s.remoteRematch=false;
 }
 function onlineRematchStatus(){const s=onlineSession;if(!s)return;$("overlayDesc").textContent=s.localRematch?(s.remoteRematch?"再戦を開始します…":"相手が再戦を希望するのを待っています。"):(s.remoteRematch?"相手が再戦を希望しています。":"もう一度対戦しますか？")}
 function onlineRequestRematch(){
- const s=onlineSession;if(!s||s.dead||result==="disconnect"){mainMenu();return}if(mode!=="result"||s.localRematch)return;s.localRematch=true;onlineSend({type:"rematch",match:s.match});onlineRematchStatus();if(s.role==="host"&&s.remoteRematch)onlineStartMatch();
+ const s=onlineSession;if(!s||s.dead||result==="disconnect"){mainMenu();return}if(mode!=="result"||s.localRematch)return;if(s.cpu){if(!portraitBlocked())onlineBegin({match:s.match+1,host:s.hostChoice,guest:s.guestChoice,stage:s.stage});return}s.localRematch=true;onlineSend({type:"rematch",match:s.match});onlineRematchStatus();if(s.role==="host"&&s.remoteRematch)onlineStartMatch();
 }
 
 
