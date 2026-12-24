@@ -320,6 +320,15 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 .cabinet[data-mode="story"][data-ability-cut="1"] .skill-banner.show{top:5%!important}
 
 </style>
+<style>
+.online-screen[hidden],#onlineExchange[hidden],#onlineDisconnect[hidden]{display:none!important}
+.online-screen{padding:clamp(14px,2.7vw,30px);background:#151f30;border:1px solid #586d8b;box-shadow:0 18px 60px #0008;color:#eaf1f7}
+.online-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.online-head h1{font-size:clamp(24px,4vw,40px);margin:4px 0 8px}.online-head p{font-size:13px;margin:0;color:#acbfd3}.online-head .overline{color:#8ce3d0;font-size:11px;font-weight:800;letter-spacing:.13em}
+.online-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:15px}.online-card{min-width:0;border:1px solid #475e79;background:#202d41;padding:clamp(10px,2vw,20px);display:flex;flex-direction:column;gap:11px}.online-card h2{font-size:17px;margin:0 0 2px;color:#e8dac1}.online-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#bdd0df}.online-card select,.online-card input,.online-card textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #657c94;border-radius:4px;background:#101b2a;color:#eef6ff;padding:10px;font:inherit;min-width:0}.online-card textarea{resize:vertical;min-height:70px;font:12px/1.35 monospace;overflow-wrap:anywhere;user-select:text;touch-action:auto}.online-card input,.online-card select{min-height:40px;font-size:16px}.online-card button{min-height:38px}.online-preview{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#101a2a;border:1px solid #3d526a;padding:8px;text-align:center}.online-preview div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.online-preview canvas{width:min(100%,120px);height:auto;image-rendering:pixelated;background:linear-gradient(180deg,#27384c,#182437)}.online-preview span{font-size:20px;font-weight:900;color:#f8ce8c}.online-preview strong{font-size:13px;overflow-wrap:anywhere}.online-preview small{font-size:10px;color:#acbfd3}.online-status{font-size:13px;line-height:1.5;color:#a9f0d7;background:#152d35;border-left:3px solid #78d6ba;padding:9px;margin:0;overflow-wrap:anywhere}.online-status[data-error="1"]{color:#ffd5ca;background:#392a33;border-color:#f18c85}.online-actions{display:flex;flex-wrap:wrap;gap:7px}.online-actions>*{flex:1;min-width:110px}.online-skill-list{padding:0;margin:0;list-style:none;display:grid;gap:5px}.online-skill-list li{display:flex;gap:8px;align-items:start;justify-content:space-between;font-size:12px;background:#182335;padding:6px 8px}.online-skill-list small{color:#a7bed3;white-space:nowrap}.online-detail{border-top:1px solid #536477;padding-top:8px;font-size:12px;color:#bbcede}.online-detail summary{cursor:pointer}.online-detail p,.online-note{font-size:12px;line-height:1.5;color:#b6c7d8;margin:6px 0}.online-detail label{margin:6px 0}#onlineExchange{display:flex;flex-direction:column;gap:7px}#onlineStart{margin-top:auto}#onlineStart:disabled,#onlineAccept:disabled,#onlineCopy:disabled{opacity:.48;cursor:not-allowed}.cabinet[data-online="1"] .stage-label{display:none}.cabinet[data-online="1"] .overline{letter-spacing:.07em}
+@media(max-width:680px) and (orientation:portrait){.online-grid{grid-template-columns:1fr}.online-head{align-items:flex-start}.online-head button{flex:none}.online-screen{padding:12px}}
+@media(orientation:landscape) and (max-height:610px){.online-screen{padding:9px}.online-head{margin-bottom:7px}.online-head h1{font-size:23px;margin:2px 0}.online-card{padding:9px;gap:6px}.online-grid{gap:7px}.online-preview canvas{width:76px}.online-skill-list li{padding:3px 6px}.online-card button{min-height:33px}.online-note{font-size:10px}.online-card select{min-height:34px;padding:5px}.online-card textarea{min-height:50px}.online-head p{font-size:10px}}
+</style>
+
 </head>
 <body>
 <main class="cabinet">
@@ -363,6 +372,7 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
 <section class="menu-screen" id="menuScreen" aria-label="タイトルメニュー">
  <div class="menu-art"><canvas id="menuCanvas" width="480" height="270" aria-hidden="true"></canvas><div class="menu-title"><h1>一番好き</h1><p>－ 新宇宙編 －</p></div></div>
  <div class="menu-body"><h2>メインメニュー</h2><div class="menu-difficulty"><label for="difficulty">難易度設定 <select id="difficulty"><option value="easy">EASY</option><option selected value="normal">NORMAL</option><option value="hard">HARD</option></select></label></div>
+ <button id="menuOnline" class="menu-action primary">オンライン対戦<span>1 VS 1</span></button>
  <button id="menuAnother" class="menu-action primary" disabled>アナザーストーリー<span id="anotherLock">第5章クリアで解放</span></button><button id="menuAnotherContinue" class="menu-action" hidden>IFの続きから<span id="anotherResumeLabel">▶</span></button>
  <button id="menuOld" class="menu-action primary">第1章「バルグーノ」<span>▶</span></button><button id="menuSeason2" class="menu-action menu-season2" disabled>第2章「もう一つの世界」<span id="season2Lock">LOCK</span></button><button id="menuSeason3" class="menu-action menu-season2" disabled>第3章「K」<span id="season3Lock">LOCK</span></button><button id="menuSeason4" class="menu-action menu-season2" disabled>第4章「修業」<span id="season4Lock">LOCK</span></button><button id="menuSeason5" class="menu-action menu-season2" disabled>第5章「覚醒」<span id="season5Lock">LOCK</span></button><button id="menuContinue" class="menu-action" disabled>途中から始める<span>▶</span></button>
  <p class="save-info" id="saveInfo">セーブデータがありません</p>
@@ -370,6 +380,37 @@ input[type=range]{touch-action:pan-x}.help-sheet,.settings-sheet{max-width:100%;
  <div class="menu-aux"><button id="menuSettings" class="secondary">⚙ 設定</button><button id="menuHelp" class="secondary">？ ヘルプ</button></div>
  </div>
 </section>
+<section id="onlineScreen" class="online-screen" hidden aria-label="オンライン対戦">
+ <header class="online-head"><div><p class="overline">NEW UNIVERSE / VERSUS</p><h1>オンライン対戦</h1><p>友達と1対1。原作・IFのセーブデータは変更されません。</p></div><button class="secondary" id="onlineBack">タイトルへ</button></header>
+ <div class="online-grid">
+  <section class="online-card">
+   <h2>対戦キャラクター</h2>
+   <label>自分のキャラクター<select id="onlineChoice"></select></label>
+   <div class="online-preview"><div><canvas id="onlineFace" width="120" height="110"></canvas><strong id="onlineName">高瀬</strong><small>あなた</small></div><span>VS</span><div><canvas id="onlineOpponentFace" width="120" height="110"></canvas><strong id="onlineOpponentName">未接続</strong><small>相手</small></div></div>
+   <ul id="onlineSkillList" class="online-skill-list"></ul>
+   <label>ステージ（ホストが選択）<select id="onlineStage"><option value="school">とある高専・校庭</option><option value="wild">荒野</option><option value="void">第零教室・異空間</option></select></label>
+   <button class="primary" id="onlineStart" disabled>接続待ち</button>
+  </section>
+  <section class="online-card">
+   <h2>ルーム接続</h2>
+   <p id="onlineStatus" class="online-status" role="status" aria-live="polite">ルームを作るか、友達の招待を受け取ってください。</p>
+   <div class="online-actions"><button class="primary" id="onlineHost">ルームを作成</button><button class="secondary" id="onlineGuest">招待を受け取る</button></div>
+   <div id="onlineExchange" hidden>
+    <label id="onlineOutputLabel" for="onlineOutput">招待コード</label>
+    <textarea id="onlineOutput" rows="3" readonly spellcheck="false" placeholder="コードを生成しています…"></textarea>
+    <button class="secondary" id="onlineCopy" disabled>コードをコピー</button>
+    <label id="onlineInputLabel" for="onlineInput">相手の接続コード</label>
+    <textarea id="onlineInput" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="友達から届いたコードを貼り付け"></textarea>
+    <button class="primary" id="onlineAccept">接続する</button>
+   </div>
+   <button class="secondary" id="onlineDisconnect" hidden>接続を解除</button>
+   <details class="online-detail" id="onlineNetworkOptions"><summary>接続できない場合（TURN設定）</summary><p>通常は直接接続します。ネットワークによってはTURNサーバーが必要です。お持ちの接続情報を、ルーム作成・参加前に入力できます。保存されません。</p><label>TURN URL<input id="onlineTurnUrl" type="text" placeholder="turn:relay.example.com:3478" spellcheck="false"></label><label>ユーザー名<input id="onlineTurnUser" type="text" autocomplete="off"></label><label>認証情報<input id="onlineTurnPass" type="password" autocomplete="off"></label></details>
+   <p class="online-note">ホストが招待コードを送信 → 参加者が返信コードを生成 → ホストが返信コードを入力。LINEなどでコードを交換してください。HTTPSでの利用を推奨します。</p>
+  </section>
+ </div>
+ <p class="online-note">オンライン対戦ではボスも対戦用の性能になります。能力・HPは対戦用に調整しています。スマートフォンは対戦前に横画面にしてください。対戦中は一時停止できません。</p>
+</section>
+
 <section id="quitScreen" class="quit-screen" hidden aria-label="ゲーム終了"><h1>ゲームを終了しました</h1><p id="quitInfo">ブラウザーのタブを閉じて終了できます。</p><button class="primary" id="quitReturn">タイトルに戻る</button></section>
 <section id="selectionScreen" class="selection-screen" aria-label="キャラクター選択" hidden>
  <div class="select-hero"><div class="overline">新宇宙編 / CHARACTER SELECT</div><h1 id="selectHeading">この場所を、守れ。</h1><p id="selectSub">戦うキャラクターを選んで、バルグーノに挑もう。</p></div>
@@ -452,6 +493,7 @@ const anazaDef={id:"boss",sprite:"anaza",kind:"anaza",name:"アナザ",color:"#8
 let season4Clear=false,season5Clear=false,s4MentorDown=false,s4KArrived=false,s5Restored=false,s5RestoreProgress=0;
 let campaign=1,season1Clear=false,season2Clear=false,season3Clear=false,cosmicTime=0,cosmicResolved=false,kRuin=false,kGone=false;
 const thirdSkills={fighter1:["それはない","嫌う事象を無かったことにする。第3章の対戦中は直前に受けたダメージと不利な効果を取り消す。",50],fighter2:["六本腕","8秒間、腕が6本になる。攻撃力35%増加、通常攻撃速度35%短縮。修業後は被ダメージ35%軽減。",45],fighter4:["開花","8秒間、花が咲く領域内の敵を減速・攻撃力弱体化。",45]};
+let onlineSession=null,onlineActive=false;
 let helpResume=false;let selected=0,mode="select",prevMode="fight",p,b,keys={},pressed={},clock=180,fx=[],zones=[],dialogue=null,storyEnabled=true,shake=0,flash=0,phase=1,combo=0,lastHit=0,lastTime=0,lastFrame=0,serial=0,announceToken=0,muted=false,audioCtx,result="",time=0;
 let bestWins=0;try{bestWins=Number(localStorage.getItem("ichiban-fighters-wins")||0)}catch{}
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -956,13 +998,13 @@ function executeBoss(a,t,act){
 function updateAction(a,t,dt){if(!a.action)return;let act=a.action;act.t+=dt;if(!act.done&&act.t>=act.wind){act.done=true;if(a===p){if(act.type==="skill")executeSkill(a,t,act.which);else hit(a,t,act.type==="heavy"?15:8,act.type==="heavy"?61:47,{heavy:act.type==="heavy"})}else executeBoss(a,t,act)}if(a.action===act&&act.t>=act.total)a.action=null}
 function normalizeKey(k){k=canonicalKey(k);if(k==="escape")return "p";if(k==="enter")return "enter";return Object.keys(settings.keys).find(a=>settings.keys[a]===k)||({arrowleft:"a",arrowright:"d",arrowup:"w"}[k]||"")}
 
-function input(k,v){if(v&&!keys[k])pressed[k]=true;keys[k]=v;document.querySelectorAll('[data-key="'+k+'"]').forEach(el=>el.classList.toggle("active",v))}
+function input(k,v){const changed=!!keys[k]!==!!v;if(v&&!keys[k])pressed[k]=true;keys[k]=v;onlineSendInput(k,v,changed);document.querySelectorAll('[data-key="'+k+'"]').forEach(el=>el.classList.toggle("active",v))}
 window.addEventListener("keydown",e=>{if(!$("anotherUnlockScene").hidden){
  if(e.key==="Escape"){e.preventDefault();dismissAnotherUnlock(false)}
  else if(e.key==="Tab"){e.preventDefault();const a=$("unlockPlay"),z=$("unlockMenu");(document.activeElement===a?z:a).focus()}
  else if(e.key==="Enter"&&!["BUTTON"].includes(e.target.tagName)){e.preventDefault();dismissAnotherUnlock(true)}
  return
- }if(!$("settingsPanel").hidden){settingsKeyInput(e);return}if(portraitBlocked()||mode==="clear")return;if(!$("helpPanel").hidden){if(e.key==="Escape"){e.preventDefault();closeHelp()}return}if(mode==="menu"||mode==="quit"){if(e.key==="Enter"&&!e.repeat&&!["SELECT","BUTTON","INPUT"].includes(e.target.tagName)){e.preventDefault();if(mode==="menu")startCampaign(1);else mainMenu()}return;}let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i","p","enter"].includes(k)){if(["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName))return;e.preventDefault();if(mode==="awakening"){if(k==="i"&&!e.repeat)resolveCosmic();return}if(k==="p"&&!e.repeat){togglePause();return}if(k==="enter"&&!e.repeat&&mode==="story"){nextDialogue();return}if(k==="enter"&&!e.repeat&&mode==="select"){play();return}if(k==="enter"&&!e.repeat&&mode!=="fight"){$("start").click();return}input(k,true)}});
+ }if(!$("settingsPanel").hidden){settingsKeyInput(e);return}if(mode==="online"||portraitBlocked()||mode==="clear")return;if(!$("helpPanel").hidden){if(e.key==="Escape"){e.preventDefault();closeHelp()}return}if(mode==="menu"||mode==="quit"){if(e.key==="Enter"&&!e.repeat&&!["SELECT","BUTTON","INPUT"].includes(e.target.tagName)){e.preventDefault();if(mode==="menu")startCampaign(1);else mainMenu()}return;}let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i","p","enter"].includes(k)){if(["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName))return;e.preventDefault();if(mode==="awakening"){if(k==="i"&&!e.repeat)resolveCosmic();return}if(k==="p"&&!e.repeat){togglePause();return}if(k==="enter"&&!e.repeat&&mode==="story"){nextDialogue();return}if(k==="enter"&&!e.repeat&&mode==="select"){play();return}if(k==="enter"&&!e.repeat&&mode!=="fight"){$("start").click();return}input(k,true)}});
 window.addEventListener("keyup",e=>{let k=normalizeKey(e.key);if(["a","d","w","s","j","k","l","u","i"].includes(k))input(k,false)});
 window.addEventListener("blur",()=>{for(let k of Object.keys(keys))input(k,false);if(mode==="fight")pauseGame()});
 document.querySelectorAll(".control").forEach(el=>{const k=el.dataset.key;el.addEventListener("pointerdown",e=>{e.preventDefault();if(mode!=="fight")return;try{el.setPointerCapture(e.pointerId)}catch{}input(k,true)});for(let ev of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(ev,()=>input(k,false));el.addEventListener("contextmenu",e=>e.preventDefault())});
@@ -1035,7 +1077,7 @@ function step(dt){
  if(p.read>0&&!b.action&&!b.plan)predictBoss();
 }
 
-function getPose(a){if(a.hp<=0)return "ko";if(a.ward>0)return "sleep";if(a.bound>0||a.command>0)return "idle";if(a===b&&a.action&&!a.action.done)return "prep-"+a.action.type;if(a.hit>0)return "hurt";if(a.action){if(a.action.type==="skill"||(a===b&&!["jab","heavy"].includes(a.action.type)))return a.id==="fighter1"&&a.action.which===0?"sleep":"skill";return a.action.type}if(a.guard)return "guard";if(a.y>0)return "jump";if(a===p&&((keys.a||keys.d)&&a.root===0&&mode==="fight"))return "walk";if(a===b&&mode==="fight"&&Math.abs(p.x-b.x)>43&&a.root===0&&a.stun===0)return "walk";if(a.ward>0&&a.id==="fighter1")return "sleep";return "idle"}
+function getPose(a){if(onlineActive){if(a.hp<=0)return "ko";if(a.ward>0)return "sleep";if(a.hit>0)return "hurt";if(a.bound>0||a.command>0)return "idle";if(a.action){if(!a.action.done)return enemyCues[a.action.type]?"prep-"+a.action.type:"skill";return ["jab","heavy"].includes(a.action.type)?a.action.type:"skill"}if(a.guard)return "guard";if(a.y>0)return "jump";return a.netMoving?"walk":"idle"}if(a.hp<=0)return "ko";if(a.ward>0)return "sleep";if(a.bound>0||a.command>0)return "idle";if(a===b&&a.action&&!a.action.done)return "prep-"+a.action.type;if(a.hit>0)return "hurt";if(a.action){if(a.action.type==="skill"||(a===b&&!["jab","heavy"].includes(a.action.type)))return a.id==="fighter1"&&a.action.which===0?"sleep":"skill";return a.action.type}if(a.guard)return "guard";if(a.y>0)return "jump";if(a===p&&((keys.a||keys.d)&&a.root===0&&mode==="fight"))return "walk";if(a===b&&mode==="fight"&&Math.abs(p.x-b.x)>43&&a.root===0&&a.stun===0)return "walk";if(a.ward>0&&a.id==="fighter1")return "sleep";return "idle"}
 function ellipse(c,x,y,rx,ry,color){for(let j=-ry;j<=ry;j++){let s=Math.sqrt(Math.max(0,1-j*j/(ry*ry)))*rx;rect(c,x-s,y+j,2*s,1,color)}}
 
 let storyMotionStart=0;
@@ -1066,6 +1108,7 @@ function render(dt){
  ctx.fillStyle="#171b29";ctx.fillRect(0,0,W,H);let sx=shake>0?Math.round(rnd(-shake,shake)):0,sy=shake>0?Math.round(rnd(-shake,shake)/2):0;ctx.save();ctx.translate(sx,sy);let line=mode==="story"&&dialogue?dialogue.lines[dialogue.i]:null,inside=line&&line.scene==="classroom",awakeningCut=campaign===2&&mode==="story"&&phase===3&&dialogue?.lines===s2Story[3];
  if(line&&storyBG[line.scene]){drawLocationScene(line)}else if(anotherMode&&line){drawAnotherCinematic(line)}else{
  ctx.drawImage(inside?classroom:campaign===2&&phase<5?voidRoom:campaign===1&&!chapterOneActive&&!earlyBattle&&!(mode==="story"&&dialogue?.lines===endingStory&&dialogue.i>=3)?bg:schoolClean,0,0);if(campaign===3&&kRuin&&!inside)drawKRuins();if(campaign>=4&&!inside){if(campaign!==5||!s5Restored)drawTrainingGround();else if(s5RestoreProgress<1.4){s5RestoreProgress=Math.min(1.4,s5RestoreProgress+renderDt);drawTrainingGround();const reveal=Math.ceil(W*s5RestoreProgress/1.4);if(reveal>0)ctx.drawImage(schoolClean,0,0,reveal,H,0,0,reveal,H)}}if(campaign===2&&phase===5&&!inside)drawCosmicSky();if(anotherMode&&selected===2&&anotherStage>=3&&anotherStage<=6&&!ifFinishStarted&&!inside)drawIfCracks();
+ if(onlineActive&&onlineSession?.stage!=="wild")ctx.drawImage(onlineSession?.stage==="void"?voidRoom:schoolClean,0,0);
  if(line?.chapterTwo){const ids=[charIds[line.speaker],...((dialogue.lines.slice(Math.max(0,dialogue.i-3),dialogue.i).reverse()).map(v=>charIds[v.speaker]))].filter(Boolean);const cast=[...new Set(ids)];for(let i=0;i<cast.length;i++)storyActor(ctx,cast[i],W/2+(i-(cast.length-1)/2)*85,194,i%2?-1:1,"idle",lastTime*.001,.85);if(/最後の存在が消えた|中島自身も吸収/.test(line.text)){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H)}}else if(inside){if(line.sceneEvent==="clockStop")schoolClock(ctx,151,29,true);for(let i=0;i<roster.length;i++){let x=82+i*102;ellipse(ctx,x,194,17,3,"#6d675c");storyActor(ctx,roster[i].id,x,194,i<2?1:-1,"idle",lastTime*.001,.77)}}
  if(!inside){
  for(let z of zones){
@@ -1081,7 +1124,7 @@ function render(dt){
  // thin drifting dust and smoke
  if(campaign===1&&!chapterOneActive&&!earlyBattle&&!(mode==="story"&&dialogue?.lines===endingStory&&dialogue.i>=3))for(let i=0;i<9;i++){let t=lastTime*.00012+i*1.21;let x=353+Math.sin(t*2+i)*18+i%3*4,y=197-((t*19+i*15)%79);ellipse(ctx,x,y,8+i%4*3,3+i%3,rgba("#c1b6aa",Math.max(.04,.18-(197-y)*.0015)))}
  for(let a of (line?.chapterTwo?[]:chapterOneActive?[p]:campaign===4&&phase===5?[]:campaign===5&&phase===6?[]:awakeningCut?[]:(campaign===2&&phase===5||campaign===3&&kGone)?[p]:[p,b])){let y=FLOOR-a.y+Math.round(a.sink*13);ellipse(ctx,a.x,FLOOR+1,22,4,rgba("#27303b",.45-a.y*.002));if(a.root>0){ellipse(ctx,a.x,FLOOR-1,22,6,a===b?"#68617d":"#b074b4");ellipse(ctx,a.x,FLOOR-2,15,3,"#483c59")}if(a.ward>0||a.inv>0||a.buff>0||a.favor>0||a.read>0||a.borrowUp>0){let color=a.buff>0?"#ffc670":a.color;for(let i=0;i<10;i++){let ang=i*Math.PI/5+lastTime*.003;rect(ctx,a.x+Math.cos(ang)*29,y-47+Math.sin(ang)*49,2,3,color)}}if(a===b&&a.action&&!a.action.done&&a.action.type==="collapse"){let target=a.action.target,r=a.action.radius||108;ellipse(ctx,target,FLOOR,r,8,rgba("#fa637d",.27));rect(ctx,target-r,FLOOR-8,r*2,1,"#f37381");rect(ctx,target-r,FLOOR+7,r*2,1,"#f37381");for(let i=0;i<14;i++)rect(ctx,target-r+i*(r*2/14),FLOOR-4,5,2,"#ffbeb3")}
- if(a===b&&a.action&&!a.action.done)drawEnemyTelegraph(a,y);if(a.causal>0)dotRing(a.x,y-53,31,57,"#d5b3ff",44,lastTime*.001);if(a.command>0){for(let i=0;i<3;i++)dotRing(a.x,y-30-i*22,24,7,"#e5baff",22)}
+ if((a===b||onlineActive)&&a.action&&!a.action.done)drawEnemyTelegraph(a,y);if(a.causal>0)dotRing(a.x,y-53,31,57,"#d5b3ff",44,lastTime*.001);if(a.command>0){for(let i=0;i<3;i++)dotRing(a.x,y-30-i*22,24,7,"#e5baff",22)}
  if(a.extreme>0){dotRing(a.x,y-53,42,57,"#fff0ae",48,lastTime*.0015);dotRing(a.x,y-51,50,64,"#8af1dc",48,-lastTime*.0015)}if(a.ghost>0)ctx.globalAlpha=.36;if(a.hit>0&&Math.floor(a.hit*35)%2===0)ctx.globalAlpha=.65;if(anotherMode&&anotherStage===6&&a===p&&selected===1&&ifFinalForm===1){
   for(const offset of [-35,35]){ctx.save();ctx.globalAlpha=.86;drawFighter(ctx,"fighter2",clamp(a.x+offset,24,W-24),y,a.face,getPose(a),lastTime*.001,.83,true);ctx.restore();}
  }
@@ -1090,6 +1133,7 @@ function render(dt){
  if(a.ward>0&&a.id==="fighter1"){ctx.fillStyle="#c8faff";ctx.font="bold 9px monospace";ctx.fillText("Z",a.x+18,y-103);ctx.fillText("z",a.x+25,y-112)}
  if(a.borrowDown>0){for(let i=0;i<5;i++)rect(ctx,a.x-22+i*10,y-100+(i%2)*5,3,3,rgba("#a8a6ba",.75))}if(a.weak>0){for(let i=0;i<4;i++)rect(ctx,a.x+a.face*(15+i%2*3),y-50+i*4,3,5,"#8b7299")};if(a.bound>0||a.stun>0&&a.root>0){rect(ctx,a.x-10,y-110,3,3,"#cda2ff");rect(ctx,a.x+7,y-106,3,3,"#cda2ff")}
  }
+ if(onlineActive&&mode==="fight"){for(const a of [p,b]){const label=a===p?"YOU":"RIVAL",y=clamp(FLOOR-a.y-129,75,FLOOR-100),x=clamp(a.x,28,W-28);rect(ctx,x-19,y-11,38,13,a===p?"#215c70":"#6c435a");pixelText(ctx,label,x,y-2,8,"#ffffff")}}
  if(awakeningCut)drawAwakeningCutscene(dialogue.i);
  if(!anotherMode&&mode==="story"){if(campaign===3&&kRuin)drawKRuinAllies();if(campaign===4&&phase===5)drawMentorScene();if(campaign===5)drawFinalScene();}
  } // arena characters and terrain
@@ -1105,10 +1149,11 @@ function render(dt){
 function updateHUD(){if(!p||!b)return;updateEnemyCue();const shell=document.querySelector(".cabinet");if(shell.dataset.mode!==mode)shell.dataset.mode=mode;$("pname").textContent=p.name;$("phealth").style.width=p.hp/p.max*100+"%";$("bhealth").style.width=b.hp/b.max*100+"%";$("phptext").textContent=p.hp+" / "+p.max;$("bhptext").textContent=b.hp+" / "+b.max;$("penergy").style.width=p.sp+"%";$("spnum").textContent=Math.floor(p.sp);$("timer").textContent=Math.ceil(clock).toString().padStart(2,"0");$("phaseLabel").textContent=anotherMode?"IF 第"+campaign+"章":campaign===1?"BARUGUNO / PHASE "+phase:"第"+campaign+"期 / SECTION "+phase;$("bossName").textContent=b.name;$("bossAbilities").textContent=b.def===anazaDef?"分岐 / 別の可能性":b.def.kind==="beans"?"重圧":b.def.kind==="k"?"絶対命令 / 因果掌握 / 完全観測":b.def.kind==="memory"?"追憶 / 幻影":b.def.kind==="space"?"空間偏向 / 転移":"崩壊 / 転移 / 拘束";$("stageName").textContent=(mode==="story"&&storySceneName(dialogue?.lines?.[dialogue.i]))||(campaign>=4&&!(campaign===5&&s5Restored)?"荒野":campaign===3&&kRuin?"消えた街":campaign===2&&phase<5?"第零教室・異空間":"とある高専・校庭");$("pstatus").textContent=anotherMode&&ifFinisherReady&&!ifFinishStarted&&anotherStage===6&&selected>=2?"新能力 覚醒":p.branchVision>0?"分岐・硬直":anotherMode&&anotherStage===6&&selected===1?(ifFinalForm===2?"十四本腕":"三倍化 / 2+6+6"):p.extreme>0?"一番好き・極":p.ghost>0?"透過中":p.abilitiesLost?(p.radiation?"直接放射":"能力喪失"):p.command>0?"絶対命令":p.bound>0?"接触拘束":p.ward>0?"睡眠中":p.read>0?"行動予知":p.borrowUp>0?"攻撃力＋30%":p.sink>.45?"沈下中":p.six>0?"六本腕 発動中":p.buff>0?"限界突破":p.revived?"復活使用済":p.guard?"GUARD":mode==="fight"?"FIGHT":"READY";$("bstatus").textContent=b.causal>0?"因果掌握":b.weak>0?"腕・能力弱体化":b.borrowDown>0?"攻撃力−30%":b.sink>.45?"沈下中":b.root>0?"足場喪失":b.action?"攻撃準備":mode==="fight"?"FIGHT":"READY";$("combo").textContent=combo>=2?combo+" HIT!":"";
  $("round").textContent="第"+phase+"幕";
  const forecast=$("forecast");forecast.hidden=!(mode==="fight"&&p.read>0);if(!forecast.hidden){let next=b.action&&!b.action.done?b.action.type:b.plan;forecast.textContent=next?"一手先 / "+p.read.toFixed(1)+"秒\n"+moveNames[next]:"一手先：予測中"}
+ if(onlineActive)onlineHud();else{const tags=document.querySelectorAll(".fighter-name .tag");if(tags.length>=2){if(tags[0].textContent!=="1P")tags[0].textContent="1P";if(tags[1].textContent!=="CPU")tags[1].textContent="CPU"}}
  }
 function frame(now){let dt=Math.min(.035,(now-lastFrame||16)/1000);lastFrame=now;
  if(abilityCut&&abilityCut.from!==mode)cancelAbilityCut();
- lastTime+=dt*1000;if(mode==="fight"&&!portraitBlocked())step(dt);if(mode==="clear"&&!portraitBlocked())tickVictory(dt);if(mode==="awakening"&&!portraitBlocked())tickCosmic(dt);
+ lastTime+=dt*1000;onlineFrame(dt);if(!onlineActive&&mode==="fight"&&!portraitBlocked())step(dt);if(mode==="clear"&&!portraitBlocked())tickVictory(dt);if(mode==="awakening"&&!portraitBlocked())tickCosmic(dt);
  pressed={};render(dt);updateHUD();requestAnimationFrame(frame)
 }
 function overlay(show,title,description,button,back=false){$("overlay").classList.toggle("hidden",!show);$("overlayTitle").textContent=title||"";$("overlayDesc").textContent=description||"";$("start").innerHTML=button?button+' <span>▶</span>':"";$("return").hidden=!back;$("overlayHelp").hidden=!back;$("overlaySettings").hidden=!back;$("titleReturn").hidden=!back}
@@ -1218,7 +1263,7 @@ function retrySection(){
  else play();
 }
 
-function pauseGame(){if(mode!=="fight")return;for(const k of Object.keys(keys))input(k,false);pressed={};mode="paused";$("pause").textContent="▶";$("battleState").textContent="一時停止";overlay(true,"PAUSE","対戦を一時停止しました。","再開",true)}
+function pauseGame(){if(onlineActive){setLog("オンライン対戦中は一時停止できません。");return}if(mode!=="fight")return;for(const k of Object.keys(keys))input(k,false);pressed={};mode="paused";$("pause").textContent="▶";$("battleState").textContent="一時停止";overlay(true,"PAUSE","対戦を一時停止しました。","再開",true)}
 function togglePause(){if(mode==="fight")pauseGame();else if(mode==="paused"&&!portraitBlocked()){requestAnimationFrame(applyLayout);mode="fight";$("pause").textContent="Ⅱ";$("battleState").textContent="対戦中";overlay(false);announce("FIGHT!")}}
 function end(win,timeout=false){
  if(mode!=="fight")return;if(anotherMode){endAnother(win,timeout);return}if(earlyBattle){const e=earlyBattle;if(win){earlyBattle=null;chapterOneActive=true;startVictory(e.after);}else{mode="result";result="lose";overlay(true,"YOU LOSE","この戦闘から再挑戦できます。","再挑戦",true);}return;}if(win&&campaign>=4){advanceLaterSeason();return}if(win&&(campaign===1||campaign===3)&&phase<4){advanceRelay();return}if(win&&campaign===3){finishKBattle();return}if(win&&campaign===2){nextSeasonSection();return}
@@ -1234,7 +1279,7 @@ function end(win,timeout=false){
 }
 
 function drawCards(){const el=$("cards");el.innerHTML="";roster.forEach((r,i)=>{let button=document.createElement("button");button.className="char-card"+(i===selected?" selected":"");button.setAttribute("aria-pressed",String(i===selected));button.innerHTML='<canvas class="portrait" width="96" height="80" aria-hidden="true"></canvas><span class="pick">1P</span><div class="char-caption"><b>'+r.name+'</b><small>'+r.role+'</small></div>';el.append(button);const cv=button.querySelector("canvas"),c=cv.getContext("2d");c.imageSmoothingEnabled=false;for(let y=0;y<80;y++){rect(c,0,y,96,1,rgba(r.color,.08+y*.0016))}for(let x=-40;x<160;x+=14)stripe(c,[x,0],[x-30,80],1,rgba(r.color,.15));ellipse(c,48,90,28,9,rgba(r.color,.3));drawFighter(c,r.id,48,188,1,"idle",0,1.65);for(let y=0;y<80;y+=4)rect(c,0,y,96,1,"#10172912");button.addEventListener("click",()=>{if(!anotherMode||mode!=="select")return;selected=i;chooseUI();selection()})})}
-function chooseUI(){const r=(earlyBattle||campaign>=4)&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
+function chooseUI(){if(onlineActive){onlineChooseUI();return}const r=(earlyBattle||campaign>=4)&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
  $("buttonSkill1").textContent=r.skills[0][0];$("buttonSkill2").textContent=r.skills[1][0];$("buttonSkill2Key").textContent=r.id==="fighter2"?"自動":keyLabel(settings.keys.u);
  $("abilityTip").textContent=({fighter1:"寝落ち中は行動できません。能力1で起きられます。一番好きはダメージではなく反撃の機会を作ります。",fighter2:"残りHPが少ないほど攻撃が強くなります。もう一度は1戦につき1回、自動で発動します。",fighter3:"予測が表示されたら移動・ジャンプ・ガードで対処。「それ、借りるね」は攻撃力を借りる能力。8秒間の強化中に反撃しましょう。",fighter4:"泥沼は敵味方とも影響します。ジャンプで抜け、敵の腕に触れられる距離で価値を奪いましょう。"})[r.id];
  $("selectedName").textContent=r.full;$("roleLabel").textContent=r.role;for(let i=0;i<2;i++){$("skill"+(i+1)).textContent=r.skills[i][0];$("desc"+(i+1)).textContent=r.skills[i][1];$("cost"+(i+1)).textContent=typeof r.skills[i][2]==="number"?"SP "+r.skills[i][2]:r.skills[i][2];}$("cost2").previousElementSibling.previousElementSibling.textContent=r.id==="fighter2"?"AUTO":keyLabel(settings.keys.u);refreshKeyLabels();updateThirdUI();if(campaign>=4)updateLaterAbilityUI(r);else resetAbilityLocks();document.querySelectorAll(".char-card").forEach((e,i)=>{e.classList.toggle("selected",i===selected);e.setAttribute("aria-pressed",String(i===selected))})}
@@ -1252,7 +1297,7 @@ $("selectStart").addEventListener("click",play);$("selectHelp").addEventListener
 if(document.fullscreenEnabled&&document.querySelector(".cabinet").requestFullscreen){
  $("fullscreen").hidden=false;$("fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else {await document.querySelector(".cabinet").requestFullscreen();if(isMobile())try{await screen.orientation?.lock?.("landscape")}catch{}}}catch{setLog("全画面に切り替えられませんでした。スマホは横向きがおすすめです。")}});
 }
-$("start").addEventListener("click",()=>{if(mode==="paused")togglePause();else if(mode==="select")play();else if(mode==="result"){if(result==="win"||result==="badend"){if(anotherMode){mainMenu();return}if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
+$("start").addEventListener("click",()=>{if(onlineActive){onlineRequestRematch();return}if(mode==="paused")togglePause();else if(mode==="select")play();else if(mode==="result"){if(result==="win"||result==="badend"){if(anotherMode){mainMenu();return}if(campaign===1)startCampaign(2);else if(campaign===2)startCampaign(3);else if(campaign===3)startCampaign(4);else if(campaign===4)startCampaign(5);else mainMenu()}else retrySection()}});
 $("storyNext").addEventListener("click",()=>nextDialogue());$("storySkip").addEventListener("click",()=>nextDialogue(true));$("storyToggle").addEventListener("change",()=>{if(mode==="select")selection()});
 $("return").addEventListener("click",selection);$("reset").addEventListener("click",mainMenu);$("titleReturn").addEventListener("click",mainMenu);$("storyMenu").addEventListener("click",mainMenu);$("pause").addEventListener("click",togglePause);$("difficulty").addEventListener("change",()=>{if(mode==="select")prepare()});$("mute").addEventListener("click",toggleMute);
 const actionLabels={a:"左移動",d:"右移動",w:"ジャンプ",s:"ガード",j:"弱攻撃",k:"強攻撃",l:"能力1",u:"能力2",i:"能力3",p:"一時停止"};
@@ -1275,8 +1320,8 @@ function loadSettings(){
 }
 function refreshKeyLabels(){
  const controlling=campaign>=4&&mode!=="select"&&mode!=="menu"&&p?p.def:roster[selected];
- for(const el of document.querySelectorAll(".control[data-key]")){let a=el.dataset.key;let small=el.querySelector("small");if(small)small.textContent=a==="u"&&controlling.id==="fighter2"?"自動":keyLabel(settings.keys[a])}
- for(const el of document.querySelectorAll("[data-help-key]")){let a=el.dataset.helpKey;let text=keyLabel(settings.keys[a]);if(a==="u"&&controlling.id==="fighter2")text="AUTO";el.textContent=["l","u","i"].includes(a)?text:actionLabels[a]+" / "+text}
+ for(const el of document.querySelectorAll(".control[data-key]")){let a=el.dataset.key;let small=el.querySelector("small");if(small)small.textContent=a==="u"&&controlling.id==="fighter2"&&(!onlineActive||p.def.skills[1]?.[2]==="自動")?"自動":keyLabel(settings.keys[a])}
+ for(const el of document.querySelectorAll("[data-help-key]")){let a=el.dataset.helpKey;let text=keyLabel(settings.keys[a]);if(a==="u"&&controlling.id==="fighter2"&&(!onlineActive||p.def.skills[1]?.[2]==="自動"))text="AUTO";el.textContent=["l","u","i"].includes(a)?text:actionLabels[a]+" / "+text}
 }
 function buttonSize(profile,sz){return {w:(profile==="desktop"?6.7:10.1)*sz/100,h:(profile==="desktop"?10.1:15.5)*sz/100}}
 function placeControl(el,pos,profile,size,area,preview=false){
@@ -1446,7 +1491,7 @@ function saveCheckpoint(section,character=selected){
 }
 function clearCheckpoint(){checkpoint=null;try{localStorage.removeItem(CHECKPOINT_KEY);checkpointStored=true}catch{checkpointStored=false}}
 function setScreens(screen){
- $("menuScreen").hidden=screen!=="menu";$("selectionScreen").hidden=screen!=="select";$("quitScreen").hidden=screen!=="quit";
+ $("onlineScreen").hidden=screen!=="online";$("menuScreen").hidden=screen!=="menu";$("selectionScreen").hidden=screen!=="select";$("quitScreen").hidden=screen!=="quit";
  document.querySelector(".cabinet").dataset.mode=screen==="game"?mode:screen;
 }
 function updateMenu(){
@@ -1462,7 +1507,7 @@ function stopToScreen(screen){
  $("difficulty").disabled=false;$("storyToggle").disabled=false;document.querySelectorAll(".char-card").forEach(x=>x.disabled=false);
  setScreens(screen);updateMenu();
 }
-function mainMenu(){anotherMode=false;earlyBattle=null;chapterOneActive=false;stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu();if(!DEBUG_ALL&&season5Clear&&!anotherUnlockSeen)showAnotherUnlock()}
+function mainMenu(){onlineClose();anotherMode=false;earlyBattle=null;chapterOneActive=false;stopToScreen("menu");campaign=1;prepare();updateThirdUI();updateMenu();if(!DEBUG_ALL&&season5Clear&&!anotherUnlockSeen)showAnotherUnlock()}
 function quitGame(){
  stopToScreen("quit");$("quitInfo").textContent=(checkpoint?(checkpointStored?"途中データは保存済みです。":"この起動中の途中データは保持されています。"):"保存途中のゲームはありません。")+" ブラウザーのタブを閉じて終了できます。";
 }
@@ -1560,7 +1605,7 @@ function drawCosmicSky(){
  for(let i=0;i<3;i++)storyActor(ctx,["fighter2","fighter3","fighter4"][i],295+i*53,FLOOR,-1,"idle",lastTime*.001,.8)
 }
 function updateThirdUI(){
- if(campaign>=4){updateLaterThirdUI();return}
+ if(onlineActive){onlineChooseUI();return}if(campaign>=4){updateLaterThirdUI();return}
  const def=campaign===3&&phase===5&&mode!=="select"?roster[0]:roster[selected],skill=thirdSkills[def?.id],visible=campaign>=2&&!!skill,awake=visible&&(campaign===3&&mode==="select"||p?.id===def.id&&p?.awakened&&!p?.abilitiesLost);
  $("thirdButton").hidden=!visible;$("thirdButton").disabled=!awake;$("buttonSkill3").textContent=awake?skill[0]:"未覚醒";$("skill3Info").hidden=!visible;$("skill3").textContent=awake?skill[0]:"第3の能力（未覚醒）";$("desc3").textContent=awake?skill[1]:"ストーリー中に覚醒すると使用できるようになります。";$("cost3").textContent=awake?"SP "+skill[2]:"LOCK";
 }
@@ -3267,7 +3312,387 @@ function activateIfUemura(){
  setLog("上村『"+name+"』");particles(b.x,FLOOR-b.y-50,"#ffd18c",25);
 }
 
-loadCampaignProgress();loadAnother();if(DEBUG_ALL){season1Clear=season2Clear=season3Clear=season4Clear=season5Clear=true;}readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
+// ONLINE VERSUS — host-authoritative, WebRTC DataChannel; independent of story progress.
+const onlineStages={school:"とある高専・校庭",wild:"荒野",void:"第零教室・異空間"};
+const onlineActions=["a","d","w","s","j","k","l","u","i"];
+const onlineThird={
+ cosmic:["それはない","直前のダメージを取り消し、不利な効果を解除。",65,"cosmic"],
+ extreme:["一番好き・極","2.6秒、攻撃を無効化して攻撃力を強化。",72,"extreme"],
+ six:["六本腕","8秒間、連打速度・攻撃力を強化。",45,"six"],
+ ghost:["透過","2.5秒間攻撃をすり抜ける。再入力で解除。",30,"ghost"],
+ bloom:["開花","8秒間、花の範囲内の相手を弱体化。",45,"bloom"]
+};
+const onlineHeroSkills={
+ fighter1:["sleep","favor"],fighter2:["dog","revive"],fighter3:["read","borrow"],fighter4:["sink","steal"]
+};
+const onlineRoster={};
+function addOnlineHero(key,r,form,third=null,trained=false){
+ const skills=r.skills.map((s,i)=>[...s,onlineHeroSkills[r.id][i]]);
+ if(r.id==="fighter2"&&trained)skills[1]=["もう一度（使用済み）","修業後の姿では復活を使用できません。","LOCK","revive"];
+ if(r.id==="fighter3")skills[0]=["一手先","5秒間、相手が仕掛けた攻撃の予備動作を大きく表示。人間の次の入力は予知しません。",25,"read"];
+ if(third)skills.push(onlineThird[third]);
+ onlineRoster[key]={...r,skills,form,trained,netHp:r.hp,netKey:key};
+}
+addOnlineHero("takase",roster[0],"通常");
+addOnlineHero("takase-awake",roster[0],"第3の能力","cosmic");
+addOnlineHero("takase-final",roster[0],"最終決戦","extreme",true);
+addOnlineHero("uemura",roster[1],"通常");
+addOnlineHero("uemura-awake",roster[1],"修業後","six",true);
+addOnlineHero("imamura",roster[2],"通常");
+addOnlineHero("imamura-awake",roster[2],"修業後","ghost",true);
+addOnlineHero("matsuura",roster[3],"通常");
+addOnlineHero("matsuura-awake",roster[3],"修業後","bloom",true);
+function addOnlineBoss(key,def,hp,skills){
+ onlineRoster[key]={...def,sprite:def.sprite||"boss",full:def.name,role:"対戦用",skills,form:"対戦用",netHp:hp,netKey:key};
+}
+addOnlineBoss("baruguno",bossDef,115,[["崩壊","足元から衝撃。ジャンプで回避可能。",38,"collapse"],["転移","相手の背後に移動し、攻撃。",34,"teleport"],["拘束","近距離で相手を硬直させる。",32,"bind"]]);
+addOnlineBoss("k",kDef,115,[["絶対命令","予告範囲内の相手の行動を封じる。",42,"command"],["因果掌握","2.1秒間、負傷の結果を無効化。効果中に再入力で結果変更攻撃（追加SP 18）。",48,"causality"],["完全観測","6秒間、同じ攻撃への耐性を高める。",35,"observe"]]);
+addOnlineBoss("beans",beansDef,120,[["重圧","予告した範囲を圧迫して移動を妨害。",30,"pressure"],["重圧・集中","広い範囲を圧迫。ガード可能。",48,"crush"]]);
+addOnlineBoss("anaza",anazaDef,103,[["分岐","別の可能性を見せ、予告範囲にいる相手を硬直。ダメージなし。",35,"branch"]]);
+addOnlineBoss("memory",memoryDef,105,[["追憶","過去の映像で相手を硬直させる。",32,"memory"]]);
+addOnlineBoss("space",spaceDef,110,[["空間偏向","空間を歪め、予告範囲へ攻撃。",40,"distort"],["転移","相手の背後に移動。",30,"teleport"]]);
+function onlineValidChoice(v){return typeof v==="string"&&Object.hasOwn(onlineRoster,v)}
+function onlineCurrentChoice(){const c=$("onlineChoice").value;return onlineValidChoice(c)?c:"takase"}
+function onlineDisplayName(key){const d=onlineRoster[key];return d?d.name+(d.id!=="boss"?"（"+d.form+"）":""):"未接続"}
+function onlineStatus(s,error=false){const el=$("onlineStatus");el.textContent=s;el.dataset.error=error?"1":"0"}
+function onlinePortrait(canvas,key){
+ const c=canvas.getContext("2d");c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=false;
+ if(!onlineValidChoice(key)){c.fillStyle="#8ca0b2";c.textAlign="center";c.font="bold 28px monospace";c.fillText("?",60,62);c.textAlign="start";return;}
+ const d=onlineRoster[key];drawFighter(c,d.sprite||d.id,60,115,1,"idle",0,1.02,key==="uemura-awake");
+}
+function onlineRefreshLobby(){
+ const session=onlineSession,key=onlineCurrentChoice(),d=onlineRoster[key],connected=!!session?.ready;
+ $("onlineName").textContent=onlineDisplayName(key);onlinePortrait($("onlineFace"),key);
+ $("onlineOpponentName").textContent=onlineDisplayName(session?.remoteChoice);onlinePortrait($("onlineOpponentFace"),session?.remoteChoice);
+ const list=$("onlineSkillList");list.replaceChildren();d.skills.forEach((s,i)=>{const row=document.createElement("li"),label=document.createElement("span"),cost=document.createElement("small");label.textContent=(i+1)+". "+s[0];cost.textContent=typeof s[2]==="number"?"SP "+s[2]:s[2];row.append(label,cost);list.append(row)});
+ $("onlineHost").disabled=!!session;$("onlineGuest").disabled=!!session;
+ $("onlineStage").disabled=session?.role==="guest";
+ $("onlineDisconnect").hidden=!session;$("onlineChoice").disabled=onlineActive;
+ $("onlineStart").disabled=!(connected&&session.role==="host"&&onlineValidChoice(session.remoteChoice));
+ $("onlineStart").textContent=connected?(session.role==="host"?"対戦開始 ▶":"ホストの開始を待っています"):"接続待ち";
+ $("onlineNetworkOptions").hidden=!!session;
+}
+function onlineInit(){
+ const sel=$("onlineChoice");for(const [key,d] of Object.entries(onlineRoster)){const o=document.createElement("option");o.value=key;o.textContent=onlineDisplayName(key);sel.append(o)}
+ sel.value="takase";$("menuOnline").addEventListener("click",enterOnline);$("onlineBack").addEventListener("click",mainMenu);
+ $("onlineHost").addEventListener("click",()=>onlineCreate("host"));$("onlineGuest").addEventListener("click",()=>onlineCreate("guest"));
+ $("onlineAccept").addEventListener("click",onlineAcceptCode);$("onlineCopy").addEventListener("click",onlineCopyCode);
+ $("onlineDisconnect").addEventListener("click",()=>{onlineClose();onlineResetLobby();onlineStatus("接続を解除しました。新しいルームを作成できます。")});
+ sel.addEventListener("change",()=>{onlineRefreshLobby();onlineSend({type:"choice",choice:onlineCurrentChoice()})});
+ $("onlineStage").addEventListener("change",()=>onlineSend({type:"stage",stage:$("onlineStage").value}));
+ $("onlineStart").addEventListener("click",onlineStartMatch);
+ window.addEventListener("pagehide",()=>{onlineSend({type:"leave"});onlineSession?.pc?.close()});
+}
+function onlineResetLobby(){
+ $("onlineExchange").hidden=true;$("onlineOutput").value="";$("onlineInput").value="";$("onlineCopy").disabled=true;$("onlineAccept").disabled=false;$("onlineInput").disabled=false;
+ $("onlineOutputLabel").textContent="招待コード";$("onlineInputLabel").textContent="相手の接続コード";
+ onlineRefreshLobby();
+}
+function enterOnline(){
+ onlineClose();anotherMode=false;earlyBattle=null;chapterOneActive=false;stopToScreen("online");onlineResetLobby();
+ onlineStatus(typeof RTCPeerConnection==="undefined"?"このブラウザーはWebRTCに対応していません。Chrome、Safariなどで開いてください。":"ルームを作るか、友達の招待を受け取ってください。",typeof RTCPeerConnection==="undefined");
+}
+function onlineClose(){
+ const s=onlineSession;onlineSession=null;onlineActive=false;
+ delete document.querySelector(".cabinet").dataset.online;
+ const edition=document.querySelector(".edition");if(edition)edition.textContent="ARCADE / 1 PLAYER";
+ $("onlineChoice").disabled=false;
+ if(s){try{if(s.dc?.readyState==="open")s.dc.send(JSON.stringify({type:"leave"}))}catch{}try{s.dc?.close()}catch{}try{s.pc?.close()}catch{}}
+}
+function onlineEncode(desc){return "IS1."+btoa(JSON.stringify({type:desc.type,sdp:desc.sdp}))}
+function onlineDecode(code,type){
+ const clean=String(code).trim().replace(/\s+/g,"");
+ if(!clean.startsWith("IS1.")||clean.length>100000)throw Error("コードの形式が違います。最初から最後までコピーしてください。");
+ let d;try{d=JSON.parse(atob(clean.slice(4)))}catch{throw Error("コードを読み取れません。もう一度コピーしてください。")}
+ if(d?.type!==type||typeof d.sdp!=="string"||!d.sdp.startsWith("v=0")||d.sdp.length>65000)throw Error(type==="offer"?"招待コードを入力してください。":"返信コードを入力してください。");
+ return {type:d.type,sdp:d.sdp};
+}
+function onlineIceConfig(){
+ const iceServers=[{urls:"stun:stun.l.google.com:19302"}],url=$("onlineTurnUrl").value.trim();
+ if(url){if(!/^turns?:[^\s]+$/i.test(url))throw Error("TURN URLは turn: または turns: から始めてください。");iceServers.push({urls:url,username:$("onlineTurnUser").value,credential:$("onlineTurnPass").value})}
+ return {iceServers};
+}
+function onlineWaitIce(pc){
+ if(pc.iceGatheringState==="complete")return Promise.resolve(true);
+ return new Promise(resolve=>{let timer;const finish=complete=>{clearTimeout(timer);pc.removeEventListener("icegatheringstatechange",change);resolve(complete)};const change=()=>{if(pc.iceGatheringState==="complete")finish(true)};pc.addEventListener("icegatheringstatechange",change);timer=setTimeout(()=>finish(false),14000);change()});
+}
+async function onlineCreate(role){
+ if(onlineSession)return;
+ if(typeof RTCPeerConnection==="undefined"){onlineStatus("WebRTCに対応したブラウザーで開いてください。",true);return}
+ let pc;try{pc=new RTCPeerConnection(onlineIceConfig())}catch(e){onlineStatus("接続を開始できません："+e.message,true);return}
+ const s={role,pc,dc:null,ready:false,remoteChoice:null,remoteKeys:{},remotePress:{},inputSeq:0,lastInputSeq:0,lastSeen:performance.now(),lastHeartbeat:0,lastSnapshot:0,match:0,events:[],eventId:0,lastEvent:0,localRematch:false,remoteRematch:false,dead:false};
+ onlineSession=s;$("onlineExchange").hidden=false;$("onlineOutput").value="";$("onlineInput").value="";
+ $("onlineOutputLabel").textContent=role==="host"?"1. 友達に送る招待コード":"2. ホストに返す返信コード";
+ $("onlineInputLabel").textContent=role==="host"?"2. 友達から届いた返信コード":"1. ホストから届いた招待コード";
+ $("onlineAccept").textContent=role==="host"?"返信コードで接続":"返信コードを生成";
+ $("onlineAccept").disabled=role==="host";$("onlineCopy").disabled=true;$("onlineInput").disabled=false;
+ pc.ondatachannel=e=>{if(onlineSession!==s||role!=="guest"||s.dc){e.channel.close();return}onlineBindChannel(s,e.channel)};
+ pc.onconnectionstatechange=()=>{if(onlineSession!==s)return;if(["failed","closed"].includes(pc.connectionState))onlineLost("接続できませんでした。コードを作り直すか、TURN設定をご利用ください。");else if(pc.connectionState==="disconnected")onlineStatus("回線の再接続を待っています…",true)};
+ onlineRefreshLobby();
+ if(role==="guest"){onlineStatus("ホストの招待コードを貼り付けてください。");return}
+ try{
+  onlineStatus("招待コードを生成中（最大14秒）…");onlineBindChannel(s,pc.createDataChannel("ichiban-battle-v1"));
+  await pc.setLocalDescription(await pc.createOffer());const done=await onlineWaitIce(pc);if(onlineSession!==s||s.dead)return;
+  $("onlineOutput").value=onlineEncode(pc.localDescription);$("onlineCopy").disabled=false;$("onlineAccept").disabled=false;
+  onlineStatus("招待コードを友達に送って、返信コードを貼り付けてください。"+(done?"":" 接続情報の収集がタイムアウトしました。つながらない場合は作り直してください。"));
+ }catch(e){if(onlineSession===s)onlineLost("招待を作成できませんでした："+e.message)}
+}
+async function onlineAcceptCode(){
+ const s=onlineSession;if(!s||s.dead||s.ready)return;
+ let d;try{d=onlineDecode($("onlineInput").value,s.role==="host"?"answer":"offer")}catch(e){onlineStatus(e.message,true);return}
+ $("onlineAccept").disabled=true;
+ try{
+  await s.pc.setRemoteDescription(d);if(onlineSession!==s||s.dead)return;
+  if(s.role==="guest"){
+   onlineStatus("返信コードを生成中（最大14秒）…");await s.pc.setLocalDescription(await s.pc.createAnswer());const done=await onlineWaitIce(s.pc);if(onlineSession!==s||s.dead)return;$("onlineOutput").value=onlineEncode(s.pc.localDescription);$("onlineCopy").disabled=false;
+   if(!s.ready)onlineStatus("返信コードをホストへ送ってください。"+(done?"":" 接続情報の収集がタイムアウトしました。"));
+  }else if(!s.ready){s.connectStarted=performance.now();onlineStatus("相手と接続しています…");}
+  $("onlineInput").disabled=true;
+ }catch(e){if(onlineSession===s){onlineStatus("接続コードを適用できませんでした。解除してやり直してください。",true);$("onlineAccept").disabled=false}}
+}
+async function onlineCopyCode(){
+ const el=$("onlineOutput");if(!el.value)return;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(el.value);onlineStatus("コードをコピーしました。相手に送信してください。");return}}catch{}
+ el.focus();el.select();el.setSelectionRange(0,el.value.length);try{if(document.execCommand("copy")){onlineStatus("コードをコピーしました。相手に送信してください。");return}}catch{}
+ onlineStatus("コードを選択しました。端末のコピー操作で相手に送ってください。");
+}
+function onlineBindChannel(s,dc){
+ s.dc=dc;dc.onopen=()=>{if(onlineSession!==s||s.dead)return;s.ready=true;s.lastSeen=performance.now();$("onlineExchange").hidden=true;onlineStatus("接続完了！ キャラクターを選択してください。");onlineRefreshLobby();onlineSend({type:"hello",choice:onlineCurrentChoice(),stage:$("onlineStage").value});};
+ dc.onmessage=e=>{if(onlineSession!==s||s.dead||typeof e.data!=="string"||e.data.length>90000)return;let m;try{m=JSON.parse(e.data)}catch{return}if(!m||typeof m.type!=="string")return;s.lastSeen=performance.now();onlineReceive(s,m)};
+ dc.onclose=()=>{if(onlineSession===s&&!s.dead)onlineLost("相手との接続が切れました。")};
+ dc.onerror=()=>{if(onlineSession===s&&!s.dead)onlineLost("通信エラーが発生しました。")};
+}
+function onlineSend(m){
+ const s=onlineSession;if(!s||s.dead||s.dc?.readyState!=="open")return false;
+ try{if(m.type==="snapshot"&&s.dc.bufferedAmount>100000)return false;s.dc.send(JSON.stringify(m));return true}catch{return false}
+}
+function onlineLost(message){
+ const s=onlineSession;if(!s||s.dead)return;s.dead=true;s.ready=false;
+ try{s.dc?.close();s.pc?.close()}catch{}
+ if(onlineActive){onlineFinish(null,"disconnect",false);$("overlayDesc").textContent=message+" タイトルに戻って再接続してください。"}
+ else {onlineStatus(message,true);onlineRefreshLobby();$("onlineAccept").disabled=true;$("onlineCopy").disabled=true}
+}
+function onlineReceive(s,m){
+ if(m.type==="leave"){onlineLost("相手が退出しました。");return}
+ if(m.type==="ping")return;
+ if(m.type==="hello"||m.type==="choice"){
+  if(onlineActive||!onlineValidChoice(m.choice))return;s.remoteChoice=m.choice;
+  if(s.role==="guest"&&m.type==="hello"&&Object.hasOwn(onlineStages,m.stage))$("onlineStage").value=m.stage;
+  if(s.role==="host"&&m.type==="hello")onlineSend({type:"stage",stage:$("onlineStage").value});
+  onlineRefreshLobby();return
+ }
+ if(m.type==="stage"){if(s.role==="guest"&&!onlineActive&&Object.hasOwn(onlineStages,m.stage))$("onlineStage").value=m.stage;return}
+ if(m.type==="start"&&s.role==="guest"&&Number.isInteger(m.match)&&m.match>s.match&&onlineValidChoice(m.host)&&onlineValidChoice(m.guest)&&Object.hasOwn(onlineStages,m.stage)){
+  onlineBegin(m);return
+ }
+ if(m.match!==s.match||!onlineActive)return;
+ if(m.type==="input"&&s.role==="host"&&mode==="fight"&&Number.isInteger(m.seq)&&m.seq>s.lastInputSeq){
+  s.lastInputSeq=m.seq;for(const k of onlineActions){s.remoteKeys[k]=m.keys?.[k]===true;if(m.press?.[k]===true)s.remotePress[k]=true}return
+ }
+ if(m.type==="snapshot"&&s.role==="guest"&&mode==="fight"){onlineApplySnapshot(m);return}
+ if(m.type==="finish"&&s.role==="guest"&&mode==="fight"){if(m.state)onlineApplySnapshot(m.state);onlineFinish(["host","guest"].includes(m.winner)?m.winner:null,m.reason==="time"?"time":"ko",false);return}
+ if(m.type==="rematch"&&mode==="result"){s.remoteRematch=true;onlineRematchStatus();if(s.role==="host"&&s.localRematch)onlineStartMatch();return}
+}
+function onlineStartMatch(){
+ const s=onlineSession;if(!s||s.role!=="host"||!s.ready||!onlineValidChoice(s.remoteChoice))return;
+ if(portraitBlocked()){onlineStatus("スマートフォンを横向きにしてから対戦を開始してください。",true);return}
+ if(onlineActive&&!(mode==="result"&&s.localRematch&&s.remoteRematch))return;
+ const m={type:"start",match:s.match+1,host:onlineActive?s.hostChoice:onlineCurrentChoice(),guest:onlineActive?s.guestChoice:s.remoteChoice,stage:onlineActive?s.stage:$("onlineStage").value};
+ if(!onlineSend(m)){onlineLost("試合を開始できませんでした。");return}onlineBegin(m);
+}
+function onlineMakeFighter(key,x,face,side){
+ const d=onlineRoster[key],a=makeFighter(d,x,face,"normal");a.hp=a.max=d.netHp;a.trained=!!d.trained;a.awakened=d.skills.length===3;a.extremeReady=key==="takase-final";a.revived=d.id==="fighter2"&&d.trained;a.netSide=side;a.netKey=key;a.netMoving=false;a.netObserve=0;a.branchVision=0;a.netLastInput={};return a;
+}
+function onlineBegin(m){
+ const s=onlineSession;if(!s||s.dead)return;
+ s.match=m.match;s.hostChoice=m.host;s.guestChoice=m.guest;s.stage=m.stage;s.remoteKeys={};s.remotePress={};s.inputSeq=0;s.lastInputSeq=0;s.events=[];s.eventId=0;s.lastEvent=0;s.lastSnapshot=0;s.localRematch=s.remoteRematch=false;s.lastSeen=performance.now();
+ onlineActive=true;anotherMode=false;earlyBattle=null;chapterOneActive=false;campaign=5;phase=1;s5Restored=false;kRuin=kGone=false;
+ for(const k of Object.keys(keys))input(k,false);pressed={};prepare();clock=120;storyEnabled=false;
+ const h=onlineMakeFighter(m.host,125,1,"host"),g=onlineMakeFighter(m.guest,354,-1,"guest");p=s.role==="host"?h:g;b=s.role==="host"?g:h;
+ selected=Math.max(0,roster.findIndex(r=>r.id===p.id));mode="fight";document.querySelector(".cabinet").dataset.online="1";document.querySelector(".cabinet").classList.add("playing");document.body.classList.add("game-active");
+ setScreens("game");$("difficulty").disabled=true;$("storyPanel").hidden=true;$("clearScene").hidden=true;$("helpPanel").hidden=true;$("settingsPanel").hidden=true;$("pause").textContent="Ⅱ";$("battleState").textContent="オンライン対戦";$("stateDot").style.background="#78e1b8";$("overlayStats").textContent="";overlay(false);onlineChooseUI();requestAnimationFrame(applyLayout);announce("FIGHT!");setLog("オンライン対戦：相手とリアルタイムで対戦中");
+}
+function onlineChooseUI(){
+ if(!p?.def?.skills)return;
+ const r=p.def;$("selectedName").textContent=r.full;$("roleLabel").textContent=r.form||r.role;$("selectName").textContent=r.full;$("selectRole").textContent=r.role;
+ refreshKeyLabels();for(let i=0;i<3;i++){
+  const s=r.skills[i],button=i===2?$("thirdButton"):document.querySelector('.control[data-key="'+(i===0?"l":"u")+'"]');
+  $( "buttonSkill"+(i+1)).textContent=s?s[0]:"能力なし";if(button){button.disabled=!s||typeof s[2]!=="number";button.hidden=i===2&&!s;}
+  $("skill"+(i+1)).textContent=s?s[0]:"能力なし";$("desc"+(i+1)).textContent=s?s[1]:"このキャラクターには設定されていません。";$("cost"+(i+1)).textContent=s?(typeof s[2]==="number"?"SP "+s[2]:s[2]):"—";
+ }
+ $("skill3Info").hidden=!r.skills[2];$("abilityTip").textContent="相手も人間が操作しています。予備動作を見てガードや回避をしましょう。オンライン対戦中は一時停止できません。";
+ $("buttonSkill2Key").textContent=r.skills[1]?.[2]==="自動"?"自動":keyLabel(settings.keys.u);
+}
+function onlineHud(){
+ if(!onlineActive)return;const s=onlineSession;
+ const edition=document.querySelector(".edition");if(edition&&edition.textContent!=="ONLINE / 2 PLAYERS")edition.textContent="ONLINE / 2 PLAYERS";
+ $("stageName").textContent=onlineStages[s?.stage]||"校庭";$("phaseLabel").textContent="ONLINE / 1 VS 1";$("round").textContent="対戦 "+(s?.match||1);
+ const tags=document.querySelectorAll(".fighter-name .tag");if(tags.length>=2){tags[0].textContent="YOU";tags[1].textContent="RIVAL"}
+ $("bossAbilities").textContent="SP "+Math.floor(b.sp);$("bstatus").textContent=b.ghost>0?"透過中":b.extreme>0?"現実改変":b.six>0?"六本腕":b.causal>0?"因果掌握":b.command>0?"絶対命令":b.guard?"GUARD":"";
+ const forecast=$("forecast");forecast.hidden=!(mode==="fight"&&p.read>0);if(!forecast.hidden)forecast.textContent="一手先 / "+p.read.toFixed(1)+"秒\n"+(b.action&&!b.action.done?(b.action.name||moveNames[b.action.type]||"攻撃"):"相手の動きを観測中");
+ if(mode==="fight"&&b.action&&!b.action.done&&b.action.name){$("enemyCue").hidden=false;$("enemyCueName").textContent=b.name+" / "+b.action.name;$("enemyCueHint").textContent="予備動作を確認！";$("enemyCue").style.setProperty("--cue",b.color)}
+}
+function onlineSendInput(k,v,changed){
+ const s=onlineSession;if(!onlineActive||s?.role!=="guest"||mode!=="fight"||!changed||!onlineActions.includes(k))return;
+ onlineInputPacket(v?{[k]:true}:{});
+}
+function onlineInputPacket(press={}){
+ const s=onlineSession;if(!s||s.role!=="guest"||mode!=="fight")return;
+ onlineSend({type:"input",match:s.match,seq:++s.inputSeq,keys:Object.fromEntries(onlineActions.map(k=>[k,!!keys[k]])),press});
+}
+const onlineNumState=["x","y","vy","face","hp","sp","cool","stun","inv","root","weak","buff","six","extreme","ghost","grip","command","causal","netObserve","lastDamage","bloomSlow","borrowUp","borrowDown","ward","read","favor","bound","sink","hit","branchVision"];
+const onlineBoolState=["guard","revived","netMoving","observing"];
+function onlineActorState(a){
+ const v={action:a.action?{...a.action}:null};for(const k of onlineNumState)v[k]=a[k]||0;for(const k of onlineBoolState)v[k]=!!a[k];return v;
+}
+function onlineSnapshot(){
+ const s=onlineSession;return {type:"snapshot",match:s.match,host:onlineActorState(p),guest:onlineActorState(b),clock,zones:zones.map(z=>({...z})),events:s.events.slice(-16)};
+}
+function onlineApplyActor(a,v){
+ if(!v||typeof v!=="object")return;
+ for(const k of onlineNumState)if(typeof v[k]==="number"&&Number.isFinite(v[k]))a[k]=clamp(v[k],-1000,1000);
+ a.x=clamp(a.x,24,W-24);a.y=clamp(a.y,0,180);a.hp=clamp(a.hp,0,a.max);a.sp=clamp(a.sp,0,100);a.face=a.face<0?-1:1;
+ for(const k of onlineBoolState)if(typeof v[k]==="boolean")a[k]=v[k];
+ if(v.action===null)a.action=null;else if(v.action&&typeof v.action.type==="string"&&typeof v.action.t==="number"&&typeof v.action.wind==="number"&&v.action.wind>0){
+  const x=v.action;a.action={type:x.type.slice(0,20),name:typeof x.name==="string"?x.name.slice(0,40):"",t:clamp(x.t,0,5),wind:clamp(x.wind,.03,3),total:clamp(x.total,.03,5),done:!!x.done,target:clamp(Number(x.target)||0,0,W),radius:clamp(Number(x.radius)||0,0,W),destination:clamp(Number(x.destination)||0,0,W)};
+ }
+}
+function onlineApplySnapshot(m){
+ const s=onlineSession;if(!s||s.role!=="guest")return;
+ onlineApplyActor(p,m.guest);onlineApplyActor(b,m.host);if(Number.isFinite(m.clock))clock=clamp(m.clock,0,120);
+ if(Array.isArray(m.zones))zones=m.zones.slice(0,30).filter(z=>z&&["mud","bloom","cracked","support"].includes(z.kind)&&[z.x,z.radius,z.ttl,z.max].every(Number.isFinite)).map(z=>({kind:z.kind,x:clamp(z.x,0,W),radius:clamp(z.radius,1,W),ttl:clamp(z.ttl,0,10),max:clamp(z.max,.01,10),owner:z.owner}));
+ if(Array.isArray(m.events))for(const ev of m.events.slice(-16)){if(ev&&Number.isInteger(ev.id)&&ev.id>s.lastEvent){s.lastEvent=ev.id;onlineRenderEvent(ev)}}
+}
+function onlineEmit(data){
+ const s=onlineSession;if(!s)return;const ev={...data,id:++s.eventId};s.events.push(ev);if(s.events.length>24)s.events.shift();onlineRenderEvent(ev)
+}
+function onlineRenderEvent(ev){
+ const a=ev.side===p.netSide?p:b,t=a===p?b:p;
+ if(ev.kind==="skill"&&typeof ev.name==="string"&&["sleep","favor","dog","revive","read","borrow","sink","steal","six","bloom","ghost","cosmic","extreme","collapse","teleport","bind","command","causality","observe","result","pressure","crush","branch","memory","distort","nullify"].includes(ev.effect)){skillVisual(a,ev.effect,t,null);announce(a.name+"『"+ev.name.slice(0,30)+"』");setLog(a.name+"『"+ev.name.slice(0,30)+"』");ring(a.x,FLOOR-a.y-42,a.color,36);}
+ if(ev.kind==="hit"&&Number.isFinite(ev.x)&&Number.isFinite(ev.y)){const x=clamp(ev.x,0,W),y=clamp(ev.y,0,H);if(ev.block){ring(x,y,"#b7edff",22);floatText(x,y-35,"GUARD","#b7edff")}else{particles(x,y,"#ffe5ad",ev.heavy?19:10);floatText(x,y-35,"-"+Math.max(0,Math.round(ev.damage)||0),"#fff0cb");shake=Math.max(shake,ev.heavy?4:2)}}
+ if(ev.kind==="text"&&typeof ev.text==="string")floatText(a.x,FLOOR-a.y-100,ev.text.slice(0,25),a.color);
+}
+function onlineSkillFx(a,effect,label){onlineEmit({kind:"skill",side:a.netSide,effect,name:label})}
+function onlineText(a,text){onlineEmit({kind:"text",side:a.netSide,text})}
+function onlineAvoid(a,t){
+ if(t.ghost>0||t.inv>0||t.extreme>0){onlineText(t,t.ghost>0?"透過":t.extreme>0?"現実改変":"回避");return true}
+ if(t.ward>0){t.ward=0;t.action=null;t.cool=.1;onlineSkillFx(t,"nullify","寝落ち・現象消失");return true}
+ if(t.favor>0){t.favor=0;a.stun=Math.max(a.stun,.65);a.root=Math.max(a.root,.65);a.action=null;a.cool=Math.max(a.cool,.8);addZone("mud",a.x,27,2.2,{owner:t.netSide});onlineSkillFx(t,"favor","一番好き");return true}
+ if(t.causal>0&&a.extreme<=0){onlineText(t,"結果無効");return true}return false;
+}
+function onlineHit(a,t,damage,reach=48,opts={}){
+ if(mode!=="fight"||a.ghost>0||a.hp<=0||t.hp<=0)return false;
+ if(!opts.remote&&(Math.abs(a.x-t.x)>reach||Math.abs(a.y-t.y)>34))return false;
+ if(onlineAvoid(a,t))return false;
+ if(a.extreme>0)damage*=1.5;if(a.six>0)damage*=1.35;if(a.id==="fighter2"){damage*=1+Math.pow(1-a.hp/a.max,1.25)*.75;if(a.buff>0)damage*=1.22}if(a.weak>0)damage*=.65;if(a.borrowUp>0)damage*=1.3;if(a.borrowDown>0)damage*=.7;
+ if(t.netObserve>0&&a.extreme<=0){const kind=opts.special?"ability":opts.heavy?"heavy":"jab",n=t.observed[kind]||0;damage*=Math.max(.60,1-n*.12);t.observed[kind]=n+1}
+ const block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.16:.28):(t.trained&&t.six>0?.68:1))));
+ t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,block?.09:opts.stun??(opts.heavy?.25:.16));if(!block&&t.action&&!t.action.done)t.action=null;
+ t.x=clamp(t.x+(t.x>=a.x?1:-1)*(block?3:opts.heavy?12:7),24,W-24);a.sp=Math.min(100,a.sp+(block?1:4));
+ if(!block&&a.trained&&a.six>0&&opts.heavy)t.root=Math.max(t.root,.45);
+ onlineEmit({kind:"hit",side:a.netSide,x:t.x,y:FLOOR-t.y-55,damage,block,heavy:!!opts.heavy});
+ if(t.hp<=0&&t.id==="fighter2"&&!t.revived){t.revived=true;t.hp=Math.round(t.max*.42);t.inv=1.1;t.stun=t.root=t.bound=t.command=t.sink=0;t.buff=5;t.sp=85;t.action=null;onlineSkillFx(t,"revive","もう一度");return true}
+ if(t.hp<=0)onlineFinish(a.netSide,"ko",true);
+ return true;
+}
+const onlineWinds={sleep:.10,favor:.18,dog:.18,read:.18,borrow:.25,sink:.30,steal:.24,six:.30,bloom:.40,ghost:.12,cosmic:.16,extreme:.26,collapse:.78,teleport:.60,bind:.45,command:.75,causality:.50,observe:.50,result:.65,pressure:.65,crush:.85,branch:.83,memory:.65,distort:.70};
+function onlineStartAbility(a,t,i){
+ const skill=a.def.skills[i];if(!skill||typeof skill[2]!=="number")return;
+ let [name,,cost,effect]=skill;
+ if(effect==="causality"&&a.causal>0){name="因果掌握・結果変更";effect="result";cost=18}
+ if(effect==="sleep"&&a.ward>0){a.ward=0;a.cool=.15;return}
+ if(effect==="ghost"&&a.ghost>0){a.ghost=0;a.cool=.12;return}
+ if(a.ghost>0||a.ward>0||a.cool>0||a.action||a.command>0||a.bound>0||a.stun>0||a.sp<cost||a.guard)return;
+ if((effect==="sink"||effect==="bloom"||effect==="collapse")&&a.y>0)return;
+ if((effect==="six"&&a.six>0)||(effect==="bloom"&&zones.some(z=>z.kind==="bloom"&&z.owner===a.netSide))||(effect==="borrow"&&a.borrowUp>0)||(effect==="favor"&&a.favor>0)||(effect==="extreme"&&a.extreme>0)||(effect==="causality"&&a.causal>0)||(effect==="observe"&&a.netObserve>0))return;
+ a.sp-=cost;let wind=(onlineWinds[effect]||.3)+(t.read>0?.18:0);a.action={type:effect,name,which:i,wind,total:wind+.35,t:0,done:false,target:t.x,radius:effect==="collapse"?108:57,destination:clamp(t.x-t.face*32,24,W-24)};if(effect==="collapse")a.action.target=a.x;a.cool=wind+.45;a.guard=false;
+}
+function onlineMelee(a,t,type){
+ if(a.cool>0||a.action||a.stun>0||a.ghost>0||a.ward>0||a.command>0||a.bound>0||a.guard)return;
+ const heavy=type==="heavy",mult=a.six>0?.72:1,wind=(heavy?.24:.13)*mult+(t.read>0?.15:0);a.action={type,name:heavy?"強攻撃":"弱攻撃",wind,total:wind+(heavy?.31:.20)*mult,t:0,done:false};a.cool=a.action.total+.07;
+}
+function onlineBloomAt(a,t){return zones.some(z=>z.kind==="bloom"&&z.owner===a.netSide&&z.ttl>0&&Math.abs(z.x-t.x)<=z.radius)}
+function onlineResolve(a,t,act){
+ if(a.ghost>0)return;
+ if(act.type==="jab"||act.type==="heavy"){onlineHit(a,t,act.type==="heavy"?15:8,act.type==="heavy"?58:47,{heavy:act.type==="heavy"});return}
+ const e=act.type;onlineSkillFx(a,e,act.name);
+ if(e==="sleep"){a.ward=4;a.action=null;a.cool=.12;return}
+ if(e==="favor"){a.favor=6;return}if(e==="dog"){a.buff=7;return}if(e==="read"){a.read=5;return}
+ if(e==="borrow"){a.borrowUp=8;t.borrowDown=8;onlineText(a,"ATK +30%");onlineText(t,"ATK -30%");return}
+ if(e==="six"){a.six=8;return}if(e==="ghost"){a.ghost=2.5;a.action=null;a.cool=.15;return}
+ if(e==="cosmic"){a.hp=Math.min(a.max,a.hp+a.lastDamage);a.lastDamage=0;a.stun=a.root=a.bound=a.command=a.weak=a.sink=a.borrowDown=0;return}
+ if(e==="extreme"){a.extreme=2.6;a.command=a.bound=a.root=a.stun=a.sink=a.weak=0;t.causal=0;return}
+ if(e==="bloom"){addZone("bloom",act.target,78,8,{owner:a.netSide});return}
+ if(e==="sink"){
+  if(a.trained&&onlineBloomAt(a,t)&&t.y<6&&onlineHit(a,t,13,480,{remote:true,special:true,stun:.3})){t.root=Math.max(t.root,1.2);t.sink=1}
+  if(mode==="fight")addZone("mud",act.target,39,5.3,{owner:a.netSide});return;
+ }
+ if(e==="steal"){const combo=a.trained&&onlineBloomAt(a,t);if(combo){addZone("mud",t.x,50,5,{owner:a.netSide});if(!onlineAvoid(a,t))t.weak=4;}else if(onlineHit(a,t,12,47,{special:true,heavy:true,unblockable:true}))t.weak=7;return}
+ if(e==="causality"){a.causal=2.1;return}if(e==="observe"){a.netObserve=6;a.observed={};return}
+ const range={branch:57,command:50,pressure:46,crush:68,memory:43,distort:45,result:43,collapse:108}[e];
+ if(e==="bind"){if(onlineHit(a,t,5,46,{special:true})&&!t.guard)t.bound=1.15;return}
+ if(e==="teleport"){a.x=act.destination;a.root=a.sink=0;onlineHit(a,t,12,47,{special:true,heavy:true});return}
+ if(e==="collapse")addZone("cracked",act.target,108,3.8,{owner:a.netSide});
+ if(!range||Math.abs(t.x-act.target)>range||t.y>=(e==="collapse"?18:30))return;
+ if(e==="branch"){if(!t.guard&&!onlineAvoid(a,t)){t.stun=Math.max(t.stun,1.30);t.branchVision=1.30;t.action=null;onlineText(t,"硬直")}return}
+ if(e==="command"){if(onlineHit(a,t,6,480,{remote:true,special:true})&&!t.guard)t.command=1.1;return}
+ const damage={pressure:10,crush:17,memory:9,distort:16,result:16,collapse:18}[e];
+ if(onlineHit(a,t,damage,480,{remote:true,special:true,heavy:["crush","distort","result","collapse"].includes(e),stun:e==="memory"?.75:.25,unblockable:e==="collapse"})&&!t.guard&&["pressure","crush"].includes(e))t.root=.55;
+}
+function onlineUpdateAction(a,t,dt){
+ const act=a.action;if(!act)return;act.t+=dt;if(!act.done&&act.t>=act.wind){act.done=true;onlineResolve(a,t,act)}if(a.action===act&&act.t>=act.total)a.action=null;
+}
+function onlineControl(a,t,k,press,dt){
+ if(a.hp<=0)return;a.face=a.action?a.face:t.x>=a.x?1:-1;a.netMoving=false;
+ a.guard=!!k.s&&!a.action&&a.stun<=0&&a.bound<=0&&a.command<=0&&a.ghost<=0&&a.ward<=0&&a.y===0;
+ if(a.ward>0){if(press.l)onlineStartAbility(a,t,0);return}
+ if(a.ghost>0&&press.i&&a.def.skills[2]?.[3]==="ghost"){onlineStartAbility(a,t,2);return}
+ if(a.command>0||a.bound>0||a.stun>0||a.guard)return;
+ if(!a.action&&a.root<=0){
+  const move=(k.d?1:0)-(k.a?1:0);a.x+=move*a.speed*dt*(1-a.sink*.87)*(a.bloomSlow>0?.55:1)*(a.ghost>0?1.12:1);a.netMoving=!!move;
+  if((press.w||k.w)&&a.y<=0){a.y=1;a.vy=166;a.sink=0}
+ }
+ if(press.l)onlineStartAbility(a,t,0);else if(press.u)onlineStartAbility(a,t,1);else if(press.i)onlineStartAbility(a,t,2);else if(k.k||press.k)onlineMelee(a,t,"heavy");else if(k.j||press.j)onlineMelee(a,t,"jab");
+}
+function onlineStep(dt){
+ const s=onlineSession;if(!s||s.role!=="host"||mode!=="fight")return;
+ clock=Math.max(0,clock-dt);time+=dt;
+ if(clock<=0){const r1=p.hp/p.max,r2=b.hp/b.max;onlineFinish(r1===r2?null:r1>r2?"host":"guest","time",true);return}
+ for(const a of [p,b]){
+  timers(a,dt);a.netObserve=Math.max(0,a.netObserve-dt);a.observing=a.netObserve>0;a.branchVision=Math.max(0,a.branchVision-dt);a.sp=Math.min(100,a.sp+dt*10);
+  const mud=a.y<5&&zones.some(z=>z.ttl>0&&z.kind==="mud"&&Math.abs(a.x-z.x)<=z.radius);a.sink=a.ghost>0?0:clamp(a.sink+(mud?dt*1.6:-dt*3.2),0,1);
+  if(a.y<18&&zones.some(z=>z.ttl>0&&z.kind==="bloom"&&z.owner!==a.netSide&&Math.abs(a.x-z.x)<=z.radius)){a.bloomSlow=.25;a.weak=Math.max(a.weak,.25)}
+ }
+ for(const z of zones)z.ttl-=dt;zones=zones.filter(z=>z.ttl>0);
+ onlineControl(p,b,keys,pressed,dt);onlineControl(b,p,s.remoteKeys,s.remotePress,dt);s.remotePress={};
+ if(p.ghost<=0&&b.ghost<=0&&p.y<18&&b.y<18&&Math.abs(p.x-b.x)<24){const dir=p.x<=b.x?-1:1,gap=(24-Math.abs(p.x-b.x))*.5;p.x+=dir*gap;b.x-=dir*gap}
+ p.x=clamp(p.x,24,W-24);b.x=clamp(b.x,24,W-24);
+ // Alternate resolution order on each frame to avoid always favoring the host.
+ s.tick=(s.tick||0)+1;if(s.tick%2){onlineUpdateAction(p,b,dt);if(mode==="fight")onlineUpdateAction(b,p,dt)}else{onlineUpdateAction(b,p,dt);if(mode==="fight")onlineUpdateAction(p,b,dt)}
+}
+function onlineFrame(dt){
+ const s=onlineSession;if(!s||s.dead)return;const now=performance.now();if(!s.ready){if(s.connectStarted&&now-s.connectStarted>30000)onlineLost("接続がタイムアウトしました。コードを作り直すか、TURN設定をご利用ください。");return;}
+ if(now-s.lastSeen>16000){onlineLost("通信がタイムアウトしました。");return}
+ if(now-s.lastHeartbeat>1000){s.lastHeartbeat=now;onlineSend({type:"ping"});if(onlineActive&&s.role==="guest"&&mode==="fight")onlineInputPacket()}
+ if(!onlineActive||mode!=="fight")return;
+ if(s.role==="host"){onlineStep(dt);if(mode==="fight"&&now-s.lastSnapshot>=33){s.lastSnapshot=now;onlineSend(onlineSnapshot())}}
+}
+function onlineFinish(winner,reason,transmit){
+ const s=onlineSession;if(!s||!onlineActive)return;
+ if(transmit)onlineSend({type:"finish",match:s.match,winner,reason,state:onlineSnapshot()});
+ for(const k of Object.keys(keys))input(k,false);pressed={};mode="result";p.action=b.action=null;p.guard=b.guard=false;
+ result=reason==="disconnect"?"disconnect":winner===null?"draw":winner===s.role?"win":"lose";
+ const title=result==="disconnect"?"通信切断":result==="draw"?"DRAW":result==="win"?"YOU WIN":"YOU LOSE";
+ const desc=reason==="disconnect"?"相手との接続が切れました。":reason==="time"?"時間切れ。残りHPの割合で判定しました。":"オンライン対戦終了。";
+ cancelAbilityCut();$("battleState").textContent=title;$("overlayStats").textContent=p.name+" "+Math.ceil(p.hp)+" / "+p.max+"　｜　"+b.name+" "+Math.ceil(b.hp)+" / "+b.max;overlay(true,title,desc,result==="disconnect"?"タイトルへ":"再戦を希望",true);$("return").hidden=true;s.localRematch=s.remoteRematch=false;
+}
+function onlineRematchStatus(){const s=onlineSession;if(!s)return;$("overlayDesc").textContent=s.localRematch?(s.remoteRematch?"再戦を開始します…":"相手が再戦を希望するのを待っています。"):(s.remoteRematch?"相手が再戦を希望しています。":"もう一度対戦しますか？")}
+function onlineRequestRematch(){
+ const s=onlineSession;if(!s||s.dead||result==="disconnect"){mainMenu();return}if(mode!=="result"||s.localRematch)return;s.localRematch=true;onlineSend({type:"rematch",match:s.match});onlineRematchStatus();if(s.role==="host"&&s.remoteRematch)onlineStartMatch();
+}
+
+
+onlineInit();loadCampaignProgress();loadAnother();if(DEBUG_ALL){season1Clear=season2Clear=season3Clear=season4Clear=season5Clear=true;}readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
 initSettings();drawCards();if(DEBUG_ALL){anotherStages.forEach((st,i)=>{const o=document.createElement("option");o.value=i;o.textContent="第"+st.chapter+"章 / "+st.title;$("ifDebugSection").append(o)})}chooseUI();drawMenuArt();mainMenu();requestAnimationFrame(frame);
 
 
