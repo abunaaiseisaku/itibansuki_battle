@@ -956,6 +956,109 @@ function disk3(c,v,x,z,r,col,alpha=.26){
  c.save();c.beginPath();for(let i=0;i<=40;i++){let a=i*Math.PI/20,q=v.proj(x+Math.cos(a)*r,z+Math.sin(a)*r);c.lineTo(q.x,q.y)}
  c.closePath();c.fillStyle=col;c.globalAlpha=alpha;c.fill();c.globalAlpha=.7;c.strokeStyle=col;c.lineWidth=1;c.stroke();c.restore()
 }
+// The two assistants flank the opponent. Only the host simulates their attacks.
+function splitUemura(a){
+ a.wings=[-1,1].map(side=>{
+  const c={id:"fighter2",wing:true,side,y:0,yaw:a.yaw,face:a.face,pose:"idle",cd:side<0?.65:1.45,wind:0,swing:0,rest:0};
+  put3(c,a.x-side*52*Math.sin(a.yaw),a.z+side*52*Math.cos(a.yaw));
+  avoidPillars(c);return c
+ })
+}
+function wingsOf(a){
+ return a?.wings&&a.hp>0&&(onlineActive?a.def.ifForm==="triple":a===p&&anotherMode&&selected===1&&anotherStage===6&&ifFinalForm===1)?a.wings:[]
+}
+function visibleWings(){
+ if(!["fight","paused"].includes(mode))return [];
+ return [...wingsOf(p),...wingsOf(b)]
+}
+function wingTeam(a){return p.wings?.includes(a)?p:b}
+function drawWing(v,c){
+ const ally=wingTeam(c)===p,col=ally?"#67edff":"#ff7872",q=v.proj(c.x,c.z,81);
+ if(q.d<65||q.x<-95||q.x>575)return;
+ ctx.save();disk3(ctx,v,c.x,c.z,12,col,.15);
+ const enemy=v.proj(b.x,b.z);
+ if(q.d<enemy.d&&Math.abs(q.x-enemy.x)<37)ctx.globalAlpha=.48;
+ person3(ctx,v,c,c.pose,true,lastTime*.001+c.side*.57);
+ ctx.restore();
+ if(q.y>26&&q.y<247)poly(ctx,[[q.x-4,q.y-4],[q.x+4,q.y-4],[q.x,q.y+1]],col)
+}
+function stepWings(a,t,dt){
+ const crew=wingsOf(a);
+ for(const c of crew){
+  if(mode!=="fight"||!a.wings||t.hp<=0)return;
+  const gap=distance3(c,t),aim=direction3(c,t);
+  c.yaw=aim;c.face=c.x<t.x?1:-1;c.netMoving=false;
+  c.cd-=dt;c.rest-=dt;c.swing-=dt;
+  if(t.extreme>0||a.command>0||a.recall>0&&!a.emotion){
+   c.wind=c.swing=0;c.pose="hurt";c.cd=Math.max(c.cd,.42);continue
+  }
+  const swing=t.action;
+  if(swing&&!swing.done&&swing!==c.evaded&&swing.wind-swing.t<.15&&gap<62&&["jab","heavy","crush","collapse","fourteen","triple"].includes(swing.type)){
+   c.evaded=swing;c.wind=0;c.rest=.51;c.cd=Math.max(.58,c.cd);c.swing=0
+  }
+  if(c.wind>0){
+   c.wind-=dt;c.pose="prep-jab";
+   if(c.wind<=0){
+    c.swing=.24;c.pose="jab";c.cd=c.side<0?1.63:1.79;
+    if(gap<=51&&t.y<31){
+     const connect=onlineActive?onlineHit:hit;
+     connect(a,t,onlineActive?3:4,51,{remote:true,assist:c,stun:.055,color:"#ffe3ad"});
+    }
+   }
+   continue
+  }
+  if(c.swing>0){c.pose="jab";continue}
+  const bearing=direction3(t,a)+c.side*(1.47+.2*Math.sin(time*1.8+c.side));
+  const range=c.rest>0?72:c.cd>.58?53:33;
+  const target={};put3(target,t.x+Math.cos(bearing)*range,t.z+Math.sin(bearing)*range);
+  const dist=distance3(c,target);
+  if(c.rest<=0&&gap<42&&c.cd<=0&&t.y<25&&t.ghost<=0){
+   c.wind=.23;c.pose="prep-jab";continue
+  }
+  if(dist>5){
+   c.netMoving=true;
+   const r=direction3(c,target),stride=Math.min(dist,dt*(gap>200?182:gap>78?137:96));
+   move3(c,r,stride);
+   for(const other of [a,t,...crew]){
+    if(other===c)continue;
+    let sep=distance3(c,other);
+    if(sep<25)move3(c,direction3(other,c),25-sep)
+   }
+   for(const pillar of pillars){
+    if(distance3(pillar,c)<20&&!fallAt(pillar))move3(c,direction3(pillar,c)+c.side*1.32,stride)
+   }
+   avoidPillars(c);
+   if(gap>72)c.yaw=r;
+  }
+  c.pose=c.rest>0?"guard":!c.netMoving?"idle":gap>78?"run":"walk"
+ }
+}
+function setFourteen(a){
+ if(a.def.ifForm!=="triple")return;
+ a.wings=null;
+ a.def={...a.def,ifForm:"fourteen",form:"IF・十四本腕",skills:[...a.def.skills.slice(0,2),onlineThird.fourteen]};
+ if(a.action?.type==="triple"&&!a.action.done)a.action=null;
+ if(a===p)onlineChooseUI();
+ ring(a.x,FLOOR-a.y-46,"#ffbc60",68);particles(a.x,FLOOR-a.y-52,"#ffebbd",28);
+ announce((a===p?"自分":"相手")+"　十四本腕 覚醒！");
+ sound(530,.25,"triangle",.05)
+}
+function tickTeam(a,t,dt){
+ if(a.def.ifForm!=="triple"||mode!=="fight")return;
+ if(t.extreme<=0&&(a.hp/a.max<=.28||t.hp/t.max<=.55)){setFourteen(a);return}
+ stepWings(a,t,dt)
+}
+function readWings(a,v){
+ if(a.def.ifForm!=="triple")return;
+ if(v.fused===true){setFourteen(a);return}
+ if(!Array.isArray(v.wings)||v.wings.length!==2)return;
+ a.wings.forEach((c,i)=>{
+  const data=v.wings[i];
+  if(!data||![data.x,data.z,data.yaw].every(Number.isFinite))return;
+  c.x=clamp(data.x,west+24,east-24);c.z=clamp(data.z,-516,516);c.yaw=wrap3(data.yaw);
+  c.pose=["run","walk","idle","jab","guard","hurt","prep-jab"].includes(data.pose)?data.pose:"idle"
+ })
+}
 function person3(c,v,a,pose,six,t){
  const q=v.proj(a.x,a.z,a.y-(a.sink||0)*10);
  if(q.d<65||q.x<-90||q.x>570)return;
@@ -968,9 +1071,6 @@ function person3(c,v,a,pose,six,t){
  if(a===p&&v.proj(b.x,b.z).d>q.d&&Math.abs(v.proj(b.x,b.z).x-q.x)<32)c.globalAlpha*=.65;
  if(a.netIndent>0&&pose!=="ko"){c.translate(q.x,q.y);c.scale(1,.6);c.translate(-q.x,-q.y)}
  const scale=.69*q.k;
- if(a.def?.ifForm==="triple"||a===p&&anotherMode&&anotherStage===6&&selected===1&&ifFinalForm===1){
-  for(let s of [-1,1])stage3D(c,id,q.x+s*30*q.k,q.y,1,pose,t,scale*.84,true,true)
- }
  if(!stage3D(c,id,q.x,q.y,1,pose,t,scale,six,true))drawFighter(c,id,q.x,q.y,a.face,pose,t,scale,six);
  c.restore();yaw3=null;rigTilt=0
 }
@@ -985,6 +1085,7 @@ function radar3(v){
  for(let o of pillars){let [u,w]=mp(o);rect(ctx,u-1,w-1,2,2,fallAt(o)?"#ffce62":"#b2bfd27a")}
  poly(ctx,[[x,y],...[v.yaw-.72,v.yaw+.72].map(a=>[x+Math.cos(a)*70,y+Math.sin(a)*70])],"#56efff38");
  ctx.restore();
+ for(let c of visibleWings()){let [u,l]=mp(c);ellipse(ctx,u,l,1.8,1.8,wingTeam(c)===p?"#62ddeb":"#ff7872")}
  for(let a of [p,b]){let [u,l]=mp(a);ellipse(ctx,u,l,3,3,a===p?"#6ceefe":"#ff8676")}
  const q=v.proj(b.x,b.z);
  if(q.x<14||q.x>466||q.d<65){
@@ -1027,8 +1128,9 @@ function render3(dt,cut){
   }
   else disk3(ctx,v,a.x,a.z,15,"#171432",.34)
  }
- for(let a of [p,b,...pillars].sort((A,B)=>v.proj(B.x,B.z).d-v.proj(A.x,A.z).d)){
+ for(let a of [p,b,...visibleWings(),...pillars].sort((A,B)=>v.proj(B.x,B.z).d-v.proj(A.x,A.z).d)){
   if(a.prop){drawPillar(v,a);continue}
+  if(a.wing){drawWing(v,a);continue}
   let q=v.proj(a.x,a.z,a.y),pose=getPose(a),six=((a===p&&anotherMode&&anotherStage===6&&selected===1&&ifFinalForm===2)||a.def.ifForm==="fourteen")?14:a.six>0;
   if(a.recall>0&&!a.emotion&&a.stun>0)pose="hurt";if(a.netMoving&&pose==="idle")pose="walk";if(!a.netMoving&&pose==="walk")pose="idle";
   if(a.running&&pose==="walk")pose="run";
@@ -1574,9 +1676,9 @@ function hit(a,t,damage,reach=44,opts={}){if(mode!=="fight"||t.hp<=0||a.ghost>0)
  if(a.extreme>0)damage*=1.5;if(a.six>0)damage*=1.35;if(anotherMode&&anotherStage===6&&a===p&&selected===1)damage*=ifFinalForm===2?1.35:1.23;if(a.id==="fighter2"){damage*=1+Math.pow(1-a.hp/a.max,1.25)*1.05;if(a.buff>0)damage*=1.18+(1-a.hp/a.max)*.42}if(a.weak>0)damage*=.60;if(a.borrowUp>0)damage*=1.3;if(a.borrowDown>0)damage*=.7;
  let armor=t===b&&t.action&&!t.action.done&&!opts.special&&((t.def.kind==="anaza"&&t.action.type==="branch")||(t.def.kind==="k"&&["command","causality","observe","result"].includes(t.action.type))||(phase>=2&&["collapse","teleport","bind"].includes(t.action.type)&&t.sink<.4&&t.weak<=0&&t.root<=0));
  if(armor){damage*=.8;floatText(t.x,FLOOR-t.y-103,"POWER","#f3b5ce")}
- let block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.12:.26):(t.trained&&t.six>0?.65:1))));if(anotherMode&&anotherStage===6&&selected===0&&a===p&&t===b&&damage>=t.hp){startHighseBadEnd();return true;}t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,armor?.08:block?.11:opts.stun??.32);if(!armor&&!block&&t.action&&t.action.t<t.action.wind)t.action=null;move3(t,direction3(a,t),armor?0:block?3:opts.heavy?12:6);shake=Math.max(shake,block?1:opts.heavy?5:2.5);if(!block){particles(t.x,FLOOR-t.y-61,opts.color||"#ffe5ad",opts.heavy?24:13);floatText(t.x,FLOOR-t.y-95,"-"+damage,opts.color||"#fff0cb")}else{ring(t.x,FLOOR-t.y-55,"#84d9f6",26);floatText(t.x,FLOOR-t.y-90,"GUARD","#b7edff")}sound(block?110:opts.heavy?76:174,block?.08:.13,"square",.045);
+ let block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.12:.26):(t.trained&&t.six>0?.65:1))));if(anotherMode&&anotherStage===6&&selected===0&&a===p&&t===b&&damage>=t.hp){startHighseBadEnd();return true;}t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,armor?.08:block?.11:opts.stun??.32);if(!opts.assist&&!armor&&!block&&t.action&&t.action.t<t.action.wind)t.action=null;move3(t,direction3(opts.assist||a,t),opts.assist?1:armor?0:block?3:opts.heavy?12:6);shake=Math.max(shake,block?1:opts.heavy?5:2.5);if(!block){particles(t.x,FLOOR-t.y-61,opts.color||"#ffe5ad",opts.heavy?24:13);floatText(t.x,FLOOR-t.y-95,"-"+damage,opts.color||"#fff0cb")}else{ring(t.x,FLOOR-t.y-55,"#84d9f6",26);floatText(t.x,FLOOR-t.y-90,"GUARD","#b7edff")}sound(block?110:opts.heavy?76:174,block?.08:.13,"square",.045);
  if(a===p&&!block&&a.trained&&a.six>0&&opts.heavy&&t.hp>0){t.root=Math.max(t.root,.72);t.stun=Math.max(t.stun,.5);if(!armor)t.action=null;floatText(t.x,FLOOR-t.y-110,"拘束","#ffdb95")}
- if(a===p&&!block){combo=time-lastHit<1.3?combo+1:1;lastHit=time;p.sp=clamp(p.sp+4,0,100)}
+ if(a===p&&!block&&!opts.assist){combo=time-lastHit<1.3?combo+1:1;lastHit=time;p.sp=clamp(p.sp+4,0,100)}
  if(t===p&&t.hp<=0&&p.id==="fighter2"&&!p.revived&&campaign<4){p.revived=true;p.hp=Math.round(p.max*.43);p.inv=1.2;p.stun=0;p.command=0;p.root=0;p.bound=0;p.sink=0;p.buff=8;p.sp=100;p.action=null;ring(p.x,FLOOR-48,"#ffe0a5",85);particles(p.x,FLOOR-48,"#fff5b4",42);skillVisual(p,"revive",b,"もう一度");setLog("上村『もう一度』：一度だけ、立ち上がる！");flash=.35;sound(740,.4,"triangle",.05)}
  if(t.hp<=0)end(t===b);
  return true
@@ -1820,6 +1922,7 @@ function step(dt){aim3(p,b,keys,dt,false);aim3(b,p,null,dt,true);
  avoidPillars(p);avoidPillars(b);confine3(p);confine3(b);separate3();
  p.x=clamp(p.x,west+24,east-24);b.x=clamp(b.x,west+24,east-24);
  updateAction(p,b,dt);if(mode==="fight")updateAction(b,p,dt);if(combo&&time-lastHit>1.3)combo=0;
+ if(mode==="fight"&&anotherMode&&anotherStage===6&&selected===1&&ifFinalForm===1)stepWings(p,b,dt);
  if(p.read>0&&!b.action&&!b.plan)predictBoss();
 }
 
@@ -1886,9 +1989,6 @@ function render(dt){
  for(let a of (line?.chapterTwo?[]:chapterOneActive?[p]:campaign===4&&phase===5?[]:campaign===5&&phase===6?[]:awakeningCut?[]:(campaign===2&&phase===5||campaign===3&&kGone)?[p]:[p,b])){let y=FLOOR-a.y+Math.round(a.sink*13);ellipse(ctx,a.x,FLOOR+1,22,4,rgba("#27303b",.45-a.y*.002));if(a.root>0){ellipse(ctx,a.x,FLOOR-1,22,6,a===b?"#68617d":"#b074b4");ellipse(ctx,a.x,FLOOR-2,15,3,"#483c59")}if(a.ward>0||a.inv>0||a.buff>0||a.favor>0||a.read>0||a.borrowUp>0){let color=a.buff>0?"#ffc670":a.color;for(let i=0;i<10;i++){let ang=i*Math.PI/5+lastTime*.003;rect(ctx,a.x+Math.cos(ang)*29,y-47+Math.sin(ang)*49,2,3,color)}}if(a===b&&a.action&&!a.action.done&&a.action.type==="collapse"){let target=a.action.target,r=a.action.radius||108;ellipse(ctx,target,FLOOR,r,8,rgba("#fa637d",.27));rect(ctx,target-r,FLOOR-8,r*2,1,"#f37381");rect(ctx,target-r,FLOOR+7,r*2,1,"#f37381");for(let i=0;i<14;i++)rect(ctx,target-r+i*(r*2/14),FLOOR-4,5,2,"#ffbeb3")}
  if((a===b||onlineActive)&&a.action&&!a.action.done)drawEnemyTelegraph(a,y);if(a.causal>0)dotRing(a.x,y-53,31,57,"#d5b3ff",44,lastTime*.001);if(a.command>0){for(let i=0;i<3;i++)dotRing(a.x,y-30-i*22,24,7,"#e5baff",22)}
  if(a.extreme>0){dotRing(a.x,y-53,42,57,"#fff0ae",48,lastTime*.0015);dotRing(a.x,y-51,50,64,"#8af1dc",48,-lastTime*.0015)}if(a.ghost>0)ctx.globalAlpha=.36;if(a.hit>0&&Math.floor(a.hit*35)%2===0)ctx.globalAlpha=.65;if(onlineActive&&a.netIndent>0){ctx.save();ctx.translate(a.x,y);ctx.scale(.78,.66);ctx.translate(-a.x,-y)}
- if((anotherMode&&anotherStage===6&&a===p&&selected===1&&ifFinalForm===1)||(onlineActive&&a.def.ifForm==="triple")){
-  for(const offset of [-35,35]){ctx.save();ctx.globalAlpha=.86;drawFighter(ctx,"fighter2",clamp(a.x+offset,west+24,east-24),y,a.face,getPose(a),lastTime*.001,.83,true);ctx.restore();}
- }
  storyActor(ctx,a.def.sprite||a.id,a.x,y,a.face,getPose(a),a===b&&a.action&&!a.action.done?0:lastTime*.001,1.04,((anotherMode&&anotherStage===6&&a===p&&selected===1&&ifFinalForm===2)||(onlineActive&&a.def.ifForm==="fourteen"))?14:a.six>0);if(onlineActive&&a.netIndent>0)ctx.restore();ctx.globalAlpha=1;
  if(a.action&&a.action.done&&a.action.t<a.action.wind+.15&&["jab","heavy"].includes(a.action.type)){let ax=a.x+a.face*33,ay=y-68;poly(ctx,[[ax-a.face*10,ay-7],[ax+a.face*20,ay-3],[ax+a.face*32,ay+3],[ax+a.face*5,ay+7]],rgba(a===p?"#f9e7b8":"#f79baf",.66))}
  if(a.ward>0&&a.id==="fighter1"){ctx.fillStyle="#c8faff";ctx.font="bold 9px monospace";ctx.fillText("Z",a.x+18,y-103);ctx.fillText("z",a.x+25,y-112)}
@@ -3795,7 +3895,7 @@ const IF_FINAL_PRE=[
  ["松浦","花と泥で足止めする。"],
  ["高瀬","無理すんなよ。俺たちもいるから。"],
  ["K","自分を増やしただけで、因果を変えられると思うな。"],
- ["ナレーション","三倍化の連携攻撃でKを追い詰めよう。能力3で連携攻撃。"]
+ ["ナレーション","本体を操作しよう。六本腕の分身二人は自動でKを挟み撃ちにする。能力3で連携攻撃！"]
  ],
  [
  ["ナレーション","空には亀裂が広がり続けていた。第零教室から続く宇宙の崩壊は、まだ止まっていない。",null,"collapseSky"],
@@ -4125,7 +4225,7 @@ function startAnotherStage(n,hero=selected,difficulty=$("difficulty").value,revi
  if(n===7){p.abilitiesLost=true;p.radiation=false;p.extremeReady=false;p.awakened=false;p.trained=false;}
  if(n===6&&hero===0){b.hp=b.max=makeFighter(s5BossDef,354,-1,difficulty).max;b.observing=true;p.sp=100;}
  if(n===6&&hero!==0){b.causal=0;b.observing=false;b.max=b.hp=Math.round(b.max*(hero===1?.87:.76));}
- ifFinalForm=n===6&&hero===1?1:0;ifFinishStarted=false;ifFinisherReady=false;anotherAssist=0;
+ ifFinalForm=n===6&&hero===1?1:0;if(ifFinalForm===1)splitUemura(p);ifFinishStarted=false;ifFinisherReady=false;anotherAssist=0;
  $("difficulty").disabled=true;$("storyToggle").disabled=true;$("stateDot").style.background="#fbbd7b";
  saveAnother();chooseUI();setLog("IF / "+stage.title);
  const before=composeAnotherStory(hero,n,"before");
@@ -4369,7 +4469,7 @@ function endAnother(win,timeout=false){
  });$("clearTitle").textContent=n===6?"FINAL CLEAR":"STAGE CLEAR";$("clearSubtitle").textContent="IF / "+stage.title;
 }
 function startIfFusion(){
- ifFinalForm=2;p.hp=Math.max(p.hp,Math.ceil(p.max*.60));p.sp=100;p.stun=p.root=p.bound=p.command=p.weak=p.sink=0;p.action=null;p.cool=0;p.six=9999;
+ p.wings=null;ifFinalForm=2;p.hp=Math.max(p.hp,Math.ceil(p.max*.60));p.sp=100;p.stun=p.root=p.bound=p.command=p.weak=p.sink=0;p.action=null;p.cool=0;p.six=9999;
  b.hp=Math.max(b.hp,Math.ceil(b.max*.42));b.causal=0;b.observing=false;b.observed={};b.action=null;b.stun=0;b.cool=.5;b.guard=false;
  zones=[];clock=Math.max(90,clock);
  startDialogue(routeLines(IF_FUSION),"IF 第5章　十四本腕",()=>{continueFight();setLog("十四本腕 覚醒！ 能力3で連続攻撃。")});
@@ -4416,7 +4516,7 @@ const onlineThird={
  six:["六本腕","8秒間、連打速度・攻撃力を強化。",45,"six"],
  ghost:["透過","2.5秒間攻撃をすり抜ける。再入力で解除。",30,"ghost"],
  bloom:["開花","8秒間、花の範囲内の相手を弱体化。",45,"bloom"],
- triple:["三倍化・連携","本体2本腕と六本腕の分身2人で攻撃。因果掌握を破るが、ガードや後退で回避可能。",35,"triple"],
+ triple:["三倍化・連携","六本腕の分身2人は自動で戦う。本体のHPが28%以下か相手が55%以下で合体し、能力3が十四本腕・連打に変化。",35,"triple"],
  fourteen:["十四本腕・連打","14本の腕で連撃。因果掌握を破る。ガードや後退で対処可能。",40,"fourteen"],
  give:["それ、あげるね","崩壊する役割を相手に移す。『それ、借りるね』発動中は威力増加し、その効果を消費。因果掌握を破る。",60,"give"],
  indent:["陥没","近くの相手の身体を内側へ沈め、ダメージと約1.2秒の行動不能。因果掌握を破る。ガード・ジャンプ・後退で対処。",55,"indent"]
@@ -4443,13 +4543,12 @@ addOnlineHero("matsuura",roster[3],"通常");
 addOnlineHero("matsuura-awake",roster[3],"修業後","bloom",true);
 // IF routes: Takase has the same final technique in both timelines; no invented awakening.
 addOnlineHero("takase-if",roster[0],"IF・最終決戦","extreme",true);
-addOnlineHero("uemura-if-triple",roster[1],"IF・三倍化","triple",true);
-addOnlineHero("uemura-if-fourteen",roster[1],"IF・十四本腕","fourteen",true);
+addOnlineHero("uemura-if-triple",roster[1],"IF・三倍化 → 十四本腕","triple",true);
 addOnlineHero("imamura-if",roster[2],"IF・それ、あげるね","give",true);
 addOnlineHero("matsuura-if",roster[3],"IF・陥没","indent",true);
-for(const [key,shape] of Object.entries({"takase-if":"extreme","uemura-if-triple":"triple","uemura-if-fourteen":"fourteen","imamura-if":"give","matsuura-if":"indent"})){onlineRoster[key].ifForm=shape;onlineRoster[key].role="アナザーストーリー";}
+for(const [key,shape] of Object.entries({"takase-if":"extreme","uemura-if-triple":"triple","imamura-if":"give","matsuura-if":"indent"})){onlineRoster[key].ifForm=shape;onlineRoster[key].role="アナザーストーリー";}
 // Extra arms are always visible in these IF forms; their passive bonuses are balanced separately.
-onlineRoster["uemura-if-triple"].netHp=110;onlineRoster["uemura-if-fourteen"].netHp=108;
+onlineRoster["uemura-if-triple"].netHp=110;
 function addOnlineBoss(key,def,hp,skills){
  onlineRoster[key]={...def,sprite:def.sprite||"boss",full:def.name,role:"対戦用",skills,form:"対戦用",netHp:hp,netKey:key};
 }
@@ -4488,6 +4587,7 @@ function onlineRefreshLobby(){
  $("onlineName").textContent=onlineDisplayName(key);onlinePortrait($("onlineFace"),key);
  $("onlineOpponentName").textContent=onlineDisplayName(opponent);onlinePortrait($("onlineOpponentFace"),opponent);
  versusSkillList("onlineSkillList",d);
+ if(d.ifForm==="triple")$("versusNote").textContent="本体だけを操作します。六本腕の2人は自動で戦い、自分のHPが28%以下か相手が55%以下になると十四本腕に合体します。";
  $("onlineHost").disabled=!!session;$("onlineGuest").disabled=!!session;
  $("onlineStage").disabled=session?.role==="guest";
  $("onlineDisconnect").hidden=!session;$("onlineChoice").disabled=onlineActive;
@@ -4693,7 +4793,7 @@ function onlineStartMatch(){
  if(!onlineSend(m)){onlineLost("試合を開始できませんでした。");return}onlineBegin(m);
 }
 function onlineMakeFighter(key,x,face,side){
- const d=onlineRoster[key],a=makeFighter(d,x,face,"normal");a.hp=a.max=d.netHp;a.trained=!!d.trained;a.awakened=d.skills.length===3;a.extremeReady=key==="takase-final"||key==="takase-if";a.revived=d.id==="fighter2"&&d.trained;a.netSide=side;a.netKey=key;a.netMoving=false;a.running=false;a.netObserve=0;a.netIndent=0;a.branchVision=0;a.netLastInput={};return a;
+ const d=onlineRoster[key],a=makeFighter(d,x,face,"normal");a.hp=a.max=d.netHp;a.trained=!!d.trained;a.awakened=d.skills.length===3;a.extremeReady=key==="takase-final"||key==="takase-if";a.revived=d.id==="fighter2"&&d.trained;a.netSide=side;a.netKey=key;a.netMoving=false;a.running=false;a.netObserve=0;a.netIndent=0;a.branchVision=0;a.netLastInput={};if(d.ifForm==="triple")splitUemura(a);return a;
 }
 function onlineBegin(m){clear3();cam3=null;locked=false;
  const s=onlineSession;if(!s||s.dead)return;
@@ -4721,7 +4821,7 @@ function onlineHud(){
  $("stageName").textContent=onlineStages[s?.stage]||"校庭"; $("phaseLabel").textContent=s?.cpu?"CPU / "+s.difficulty.toUpperCase():"ONLINE / 1 VS 1";$("round").textContent="対戦 "+(s?.match||1);
  const tags=document.querySelectorAll(".fighter-name .tag");if(tags.length>=2){tags[0].textContent="YOU";tags[1].textContent=s?.cpu?"CPU":"RIVAL"}
  if(p.def.ifForm)$("pname").textContent=p.name+" IF";if(b.def.ifForm)$("bossName").textContent=b.name+" IF";
- if(p.def.ifForm==="triple"||p.def.ifForm==="fourteen")$("pstatus").textContent=p.def.ifForm==="triple"?"三倍化 / 2+6+6":"十四本腕";
+ if(p.def.ifForm==="triple"||p.def.ifForm==="fourteen")$("pstatus").textContent=p.def.ifForm==="triple"?"三倍化 / 分身2人は自動":"十四本腕";
  $("bossAbilities").textContent="SP "+Math.floor(b.sp);$("bstatus").textContent=b.ghost>0?"透過中":b.extreme>0?"現実改変":b.def.ifForm==="triple"?"三倍化":b.def.ifForm==="fourteen"?"十四本腕":b.six>0?"六本腕":b.causal>0?"因果掌握":b.command>0?"絶対命令":b.guard?"GUARD":"";
  const forecast=$("forecast");forecast.hidden=!(mode==="fight"&&p.read>0);if(!forecast.hidden)forecast.textContent="一手先 / "+p.read.toFixed(1)+"秒\n"+(b.action&&!b.action.done?(b.action.name||moveNames[b.action.type]||"攻撃"):"相手の動きを観測中");
  if(mode==="fight"&&b.action&&!b.action.done&&b.action.name){$("enemyCue").hidden=false;$("enemyCueName").textContent=b.name+" / "+b.action.name;$("enemyCueHint").textContent="予備動作を確認！";$("enemyCue").style.setProperty("--cue",b.color)}
@@ -4737,13 +4837,14 @@ function onlineInputPacket(press={}){
 const onlineNumState=["recall","emotion","warpTime","oldX","oldZ","x","z","yaw","y","vy","face","hp","sp","cool","stun","inv","root","weak","buff","six","extreme","ghost","grip","command","causal","netObserve","netIndent","lastDamage","bloomSlow","borrowUp","borrowDown","ward","read","favor","bound","sink","hit","branchVision"];
 const onlineBoolState=["guard","revived","running","netMoving","observing"];
 function onlineActorState(a){
- const v={action:a.action?{...a.action}:null};for(const k of onlineNumState)v[k]=a[k]||0;for(const k of onlineBoolState)v[k]=!!a[k];return v;
+ const v={action:a.action?{...a.action}:null};if(a.def.ifForm==="fourteen")v.fused=true;if(a.wings)v.wings=a.wings.map(({x,z,yaw,pose})=>({x,z,yaw,pose}));for(const k of onlineNumState)v[k]=a[k]||0;for(const k of onlineBoolState)v[k]=!!a[k];return v;
 }
 function onlineSnapshot(){
  const s=onlineSession;return {type:"snapshot",match:s.match,host:onlineActorState(p),guest:onlineActorState(b),clock,zones:zones.map(z=>({...z})),events:s.events.slice(-16)};
 }
 function onlineApplyActor(a,v){
  if(!v||typeof v!=="object")return;
+ readWings(a,v);
  for(const k of onlineNumState)if(typeof v[k]==="number"&&Number.isFinite(v[k]))a[k]=clamp(v[k],-1000,1000);
  a.x=clamp(a.x,west+24,east-24);a.z=clamp(a.z,-516,516);a.yaw=wrap3(a.yaw);a.y=clamp(a.y,0,180);a.hp=clamp(a.hp,0,a.max);a.sp=clamp(a.sp,0,100);a.face=a.face<0?-1:1;
  for(const k of onlineBoolState)if(typeof v[k]==="boolean")a[k]=v[k];
@@ -4784,8 +4885,8 @@ function onlineHit(a,t,damage,reach=48,opts={}){
  if(t.netObserve>0&&a.extreme<=0){const kind=opts.special?"ability":opts.heavy?"heavy":"jab",n=t.observed[kind]||0;damage*=Math.max(.60,1-n*.12);t.observed[kind]=n+1}
  const block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.16:.28):(t.trained&&t.six>0?.68:1))));
  if(opts.pierceCausal&&!block&&t.causal>0){t.causal=0;onlineText(t,"因果掌握解除")}
- t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,block?.09:opts.stun??(opts.heavy?.25:.16));if(!block&&t.action&&!t.action.done)t.action=null;
- move3(t,direction3(a,t),block?3:opts.heavy?12:7);a.sp=Math.min(100,a.sp+(block?1:4));
+ t.lastDamage=Math.min(t.hp,damage);t.hp=Math.max(0,t.hp-damage);t.hit=.16;t.stun=Math.max(t.stun,block?.09:opts.stun??(opts.heavy?.25:.16));if(!opts.assist&&!block&&t.action&&!t.action.done)t.action=null;
+ move3(t,direction3(opts.assist||a,t),opts.assist?1:block?3:opts.heavy?12:7);if(!opts.assist)a.sp=Math.min(100,a.sp+(block?1:4));
  if(!block&&a.trained&&a.six>0&&opts.heavy)t.root=Math.max(t.root,.45);
  onlineEmit({kind:"hit",side:a.netSide,x:t.x,y:FLOOR-t.y-55,damage,block,heavy:!!opts.heavy});
  if(t.hp<=0&&t.id==="fighter2"&&!t.revived&&a.extreme<=0){t.revived=true;t.hp=Math.round(t.max*.42);t.inv=1.1;t.stun=t.root=t.bound=t.command=t.sink=0;t.buff=5;t.sp=85;t.action=null;onlineSkillFx(t,"revive","もう一度");return true}
@@ -4981,6 +5082,7 @@ function onlineStep(dt){
  p.x=clamp(p.x,west+24,east-24);b.x=clamp(b.x,west+24,east-24);
  // Alternate resolution order on each frame to avoid always favoring the host.
  s.tick=(s.tick||0)+1;if(s.tick%2){onlineUpdateAction(p,b,dt);if(mode==="fight")onlineUpdateAction(b,p,dt)}else{onlineUpdateAction(b,p,dt);if(mode==="fight")onlineUpdateAction(p,b,dt)}
+ tickTeam(p,b,dt);tickTeam(b,p,dt);
 }
 function onlineFrame(dt){
  const s=onlineSession;if(!s||s.dead)return;if(s.cpu){if(onlineActive&&mode==="fight"&&!portraitBlocked())onlineStep(dt);return}const now=performance.now();if(!s.ready){if(s.connectStarted&&now-s.connectStarted>30000)onlineLost("接続がタイムアウトしました。コードを作り直すか、TURN設定をご利用ください。");return;}
