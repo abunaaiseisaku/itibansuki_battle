@@ -409,8 +409,36 @@ body:has(.cabinet[data-mode=menu]){background:radial-gradient(ellipse at 25% 49%
 .cabinet[data-royale="1"] .hud .clock{grid-column:2}
 .cabinet[data-royale="1"] #techFeed{top:14%}
 </style>
+<style>
+#ocOpen{width:100%;margin:0 0 10px;border:1px solid #67dddc;background:linear-gradient(110deg,#123248,#262247);color:#a8fff2;padding:10px;border-radius:9px;font-weight:bold}
+#oc{color:#edf5ff;background:radial-gradient(ellipse at 0 0,#193950,transparent 55%),#0d1124;border:1px solid #517495;border-radius:20px;width:min(810px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(12px,3vw,28px);margin:auto;overflow:auto;overscroll-behavior:contain;text-align:left;font:15px/1.55 system-ui,sans-serif;color-scheme:dark}
+#oc::backdrop{background:#030713df}
+#oc,#oc *{touch-action:manipulation;box-sizing:border-box}
+#oc :is(h2,h3,p){margin:6px 0 12px;color:inherit;letter-spacing:.03em}
+#oc small,#oc b{color:#8af2e1}
+#oc button,#oc select,#oc input{color:#eef6ff;background:#1d2842;border:1px solid #465a7c;border-radius:10px;padding:10px;font:inherit;min-width:0;cursor:pointer;line-height:1.45}
+#oc button:hover,#oc button:focus-visible{border-color:#87f9d5;background:#223d52}
+#oc button.go{background:#8af2e1;color:#092b36;font-weight:800}
+#oc .line{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#oc .grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#oc .grid button{text-align:left;padding:14px}
+#oc .sheet{display:grid;grid-template-columns:36% 1fr;gap:18px}
+#oc .studio{background:radial-gradient(ellipse at 50% 52%,#345976,#0b162b 74%);border:1px solid #344862;border-radius:14px;align-self:start;position:sticky;top:0;text-align:center;padding:8px}
+#oc canvas{display:block;width:100%;height:min(40dvh,320px);object-fit:contain;background:transparent}
+#oc label{display:grid;font-size:13px;color:#bdcde2;gap:4px}
+#oc input,#oc select{width:100%;font-size:16px}
+#oc input[type=color]{padding:2px;height:36px}
+#oc input[type=range]{padding:0;accent-color:#8af2e1;touch-action:none}
+#oc ol{padding:0;list-style:none;font-size:13px}
+#oc li{border-top:1px solid #34445c;padding:6px 0}
+#oc .track{height:4px;background:#31445f;margin:14px 0 22px}
+#oc .track div{height:100%;background:#81f6d7}
+#ocError{color:#ffa799}
+@media(max-width:540px){#oc .sheet,#oc .answers{grid-template-columns:1fr}#oc .studio{position:static}#oc canvas{height:200px}}
+</style>
 </head>
 <body>
+<dialog id="oc" aria-label="オリジナルキャラ作成"></dialog>
 <main class="cabinet">
 <header class="top"><div class="wordmark"><span class="logo-mark">一番好き</span><div><b>新 宇 宙 編</b><span>PIXEL FIGHTERS</span></div></div><div class="top-right"><span class="edition">ARCADE / 1 PLAYER</span><button id="mute" class="iconbtn" title="サウンド切替" aria-label="サウンド切替">♪ ON</button><button id="pause" class="iconbtn" aria-label="一時停止">Ⅱ</button></div></header>
 <section class="stage-shell">
@@ -480,7 +508,7 @@ body:has(.cabinet[data-mode=menu]){background:radial-gradient(ellipse at 25% 49%
  <div class="versus-tabs" role="group" aria-label="対戦方式"><button id="versusCPU" class="secondary" aria-pressed="true">CPU対戦 <small>ひとりで遊ぶ</small></button><button id="versusOnline" class="secondary" aria-pressed="false">オンライン対戦 <small>1 対 1</small></button><button class="secondary" id="versusBR" aria-pressed="false">バトロワ <small>5人 ／ CPU補充</small></button></div>
  <div class="online-grid">
   <section class="online-card">
-   <h2>対戦キャラクター</h2>
+   <h2>対戦キャラクター</h2><button id="ocOpen">＋ オリジナルキャラ作成・編集</button>
    <label>自分のキャラクター<select id="onlineChoice"></select></label>
    <div class="online-preview"><div><canvas id="onlineFace" width="120" height="110"></canvas><strong id="onlineName">高瀬</strong><small>あなた</small></div><span>VS</span><div><canvas id="onlineOpponentFace" width="120" height="110"></canvas><strong id="onlineOpponentName">未接続</strong><small id="versusOpponentLabel">相手</small></div></div>
    <ul id="onlineSkillList" class="online-skill-list"></ul>
@@ -1254,12 +1282,14 @@ function person3(c,v,a,pose,six,t){
  yaw3=Math.round(wrap3(Math.PI-a.yaw+v.yaw)*16/Math.PI)*Math.PI/16;
  rigTilt=Math.round(Math.atan2(v.level-33,q.d)*18/Math.PI)*10;
  c.save();
+ if(a.ocShield>0)dotRing(q.x,q.y-44*q.k,32*q.k,49*q.k,"#82ffe4",32,t);
+ if(a.ocSilence>0)dotRing(q.x,q.y-103*q.k,16*q.k,5*q.k,"#de8aff",18,t);
  if(a.ghost>0)c.globalAlpha=.34;
  if(a.hit>0&&Math.floor(a.hit*35)%2===0)c.globalAlpha=.55;
  if(a===p&&v.proj(b.x,b.z).d>q.d&&Math.abs(v.proj(b.x,b.z).x-q.x)<32)c.globalAlpha*=.65;
  if(a.netIndent>0&&pose!=="ko"){c.translate(q.x,q.y);c.scale(1,.6);c.translate(-q.x,-q.y)}
  const scale=.69*q.k;
- if(!stage3D(c,id,q.x,q.y,1,pose,t,scale,six,true))drawFighter(c,id,q.x,q.y,a.face,pose,t,scale,six);
+ if(!stage3D(c,id,q.x,q.y,1,pose,t,scale,six,true,a.def?.avatar))drawFighter(c,id,q.x,q.y,a.face,pose,t,scale,six);
  c.restore();yaw3=null;rigTilt=0
 }
 function radar3(v){
@@ -1485,8 +1515,36 @@ const stage3D=(()=>{
     return [u,v*cos(ang)-w*sin(ang),w*cos(ang)+v*sin(ang)]
   }))
  }
- function render(id,pose,t,battle,count,portrait,cycle){
-  const {verts:V,index,arms,N,screen:S}=load(id),cv=document.createElement('canvas');
+  const looks=new Map();
+ function dress(look){
+  const key=look.join('/');
+  if(looks.has(key))return looks.get(key);
+  const [body,head,...colors]=look,base=load(body),hair=load(head),N=base.N+hair.N,verts=new Float32Array(N*11),index=[];
+  const dyes=colors.map(x=>parseInt(x,16));
+  for(const m of [0,1]){
+   const mesh=m?hair:base,offset=m?base.N:0;
+   verts.set(mesh.verts,offset*11);
+   for(let i=0;i<mesh.index.length;i+=3){
+    const a=mesh.index;
+    if((mesh.verts[a[i]*11+6]===5)===!!m)index.push(offset+a[i],offset+a[i+1],offset+a[i+2])
+   }
+   for(let j=offset*11;j<(offset+mesh.N)*11;j+=11){
+    const bone=verts[j+6],rgb=(verts[j+8]<<16)|(verts[j+9]<<8)|verts[j+10];
+    let dye=-1,shade=1;
+    if([0xefb695,0xf7cebe,0xcc8570].includes(rgb)){dye=2;if(rgb===0xcc8570)shade=.76}
+    else if(m){
+     if([0x151624,0x191927,0x212132,0xe2ad5a,0x151524,0x111422,0xd9deff,0x929ec5,0xb2bee6,0xd5dbff,0xe0e5ff,0x171626,0x28364e,0xd8ceb4].includes(rgb)){dye=0;if(rgb===0x212132)shade=1.19}
+    }else if(bone===1||bone===2){if([0x272937,0x373947,0x292d3a,0x616978,0x252537].includes(rgb))dye=3}
+    else if([0xe4e6eb,0x222938,0x878994,0x566176,0x1a2330,0x232441,0x26233e,0x191b28,0x273450,0x80634d].includes(rgb))dye=1;
+    if(dye>=0)for(let k=0;k<3;k++)verts[j+8+k]=Math.min(255,shade*(dyes[dye]>>(16-8*k)&255))
+   }
+  }
+  const model={verts,index:new Uint16Array(index),arms:[],N,screen:new Float32Array(N*6)};
+  if(looks.size>=10)looks.delete(looks.keys().next().value);
+  looks.set(key,model);return model
+ }
+ function render(id,pose,t,battle,count,portrait,cycle,look){
+  const {verts:V,index,arms,N,screen:S}=look?dress(look):load(id),cv=document.createElement('canvas');
   const scale=portrait?3.2:1.25,ox=portrait?152:pose==='ko'?160:116,oy=portrait?561:pose==='ko'?192:254;
   cv.width=portrait?304:pose==='ko'?320:232;cv.height=portrait?300:pose==='ko'?380:268;
   const W=cv.width,H=cv.height,c=cv.getContext('2d'),im=c.createImageData(W,H),pix=im.data,depth=new Float32Array(W*H);depth.fill(-1e4);
@@ -1521,16 +1579,16 @@ const stage3D=(()=>{
   }
   c.putImageData(im,0,0);return {cv,ox,oy,scale}
  }
- return (target,id,x,y,face,pose,time,size,six,battle)=>{
+ return (target,id,x,y,face,pose,time,size,six,battle,look)=>{
   if(!source[id]||typeof atob!=='function')return false;
   const step=pose==='run'?Math.round(6*sin(time*22)):pose==='walk'?Math.round(5*sin(time*17)):pose==='idle'?Math.round(2*sin(time*5)):0;
-  const count=id==='fighter2'&&six?(six===14?6:2):0,portrait=size>=2&&!count&&pose==='idle';
+  const count=id==='fighter2'&&six?(six===14?6:2):0,portrait=!look&&size>=2&&!count&&pose==='idle';
   if(portrait)battle=false;
   const cycle=count&&pose!=="ko"?Math.floor(time*(pose==="run"?22:pose==="walk"?17:["jab","heavy","skill"].includes(pose)?26:pose==="idle"?3.6:6)*16/(2*Math.PI))%16:0;
-  const key=[cycle,yaw3,id,pose,step,count,battle,portrait,battle?rigTilt:0].join('/');
+  const key=[look,cycle,yaw3,id,pose,step,count,battle,portrait,battle?rigTilt:0].join('/');
   if(!frames.has(key)){
    if(frames.size>=90)frames.delete(frames.keys().next().value);
-   frames.set(key,render(id,pose,step/(pose==='run'?6:pose==='walk'?5:2),battle,count,portrait,cycle*Math.PI/8))
+   frames.set(key,render(id,pose,step/(pose==='run'?6:pose==='walk'?5:2),battle,count,portrait,cycle*Math.PI/8,look))
   }
   const {cv,ox,oy,scale}=frames.get(key),q=P[id],f=.61*size*q.h/scale;
   target.save();target.translate(Math.round(x),Math.round(y));target.scale(face*f,f);target.imageSmoothingEnabled=true;target.drawImage(cv,-ox,-oy);target.restore();return true
@@ -2062,7 +2120,7 @@ document.addEventListener("touchend",e=>{
  const target=e.target;
  if(target?.closest?.(".control,.edit-control"))preventNativeGameGesture(e);
 },{passive:false});
-function timers(a,dt){tBreak(a,dt);for(let k of ["recall","warpTime","fieldCD"])a[k]=Math.max(0,(a[k]||0)-dt);for(let k of ["ghost","extreme","grip","command","causal","cool","stun","inv","root","weak","buff","six","bloomSlow","ward","hit","read","favor","bound"])a[k]=Math.max(0,a[k]-dt);if(a.bound<=0&&(a.y>0||a.vy>0)){a.y+=a.vy*dt;a.vy-=405*dt;if(a.y<=0){a.y=0;a.vy=0;particles(a.x,FLOOR,"#c6b7a2",6)}}}
+function timers(a,dt){tBreak(a,dt);for(let k of ["recall","warpTime","fieldCD","ocShield","ocSilence"])a[k]=Math.max(0,(a[k]||0)-dt);for(let k of ["ghost","extreme","grip","command","causal","cool","stun","inv","root","weak","buff","six","bloomSlow","ward","hit","read","favor","bound"])a[k]=Math.max(0,a[k]-dt);if(a.bound<=0&&(a.y>0||a.vy>0)){a.y+=a.vy*dt;a.vy-=405*dt;if(a.y<=0){a.y=0;a.vy=0;particles(a.x,FLOOR,"#c6b7a2",6)}}}
 function step(dt){aim3(p,b,keys,dt,false);aim3(b,p,null,dt,true);
  time+=dt;clock-=dt;if(clock<=0){clock=0;end(false,true);return}
  p.branchVision=Math.max(0,(p.branchVision||0)-dt);timers(p,dt);timers(b,dt);tickZones(dt);if(mode!=="fight")return;p.sp=Math.min(100,p.sp+dt*9.5);
@@ -2672,11 +2730,12 @@ function drawEnemyTelegraph(a,y){const act=a.action,t=clamp(act.t/act.wind,0,1),
  if(act.type==="teleport"){let dest=act.destination??x;ellipse(ctx,dest,FLOOR+1,23,5,rgba(col,.48));dotRing(dest,FLOOR-46,19,42,rgba(col,.45+t*.5),40);for(let i=0;i<7;i++)rect(ctx,x-22+(i*7),y-98+((i*19)%65),3,12,rgba(col,.25+t*.5));rect(ctx,dest-14,FLOOR-9,28,2,col)}
  if(act.type==="collapse"){const r=act.radius||108;for(let i=0;i<12;i++){let xx=act.target-r+(i+.5)*(r*2/12);rect(ctx,xx,FLOOR-5,4,2,rgba(col,.5+t*.5))}}
 }
-const visualColors={triple:"#ffd099",fourteen:"#ffb068",give:"#b0ffe7",indent:"#cf9aff",branch:"#94f9dc",pressure:"#bce8b8",crush:"#f6d8ab",ghost:"#99f6dd",radiation:"#dcabe8",extreme:"#fff1b5",command:"#e1baff",causality:"#dfbaff",observe:"#b6b8ff",result:"#f1afda",failure:"#ffb8ab",six:"#ffbc6b",bloom:"#ef9aca",cosmic:"#fff6c7",empathy:"#ff997e",domain:"#bc99ff",memory:"#e6cca8",distort:"#b3b8ff",sleep:"#8adff7",nullify:"#b8f7ff",favor:"#ffde90",dog:"#ff9347",revive:"#ffe7ab",read:"#9ef0bc",borrow:"#bee7c5",sink:"#bd9cf2",steal:"#d2a2f7",bind:"#db9fff",teleport:"#b68bf8",collapse:"#ff8b70"};
+const visualColors={ocRush:"#ffa572",ocTap:"#8dc4ff",ocMirror:"#83ffdb",ocBack:"#e3a1ff",ocBlaze:"#ff8250",ocStar:"#ffe78c",ocSew:"#61ffbf",ocMute:"#bc99ff",triple:"#ffd099",fourteen:"#ffb068",give:"#b0ffe7",indent:"#cf9aff",branch:"#94f9dc",pressure:"#bce8b8",crush:"#f6d8ab",ghost:"#99f6dd",radiation:"#dcabe8",extreme:"#fff1b5",command:"#e1baff",causality:"#dfbaff",observe:"#b6b8ff",result:"#f1afda",failure:"#ffb8ab",six:"#ffbc6b",bloom:"#ef9aca",cosmic:"#fff6c7",empathy:"#ff997e",domain:"#bc99ff",memory:"#e6cca8",distort:"#b3b8ff",sleep:"#8adff7",nullify:"#b8f7ff",favor:"#ffde90",dog:"#ff9347",revive:"#ffe7ab",read:"#9ef0bc",borrow:"#bee7c5",sink:"#bd9cf2",steal:"#d2a2f7",bind:"#db9fff",teleport:"#b68bf8",collapse:"#ff8b70"};
 // Only the signature move of the current form interrupts combat.
 const bossFinishers={boss:"collapse",k:"causality",beans:"crush",anaza:"branch",memory:"empathy",space:"domain"};
 const baseFinishers={fighter1:"favor",fighter2:"revive",fighter3:"read",fighter4:"steal"};
 function versusFinisher(d){
+ if(d.avatar)return d.skills[1][3];
  if(d.id==="fighter3")return "read";
  if(d.netKey==="takase-lost")return "radiation";
  if(d.id==="fighter1")return d.skills[2]?.[3]==="extreme"?"extreme":"favor";
@@ -2705,7 +2764,7 @@ function cancelAbilityCut(){
 }
 function startAbilityCut(a,kind,name){
  if(!settings.camera.cut||!name||!["fight","story","awakening"].includes(mode))return;
- const id=charIds[a.name]||a.def?.sprite||a.id;
+ const id=a.def?.avatar?a.def.sprite:charIds[a.name]||a.def?.sprite||a.id;
  if(!P[id]||!isFinisher(a,id,kind,name))return;
  if(activeAbilityCut()&&abilityCut.id===id&&abilityCut.name===name&&abilityCut.elapsed<.32)return;
  const major=majorCutKinds.has(kind),from=mode,color=visualColors[kind]||a.color||"#d7e4ec";
@@ -2750,7 +2809,7 @@ function drawAbilityCut(cut){
  }
  yaw3=Math.round(wrap3(Math.PI-yaw+heading)*14)/14;rigTilt=0;
  const six=/十四/.test(cut.name)||cut.kind==="fourteen"?14:cut.kind==="six"||a.six>0;
- const drawCast=(X,Y)=>stage3D(ctx,cut.id,X,Y,1,"cast-"+pose,0,.69*260/dist,six,true);
+ const drawCast=(X,Y)=>stage3D(ctx,cut.id,X,Y,1,"cast-"+pose,0,.69*260/dist,six,true,a.def?.avatar);
  if(cut.id==="memory"){
   ctx.save();ctx.globalCompositeOperation="screen";
   for(const side of [-1,1])for(let i=1;i<=2;i++){
@@ -2811,6 +2870,12 @@ function edgeMove(a,name){
 function skillVisual(a,kind,target,name){if(!onlineActive)edgeMove(a,name);let color=visualColors[kind]||a.color;const max=kind==="failure"?1.65:kind==="revive"?1.3:kind==="favor"?1: .85;skillFx.push({kind,z:a.z,tz:target.z,x:a.x,y:FLOOR-a.y,tx:target.x,ty:FLOOR-target.y,face:a.face,color,ttl:max,max});if(!name)return;startAbilityCut(a,kind,name);}
 function drawSkillEffects(){for(let f of skillFx){let t=1-f.ttl/f.max,a=Math.min(1,f.ttl*3),x=f.x,y=f.y,tx=f.tx,ty=f.ty,c=f.color,col=rgba(c,a*.85);let n=24;
  if(worldLens?.proj){let q=worldLens.proj(x,f.z??0,(FLOOR-y)*.68),r=worldLens.proj(tx,f.tz??0,(FLOOR-ty)*.68);x=q.x;y=q.y;tx=r.x;ty=r.y}
+ if(f.kind?.startsWith("oc")){
+ const self=["ocMirror","ocBack","ocMute","ocBlaze"].includes(f.kind),u=self?x:tx,v=(self?y:ty)-44;
+ if(f.kind==="ocStar")for(let j=-2;j<=2;j++)stripe(ctx,[u+40+j*10,v-170],[u+j*10,v-160*Math.max(0,1-t*5)],3,col);
+ if(["ocSew","ocTap","ocRush"].includes(f.kind))for(let j=-1;j<=1;j++)stripe(ctx,[x,y-45+j*6],[tx,ty-44-j*6],2,col);
+ for(let j=0;j<3;j++){let radius=9+((t+j*.19)%1)*(self?92:50);dotRing(u,v,radius,radius*(f.kind==="ocBack"?.32:1),col,28,t*3+j,2)}
+ continue}
  if(f.kind==="branch"){for(let i=0;i<5;i++){let xx=tx+(i-2)*23+Math.sin(t*8+i)*7;stripe(ctx,[xx-15,22],[xx+8,119],2,rgba("#c0e7e3",a*.65));ctx.save();ctx.globalAlpha=a*.14;drawFighter(ctx,p.id,xx,FLOOR,i%2?1:-1,i===2?"guard":"idle",t,.94);ctx.restore()}dotRing(tx,ty-48,65,54,col,52,t);continue;}
  if(f.kind==="failure"){let radius=Math.max(1,Math.min(420,450*t));ellipse(ctx,x,y-45,radius,Math.max(1,radius*.43),rgba("#312438",a*.56));for(let i=0;i<64;i++){let ang=i*2.4,r=radius*(.3+(i%7)*.11),xx=x+Math.cos(ang)*r,yy=y-47+Math.sin(ang)*r*.55;rect(ctx,xx,yy,3+(i%6)*3,2+(i%5)*2,rgba(i%3?"#16121e":"#ffd2c2",a*.92))}dotRing(x,y-48,radius,radius*.48,col,64,t,3)}
  else if(f.kind==="triple"||f.kind==="fourteen"){const count=f.kind==="fourteen"?14:7;for(let i=0;i<count;i++){const ang=i*2.4+t*2,rad=(20+i%4*7)*(1-t*.5),xx=tx+Math.cos(ang)*rad,yy=ty-51+Math.sin(ang)*rad;stripe(ctx,[xx-12,yy+3],[xx+12,yy-6],2,col);rect(ctx,xx-2,yy-2,4,4,"#fff1c8")}dotRing(tx,ty-50,25+48*t,27+23*t,col,52,t)}
@@ -4818,7 +4883,124 @@ const versusStats={"takase-final": [158, 1.3],
  "matsuura": [77, 0.73],
  "takase-lost": [92, 1.02]};
 for(const [key,[netHp,strength]] of Object.entries(versusStats))Object.assign(onlineRoster[key],{netHp,strength});
-function onlineValidChoice(v){return typeof v==="string"&&Object.hasOwn(onlineRoster,v)}
+const ocModels=["fighter1","fighter2","fighter3","fighter4","anaza","k","space","memory"];
+const ocTypes=[
+ ["先駆者","考えるより先に一歩を踏み出す。自分から距離を詰めて流れをつかむ。",110,117,"#ff9176","カイ",["流星歩","相手へ一気に踏み込み、近くの敵を打ち上げる。",27,"ocRush"]],
+ ["観測者","小さな違いを見逃さない。相手が力を溜めるほど、奪えるものも増える。",103,111,"#8ddaff","リツ",["電波泥棒","中距離の敵に小ダメージ。ガードされなければ最大15 SPを奪う。",26,"ocTap"]],
+ ["守護者","自分が誰かの盾になる。攻撃を受ける瞬間を見極めて反撃する。",124,99,"#8af2c4","ナギ",["返し鏡","1.3秒間、次の打撃を一度だけ防ぎ、攻撃者を硬直させる。",30,"ocMirror"]],
+ ["遊撃手","同じ場所にとどまらず、思い切った発想で次の一手を作る。",106,120,"#d3acff","ユラ",["置き土産","近くに衝撃波を残して後退する。命中すると相手の足が止まる。",28,"ocBack"]]
+];
+const ocFinal=[
+ ["灯火逆転","失ったHPが多いほど威力が増す近距離の一撃。基礎威力は22〜46。",53,"ocBlaze"],
+ ["星落とし","狙った地点に星を落とす。空中の相手には威力が1.5倍になる。",55,"ocStar"],
+ ["命の縫い目","中距離の敵にダメージを与え、奪ったHPの半分を回復。",56,"ocSew"],
+ ["無音地帯","近くの敵に衝撃を与え、ガードされなければ3秒間、技の発動を封じる。",54,"ocMute"]
+];
+const ocQuiz=[
+ ["知らない扉が、放課後の廊下に現れた。どうする？","先頭に立って開ける","昨日の校内写真と比べる","みんなが戻れるよう見張る","壁の向こうから回り込む"],
+ ["扉の向こうで、急に足場が消えた！","壁を蹴って飛び移る","落ちていく石の軌道を追う","仲間と腕をつなぐ","扉を外して橋にする"],
+ ["第零教室に、未来の自分がいる。何を聞く？","一番強かった相手は？","この世界の仕組みは？","みんなは元気にしてる？","今から未来を変えたらどうなる？"],
+ ["Kの攻撃で街の明かりが消えた。頼れるのは？","最後まで折れない気持ち","頭に入れた街の地図","暗闇で聞こえる仲間の声","敵もこちらが見えないこと"],
+ ["師匠との修業が終わった。明日は何をする？","もう一度、勝負を挑む","今日の動きをノートに描く","仲間の練習に付き合う","新しい技をこっそり試す"],
+ ["最後の一撃。たった一つ、世界のルールを変えられるなら？","傷を力に変えたい","空から勝機を呼びたい","消えかけた命をつなぎたい","相手の切り札を消したい"]
+];
+const ocStore="ichiban.origin.v1",ocSlots=Array(5).fill(null),ocCache=new Set();
+const ocNameOK=n=>typeof n==="string"&&/^[\p{L}\p{N}ー・々_-]{1,10}$/u.test(n);
+function ocRegister(key){
+ if(!key.startsWith("oc1:")||key.length>160)return false;
+ let arr;try{arr=JSON.parse(key.slice(4))}catch{return false}
+ if(!Array.isArray(arr)||arr.length!==9||"oc1:"+JSON.stringify(arr)!==key)return false;
+ const [name,i,j,body,head,...colors]=arr;
+ if(!ocNameOK(name)||![i,j,body,head].every((v,k)=>Number.isInteger(v)&&v>=0&&v<(k<2?4:8))||!colors.every(c=>typeof c==="string"&&/^[0-9a-f]{6}$/.test(c)))return false;
+ if(ocCache.size>=64){
+  const old=[...ocCache].find(k=>!ocSlots.includes(k)&&!onlineActive&&!onlineSession?.list?.includes(k)&&onlineSession?.remoteChoice!==k&&!onlineSession?.peers?.some(q=>q.choice===k));
+  if(!old)return false;delete onlineRoster[old];ocCache.delete(old)
+ }
+ const [form,quote,hp,speed,color,,first]=ocTypes[i],sprite=ocModels[body];
+ const d={name,id:"original",sprite,avatar:[sprite,ocModels[head],...colors],full:name,form,role:form,quote,hp,netHp:hp,speed,color,strength:1,netKey:key,skills:[first,ocFinal[j]]};
+ Object.defineProperty(onlineRoster,key,{value:d,configurable:true});ocCache.add(key);return true
+}
+function ocOptions(){
+ for(const id of ["onlineChoice","cpuChoice"]){
+  const el=$(id),prev=el.value;
+  $(id+"OC")?.remove?.();
+  const g=document.createElement("optgroup");g.id=id+"OC";g.label="オリジナル";
+  ocSlots.forEach((key,i)=>{if(!key)return;const o=document.createElement("option");o.value=key;o.textContent=(i+1)+"　"+onlineDisplayName(key);g.append(o)});
+  if(ocSlots.some(Boolean))el.append(g);
+  el.value=ocSlots.includes(prev)||!prev?.startsWith("oc1:")?prev:id==="cpuChoice"?"k":"takase"
+ }
+}
+function initOC(){
+ try{const a=JSON.parse(localStorage.getItem(ocStore));if(Array.isArray(a))a.slice(0,5).forEach((v,i)=>{if(typeof v==="string"&&v.startsWith("oc1:")&&onlineValidChoice(v))ocSlots[i]=v})}catch{}
+ ocOptions();$("ocOpen").onclick=()=>{if($("onlineChoice").disabled)return onlineStatus("対戦の準備中は変更できません。");ocHome();$("oc").showModal()}
+}
+function ocPage(label,body){
+ $("oc").innerHTML='<div class="line"><small>NEW UNIVERSE　 /　 '+label+'</small><button id="ocClose">閉じる ×</button></div>'+body+'<div id="ocError" role="alert"></div>';
+ $("ocClose").onclick=()=>$("oc").close();$("oc").scrollTop=0
+}
+function ocHome(){
+ ocPage("ORIGIN",'<h2>あなたの分岐</h2><p>6つの選択から、あなたの分身と2つの能力が生まれる。名前と見た目はあとから何度でも変更できます。</p><div class="grid" id="ocList"></div><p><small>このブラウザに5人まで保存。対戦相手には名前・外見・タイプ・技が伝わります。</small></p>');
+ ocSlots.forEach((k,i)=>{const el=document.createElement("button");el.textContent="0"+(i+1)+"　"+(k?onlineDisplayName(k):"＋ 新しく診断する");el.onclick=()=>k?ocEdit(i,JSON.parse(k.slice(4))):ocAsk(i,[]);$("ocList").append(el)})
+}
+function ocScore(answers,side){
+ const votes=[0,0,0,0];
+ for(let i=side;i<6;i+=2)votes[answers[i]]+=i>=4?1.1:1;
+ return votes.indexOf(Math.max(...votes))
+}
+function ocAsk(slot,ans){
+ const n=ans.length;
+ if(n===6){
+  const i=ocScore(ans,0),j=ocScore(ans,1);
+  const look=ocSlots[slot]?JSON.parse(ocSlots[slot].slice(4)): [ocTypes[i][5],i,j,[1,2,0,4][i],[1,2,0,4][i],"252135",ocTypes[i][4].slice(1),"efb695","27304a"];
+  look[1]=i;look[2]=j;return ocEdit(slot,look)
+ }
+ const q=ocQuiz[n];
+ ocPage("QUESTION　0"+(n+1)+" / 06",'<div class="track"><div style="width:'+100*(n+1)/6+'%"></div></div><h2>'+q[0]+'</h2><div class="grid answers" id="ocList"></div><p><button id="ocPrev">← 戻る</button></p>');
+ for(let k=0;k<4;k++){const j=(k+3*n)%4,el=document.createElement("button");el.textContent="ABCD"[k]+"　"+q[j+1];el.onclick=()=>ocAsk(slot,[...ans,j]);$("ocList").append(el)}
+ $("ocPrev").onclick=()=>n?ocAsk(slot,ans.slice(0,-1)):ocHome()
+}
+function ocPreview(canvas,arr,angle){
+ const c=canvas.getContext("2d"),id=ocModels[arr[3]],old=yaw3,tilt=rigTilt;
+ c.clearRect(0,0,300,330);yaw3=angle*Math.PI/180;rigTilt=0;
+ try{stage3D(c,id,150,310,1,"idle",0,2.65/P[id].h,false,true,[id,ocModels[arr[4]],...arr.slice(5)])}finally{yaw3=old;rigTilt=tilt}
+}
+function ocEdit(slot,arr){
+ const [name,i,j]=arr,[title,desc,hp,speed,color,,first]=ocTypes[i];
+ const options=names=>names.split(" ").map((v,k)=>'<option value="'+k+'">'+v+'</option>').join("");
+ ocPage("ORIGIN　 /　 0"+(slot+1),'<div class="sheet"><div class="studio"><canvas id="ocView" width="300" height="330"></canvas><label>回転<input id="ocRotate" type="range" min="-180" max="180" value="0" step="5"></label><button id="ocRandom">外見をおまかせ</button></div><div><h2 style="color:'+color+'">'+title+'　<small>HP '+hp+' ・ 速度 '+speed+'</small></h2><p>'+desc+'</p><label>名前（1〜10文字）<input id="ocName" maxlength="10" autocomplete="off"></label><div class="grid"><label>ヘアスタイル<select id="oc4">'+options("前髪長め アップ 眼鏡付き ショート ロング・バイザー 無造作 サイドスイープ ウェーブ")+'</select></label><label>衣装<select id="oc3">'+options("ジャケット Tシャツ シャツ パーカー ロングコート 戦闘服 空間術師 旅装")+'</select></label>'+["髪","上着","肌","ボトム"].map((v,k)=>'<label>'+v+'の色<input id="oc'+(5+k)+'" type="color"></label>').join("")+'</div><ol>'+[first,ocFinal[j]].map(([skill,info,cost],k)=>'<li><b>'+(k?"必殺":"能力１")+'　'+skill+'　 /　 '+cost+' SP</b><br>'+info+'</li>').join("")+'</ol><div class="line"><button id="ocBack">一覧</button><button id="ocAgain">再診断</button><button class="go" id="ocSave">'+(ocSlots[slot]?"上書き保存して選択":"保存して選択")+'</button></div></div></div>');
+ $("ocName").value=name;
+ const draw=()=>ocPreview($("ocView"),arr,+$("ocRotate").value);
+ function sync(){for(let k=3;k<9;k++){const el=$("oc"+k);el.value=k<5?arr[k]:"#"+arr[k];el.oninput=()=>{arr[k]=k<5?+el.value:el.value.slice(1);draw()}}draw()}
+ $("ocRotate").oninput=draw;$("ocRandom").onclick=()=>{arr[3]=Math.floor(Math.random()*8);arr[4]=Math.floor(Math.random()*8);for(const k of [5,6,8])arr[k]=Math.floor(Math.random()*16777216).toString(16).padStart(6,"0");sync()};
+ $("ocBack").onclick=ocHome;$("ocAgain").onclick=()=>ocAsk(slot,[]);
+ $("ocSave").onclick=()=>{
+  arr[0]=$("ocName").value.trim();
+  if(!ocNameOK(arr[0]))return $("ocError").textContent="名前は文字・数字・ー・々・中点・ハイフン・下線で入力してください。";
+  const key="oc1:"+JSON.stringify(arr);
+  if(!onlineValidChoice(key))return $("ocError").textContent="設定を確認してください。";
+  const next=ocSlots.slice();next[slot]=key;
+  try{localStorage.setItem(ocStore,JSON.stringify(next))}catch{return $("ocError").textContent="保存できません。ブラウザの保存設定を確認してください。"}
+  ocSlots[slot]=key;ocOptions();$("onlineChoice").value=key;$("oc").close();onlineRefreshLobby();onlineSend({type:"choice",choice:key})
+ };sync()
+}
+function ocResolve(a,t,act){
+ const e=act.type,r=direction3(a,t),d=distance3(a,t);
+ function hit(amount,range,heavy=false){
+  return d<=range&&onlineHit(a,t,amount,range,{remote:true,special:true,heavy})&&!t.guard
+ }
+ if(e==="ocRush"){
+  a.yaw=r;move3(a,r,clamp(d-32,0,95));
+  if(onlineHit(a,t,11,46,{special:true})&&!t.guard){t.y=Math.max(t.y,1);t.vy=245}
+ }else if(e==="ocTap"){
+  if(hit(9,172)){const take=Math.min(15,t.sp,100-a.sp);a.sp+=take;t.sp-=take}
+ }else if(e==="ocMirror"){a.ocShield=1.3}
+ else if(e==="ocBack"){if(hit(12,82))t.root=Math.max(t.root,.9);move3(a,r,-60)}
+ else if(e==="ocBlaze")hit(22+24*(1-a.hp/a.max),82,true);
+ else if(e==="ocStar"){if(target3(t,act)<=61)hit(t.y>2?42:28,245,true)}
+ else if(e==="ocSew"){const before=t.hp;if(hit(23,145,true))a.hp=Math.min(a.max,a.hp+Math.floor(Math.max(0,before-t.hp)/2))}
+ else if(e==="ocMute"){if(hit(24,116,true)){t.ocSilence=3;onlineText(t,"封印")}}
+}
+function onlineValidChoice(v){return typeof v==="string"&&(Object.hasOwn(onlineRoster,v)||ocRegister(v))}
 function onlineCurrentChoice(){const c=$("onlineChoice").value;return onlineValidChoice(c)?c:"takase"}
 function onlineDisplayName(key){const d=onlineRoster[key];return d?d.name+(d.id!=="boss"?"（"+d.form+"）":""):"未接続"}
 function onlineStatus(s,error=false){const el=$("onlineStatus");el.textContent=s;el.dataset.error=error?"1":"0"}
@@ -4826,6 +5008,7 @@ function onlinePortrait(canvas,key){
  const c=canvas.getContext("2d");c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=false;
  if(!onlineValidChoice(key)){c.fillStyle="#8ca0b2";c.textAlign="center";c.font="bold 28px monospace";c.fillText("?",60,62);c.textAlign="start";return;}
  const d=onlineRoster[key];
+ if(d.avatar){stage3D(c,d.sprite,60,112,1,"idle",0,.96/P[d.sprite].h,false,false,d.avatar);return}
  if(d.ifForm==="triple"){for(const x of [28,92]){c.save();c.globalAlpha=.85;drawFighter(c,"fighter2",x,110,1,"idle",0,.69,true);c.restore()}drawFighter(c,"fighter2",60,115,1,"idle",0,.89,false);return}
  if(d.ifForm==="fourteen"){drawFighter(c,"fighter2",60,113,1,"idle",0,.72,14);return}
  drawFighter(c,d.sprite||d.id,60,115,1,"idle",0,.99/P[d.sprite||d.id].h,key==="uemura-awake"||key==="uemura-first");
@@ -5248,7 +5431,7 @@ function onlineStartMatch(){
 function onlineMakeFighter(key,x,face,side){
  const d=onlineRoster[key],a=makeFighter(d,x,face,"normal");a.hp=a.max=d.netHp;a.trained=!!d.trained;a.awakened=d.skills.length===3;a.extremeReady=key==="takase-final"||key==="takase-if";a.revived=d.id==="fighter2"&&(d.trained||key==="uemura-first");a.netSide=side;a.netKey=key;a.netMoving=false;a.running=false;a.netObserve=0;a.netIndent=0;a.branchVision=0;a.netLastInput={};return a;
 }
-function onlineBegin(m){clear3();cam3=null;locked=false;
+function onlineBegin(m){if($("oc").open)$("oc").close();clear3();cam3=null;locked=false;
  const s=onlineSession;if(!s||s.dead)return;
  s.picking=s.guestReady=false;s.match=m.match;s.hostChoice=m.host;s.guestChoice=m.guest;s.stage=m.stage;s.remoteKeys={};s.remotePress={};s.inputSeq=0;s.lastInputSeq=0;s.events=[];s.eventId=0;s.lastEvent=0;s.lastSnapshot=0;s.localRematch=s.remoteRematch=false;s.lastSeen=performance.now();if(s.cpu)s.brain={decisionAt:.2,action:null,reactAt:Infinity,guardUntil:0,retreatUntil:0};
  onlineActive=true;anotherMode=false;earlyBattle=null;chapterOneActive=false;campaign=5;phase=1;s5Restored=false;kRuin=kGone=false;
@@ -5294,7 +5477,7 @@ function onlineInputPacket(press={}){
  const s=onlineSession;if(!s||s.role!=="guest"||mode!=="fight")return;
  onlineSend({type:"input",match:s.match,seq:++s.inputSeq,angle:p.yaw,rx:stickX,fw:stickY,keys:Object.fromEntries(onlineActions.map(k=>[k,!!keys[k]])),press});
 }
-const onlineNumState=["recall","emotion","warpTime","oldX","oldZ","x","z","yaw","y","vy","face","hp","sp","cool","stun","inv","root","weak","buff","six","extreme","ghost","grip","command","causal","netObserve","netIndent","lastDamage","bloomSlow","ward","read","favor","bound","sink","hit","branchVision"];
+const onlineNumState=["ocShield","ocSilence","recall","emotion","warpTime","oldX","oldZ","x","z","yaw","y","vy","face","hp","sp","cool","stun","inv","root","weak","buff","six","extreme","ghost","grip","command","causal","netObserve","netIndent","lastDamage","bloomSlow","ward","read","favor","bound","sink","hit","branchVision"];
 const onlineBoolState=["guard","revived","running","netMoving","observing"];
 function onlineActorState(a){
  const v={action:a.action?{...a.action}:null};if(a.volley?.length)v.volley=a.volley;if(a.def.ifForm==="fourteen")v.fused=true;if(a.wings)v.wings=a.wings.map(({x,z,yaw,pose})=>({x,z,yaw,pose}));for(const k of onlineNumState)v[k]=a[k]||0;for(const k of onlineBoolState)v[k]=!!a[k];return v;
@@ -5323,7 +5506,7 @@ function onlineEmit(data){
 }
 function onlineRenderEvent(ev){
  const a=brRoom()?.players?.find(x=>x.netSide===ev.side)||(ev.side===p.netSide?p:b),t=brNear(a)||(a===p?b:p);
- if(ev.kind==="skill"&&typeof ev.name==="string"&&["radiation","sleep","favor","dog","revive","read","borrow","sink","steal","six","bloom","ghost","cosmic","extreme","collapse","teleport","bind","command","causality","observe","result","pressure","crush","branch","memory","distort","empathy","domain","nullify","triple","fourteen","give","indent"].includes(ev.effect)){const special=ev.effect===versusFinisher(a.def)&&!ev.followUp;skillVisual(a,ev.effect,t,special&&onlineSession?.cpu?ev.name:null);edgeMove(a,ev.name);setLog(a.name+"『"+ev.name.slice(0,30)+"』");ring(a.x,FLOOR-a.y-42,a.color,36);}
+ if(ev.kind==="skill"&&typeof ev.name==="string"&&["ocRush","ocTap","ocMirror","ocBack","ocBlaze","ocStar","ocSew","ocMute","radiation","sleep","favor","dog","revive","read","borrow","sink","steal","six","bloom","ghost","cosmic","extreme","collapse","teleport","bind","command","causality","observe","result","pressure","crush","branch","memory","distort","empathy","domain","nullify","triple","fourteen","give","indent"].includes(ev.effect)){const special=ev.effect===versusFinisher(a.def)&&!ev.followUp;skillVisual(a,ev.effect,t,special&&onlineSession?.cpu?ev.name:null);edgeMove(a,ev.name);setLog(a.name+"『"+ev.name.slice(0,30)+"』");ring(a.x,FLOOR-a.y-42,a.color,36);}
  if(ev.kind==="hit"&&Number.isFinite(ev.x)&&Number.isFinite(ev.y)){const x=clamp(ev.x,west,east),y=clamp(ev.y,0,H);if(ev.block){ring(x,y,"#b7edff",22);floatText(x,y-35,"GUARD","#b7edff")}else{particles(x,y,"#ffe5ad",ev.heavy?19:10);floatText(x,y-35,"-"+Math.max(0,Math.round(ev.damage)||0),"#fff0cb");shake=Math.max(shake,ev.heavy?4:2)}}
  if(ev.kind==="text"&&typeof ev.text==="string")floatText(a.x,FLOOR-a.y-100,ev.text.slice(0,25),a.color);
 }
@@ -5339,6 +5522,7 @@ function onlineHit(a,t,damage,reach=48,opts={}){
  if(mode!=="fight"||a.ghost>0||a.hp<=0||t.hp<=0)return false;
  if(!opts.remote&&(Math.cos(a.yaw-direction3(a,t))<.12||distance3(a,t)>reach||Math.abs(a.y-t.y)>34))return false;
  if(onlineAvoid(a,t,opts))return false;
+ if(t.ocShield>0&&!(a.extreme>0)){t.ocShield=0;a.stun=Math.max(a.stun,.86);onlineText(t,"反射");return false}
  damage*=favorPower(a,t);
  if(a.extreme>0)damage*=1.15;
  const power={boss:1.16,beans:1.22,k:1.15,space:1.23,memory:1.22,anaza:1.22};
@@ -5372,8 +5556,9 @@ function onlineHit(a,t,damage,reach=48,opts={}){
  if(t.hp<=0&&!brRoom())onlineFinish(a.netSide,"ko",true);
  return true;
 }
-const onlineWinds={radiation:.36,triple:.59,fourteen:.65,give:.85,indent:.78,sleep:.10,favor:.18,dog:.18,read:.18,borrow:.25,sink:.30,steal:.24,six:.30,bloom:.40,ghost:.12,cosmic:.16,extreme:.26,collapse:.78,teleport:.60,bind:.45,command:.75,causality:.50,observe:.50,result:.65,pressure:.65,crush:.85,branch:.83,memory:.65,empathy:.83,domain:.85,distort:.70};
+const onlineWinds={ocRush:.23,ocTap:.31,ocMirror:.11,ocBack:.21,ocBlaze:.49,ocStar:.42,ocSew:.55,ocMute:.58,radiation:.36,triple:.59,fourteen:.65,give:.85,indent:.78,sleep:.10,favor:.18,dog:.18,read:.18,borrow:.25,sink:.30,steal:.24,six:.30,bloom:.40,ghost:.12,cosmic:.16,extreme:.26,collapse:.78,teleport:.60,bind:.45,command:.75,causality:.50,observe:.50,result:.65,pressure:.65,crush:.85,branch:.83,memory:.65,empathy:.83,domain:.85,distort:.70};
 function onlineStartAbility(a,t,i){
+ if(a.ocSilence>0)return;
  const skill=a.def.skills[i];if(!skill||typeof skill[2]!=="number")return;
  let [name,,cost,effect]=skill;
  if(t.extreme>0)return;
@@ -5401,6 +5586,7 @@ function onlineResolve(a,t,act){
  const e=act.type;
 
  onlineSkillFx(a,e,act.name);
+ if(e.startsWith("oc"))return ocResolve(a,t,act);
  if(mindRanges[e]||e==="domain"){mindMove(a,t,act,true);return}
  if(e==="sleep"){a.ward=4;a.action=null;a.cool=.12;return}
  if(e==="radiation"){
@@ -5474,7 +5660,7 @@ const cpuProfiles={
  hard:{delay:.13,interval:.15,react:.16,defend:.83,skill:.79,attack:.94,heavy:.56}
 };
 const cpuNonThreat=new Set(["domain","sleep","favor","dog","read","six","ghost","cosmic","extreme","bloom","causality","observe","revive"]);
-const cpuReach={jab:49,heavy:60,steal:49,bind:48,triple:104,fourteen:88,indent:70,teleport:180,collapse:108,pressure:80,crush:100,branch:140,command:140,memory:135,distort:140,result:140,give:180,sink:140};
+const cpuReach={ocRush:136,ocTap:172,ocBack:82,ocBlaze:82,ocStar:245,ocSew:145,ocMute:116,jab:49,heavy:60,steal:49,bind:48,triple:104,fourteen:88,indent:70,teleport:180,collapse:108,pressure:80,crush:100,branch:140,command:140,memory:135,distort:140,result:140,give:180,sink:140};
 function cpuSkillWeight(a,t,skill,dist,brain){
  const [, ,cost,effect]=skill;
  if(typeof cost!=="number"||a.sp<(effect==="causality"&&a.causal>0?18:cost))return 0;
@@ -5484,6 +5670,8 @@ function cpuSkillWeight(a,t,skill,dist,brain){
  const protectedTarget=t.ghost>0||t.extreme>0||t.ward>0||t.inv>0;
  const canHit=!protectedTarget&&ground&&(!t.causal||["triple","fourteen","indent","give"].includes(effect)||a.extreme>0);
  switch(effect){
+  case "ocMirror":return incoming&&!a.ocShield&&near?5:0;
+  case "ocRush":case "ocTap":case "ocBack":case "ocBlaze":case "ocStar":case "ocSew":case "ocMute":return dist<cpuReach[effect]&&!protectedTarget?(cost>50?3.5:2.6):0;
   case "radiation":return dist<190?3:0;
   case "sleep":return !a.ward&&near&&incoming&&!a.extreme?3.2:0;
   case "favor":return !a.favor&&dist<125&&!a.extreme?1.5:0;
@@ -5605,7 +5793,7 @@ function onlineRequestRematch(){if(brRoom())return brReturn();
 }
 
 
-onlineInit();loadCampaignProgress();loadAnother();if(DEBUG_ALL){season1Clear=season2Clear=season3Clear=season4Clear=season5Clear=true;}readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
+onlineInit();initOC();loadCampaignProgress();loadAnother();if(DEBUG_ALL){season1Clear=season2Clear=season3Clear=season4Clear=season5Clear=true;}readCheckpoint();if(checkpoint)$("difficulty").value=checkpoint.difficulty;
 bind3();initSettings();drawCards();if(DEBUG_ALL){anotherStages.forEach((st,i)=>{const o=document.createElement("option");o.value=i;o.textContent="第"+st.chapter+"章 / "+st.title;$("ifDebugSection").append(o)})}chooseUI();drawMenuArt();mainMenu();requestAnimationFrame(frame);
 
 
