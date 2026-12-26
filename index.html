@@ -513,7 +513,7 @@ body:has(.cabinet[data-mode=menu]){background:radial-gradient(ellipse at 25% 49%
    <p class="online-note">ホストが招待コードを送信 → 参加者が返信コードを生成 → ホストが返信コードを入力。LINEなどでコードを交換してください。HTTPSでの利用を推奨します。</p>
   </section>
  </div>
- <p id="versusNote" class="online-note">原作・IFの覚醒形態やボスを選択できます。能力・HPは対戦用に調整しています。</p>
+ <p id="versusNote" class="online-note">原作・IFの覚醒形態やボスを選択できます。原作の強さに合わせて、形態ごとにHPと攻撃力が異なります。</p>
 </section>
 
 <section id="quitScreen" class="quit-screen" hidden aria-label="ゲーム終了"><h1>ゲームを終了しました</h1><p id="quitInfo">ブラウザーのタブを閉じて終了できます。</p><button class="primary" id="quitReturn">タイトルに戻る</button></section>
@@ -810,15 +810,21 @@ function extremeField(a,t,seconds){
  zones=zones.filter(z=>z.owner&&z.owner===(a.netSide||"hero"));
 }
 function domain3(){return zones.find(v=>v.kind==="domain"&&v.ttl>0)}
+// A domain stays at the cast position. Outsiders can enter on foot.
+const enteredDomain=new WeakMap();
 function confine3(a){
  const v=domain3();if(!v)return;
+ if(enteredDomain.get(a)!==v){
+  if(Math.abs(a.x-v.x)>v.radius||Math.abs(a.z-v.z)>v.radius)return;
+  enteredDomain.set(a,v);
+  return
+ }
  a.x=clamp(a.x,v.x-v.radius,v.x+v.radius);a.z=clamp(a.z,v.z-v.radius,v.z+v.radius)
 }
-function expand3(A=p,B=b){
+function expand3(A=p){
  if(domain3())return;
- const x=clamp((A.x+B.x)/2,west+144,east-144),z=clamp((A.z+B.z)/2,144-edgeZ,edgeZ-144);
- addZone("domain",x,120,8,{z,owner:A.netSide});
- confine3(p);confine3(b);separate3();
+ addZone("domain",A.x,120,8,{z:A.z,owner:A.netSide});
+ for(const a of [...brActors(),...visibleWings()])confine3(a);
  sound(96,.36,"sine",.05)
 }
 function warpOpponent(a,t){
@@ -835,7 +841,7 @@ function warpOpponent(a,t){
 const mindRanges={memory:46,empathy:62,distort:47};
 function mindMove(a,t,act,net){
  const e=act.type;
- if(e==="domain"){expand3(a,t);return}
+ if(e==="domain"){expand3(a);return}
  if(target3(t,act)>mindRanges[e]||t.y>=30)return;
  if(e==="empathy"){
   const ok=(net?onlineHit:hit)(a,t,22,480,{remote:true,special:true,heavy:true,stun:.32,color:"#ffdb82"});
@@ -849,7 +855,7 @@ function mindMove(a,t,act,net){
  sound(415,.28,"sine",.04)
 }
 function fieldBoundary(v,d){
- const r=d.radius+4;
+ const r=d.radius;
  ctx.save();
  for(let i=0;i<4;i++){
   const at=(w,h)=>v.proj(d.x+[w,r,-w,-r][i],d.z+[-r,w,r,-w][i],h);
@@ -1260,15 +1266,19 @@ function radar3(v){
  const X=418,Y=85,w=44,h=33;
  rect(ctx,X-w-2,Y-h-2,w*2+4,h*2+4,"#0a1425bf");
  const d=domain3();
- if(d){rect(ctx,X-w,Y+h,2*w,16,"#201943df");ctx.strokeStyle="#c5a2ff";ctx.strokeRect(X-w,Y-h,w*2,h*2);pixelText(ctx,"空間展開 "+Math.ceil(d.ttl)+"s",X,Y+h+12,10,"#faf0ff")}
- const mp=a=>d?[X+(a.x-d.x)*w/d.radius,Y+(a.z-d.z)*h/d.radius]:[X+(a.x-240)*w/(east-240),Y+a.z*h/edgeZ], [x,y]=mp(p);
+ if(d){rect(ctx,X-w,Y+h,2*w,16,"#201943df");pixelText(ctx,"空間展開 "+Math.ceil(d.ttl)+"s",X,Y+h+12,10,"#faf0ff")}
+ const mp=a=>[X+(a.x-240)*w/(east-240),Y+a.z*h/edgeZ], [x,y]=mp(p);
  ctx.save();ctx.beginPath();ctx.rect(X-w,Y-h,w*2,h*2);ctx.clip();
  for(let i=-2;i<3;i++){rect(ctx,X+i*16,Y-h,1,66,"#c7dffc26");rect(ctx,X-w,Y+i*16,88,1,"#c7dffc26")}
+ if(d){
+  const [mx,my]=mp(d),rw=d.radius*w/(east-240),rh=d.radius*h/edgeZ;
+  rect(ctx,mx-rw,my-rh,2*rw,2*rh,"#ab8bff55");ctx.strokeStyle="#d7caff";ctx.strokeRect(mx-rw,my-rh,2*rw,2*rh)
+ }
  for(let o of pillars){let [u,w]=mp(o);rect(ctx,u-1,w-1,2,2,fallAt(o)?"#ffce62":"#b2bfd27a")}
  poly(ctx,[[x,y],...[v.yaw-.72,v.yaw+.72].map(a=>[x+Math.cos(a)*70,y+Math.sin(a)*70])],"#56efff38");
  ctx.restore();
  for(let c of visibleWings()){let [u,l]=mp(c);ellipse(ctx,u,l,1.8,1.8,wingTeam(c)===p?"#62ddeb":"#ff7872")}
- if(brRoom()&&!d)dotRing(X,Y,brRadius()*w/(east-240),brRadius()*h/edgeZ,"#60f6ff",50)
+ if(brRoom())dotRing(X,Y,brRadius()*w/(east-240),brRadius()*h/edgeZ,"#60f6ff",50)
  for(let a of brActors()){let [u,l]=mp(a);ellipse(ctx,u,l,3,3,a===p?"#6ceefe":"#ff8676")}
  const q=v.proj(b.x,b.z);
  if(q.x<14||q.x>466||q.d<65){
@@ -2668,6 +2678,7 @@ const bossFinishers={boss:"collapse",k:"causality",beans:"crush",anaza:"branch",
 const baseFinishers={fighter1:"favor",fighter2:"revive",fighter3:"read",fighter4:"steal"};
 function versusFinisher(d){
  if(d.id==="fighter3")return "read";
+ if(d.netKey==="takase-lost")return "radiation";
  if(d.id==="fighter1")return d.skills[2]?.[3]==="extreme"?"extreme":"favor";
  return d.id==="boss"?bossFinishers[d.sprite||"boss"]:d.skills[2]?.[3]||baseFinishers[d.id];
 }
@@ -4729,7 +4740,7 @@ const onlineStages={city:"星見市・駅前交差点",school:"とある高専�
 const onlineActions=["run","forward","back","a","d","w","s","j","k","l","u","i"];
 const onlineThird={
  cosmic:["それはない","直前に受けた一撃のダメージだけを一度取り消す。",65,"cosmic"],
- extreme:["一番好き・極","1.85秒間、相手の全技と発動中の能力を無効化。攻撃力も強化。",72,"extreme"],
+ extreme:["一番好き・極","2.5秒間、相手の全技と発動中の能力を無効化。攻撃力も強化。",72,"extreme"],
  six:["六本腕","8秒間、連打速度・攻撃力を強化。",45,"six"],
  ghost:["透過","2.5秒間攻撃をすり抜ける。再入力で解除。",30,"ghost"],
  bloom:["開花","8秒間、花の範囲内の相手を弱体化。",45,"bloom"],
@@ -4754,12 +4765,17 @@ function addOnlineHero(key,r,form,third=null,trained=false){
 }
 addOnlineHero("takase",roster[0],"通常");
 addOnlineHero("takase-awake",roster[0],"第3の能力","cosmic");
+addOnlineHero("takase-lost",roster[0],"能力喪失・直接放射");
+onlineRoster["takase-lost"].skills=[["寝落ち（喪失）","能力を失っている。","LOCK","lost"],["一番好き（喪失）","能力を失っている。","LOCK","lost"],["直接放射","衝撃・転移・泥沼・回復・反動のいずれかが起こる。自分が巻き込まれることもある。",35,"radiation"]];
 addOnlineHero("takase-final",roster[0],"最終決戦","extreme",true);
 addOnlineHero("uemura",roster[1],"通常");
+addOnlineHero("uemura-first",roster[1],"六本腕・覚醒直後","six");
+onlineRoster["uemura-first"].skills[1]=["もう一度（使用済み）","復活は使用済み。","LOCK","revive"];
 addOnlineHero("uemura-awake",roster[1],"修業後","six",true);
 addOnlineHero("imamura",roster[2],"通常");
 addOnlineHero("imamura-awake",roster[2],"修業後","ghost",true);
 addOnlineHero("matsuura",roster[3],"通常");
+addOnlineHero("matsuura-first",roster[3],"開花・覚醒直後","bloom");
 addOnlineHero("matsuura-awake",roster[3],"修業後","bloom",true);
 // IF routes: Takase has the same final technique in both timelines; no invented awakening.
 addOnlineHero("takase-if",roster[0],"IF・最終決戦","extreme",true);
@@ -4773,11 +4789,35 @@ function addOnlineBoss(key,def,hp,skills){
  onlineRoster[key]={...def,sprite:def.sprite||"boss",full:def.name,role:"対戦用",skills,form:"対戦用",netHp:hp,netKey:key};
 }
 addOnlineBoss("baruguno",bossDef,115,[["崩壊","足元から衝撃。ジャンプで回避可能。",38,"collapse"],["転移","相手の背後に移動し、攻撃。",34,"teleport"],["拘束","近距離で相手を硬直させる。",32,"bind"]]);
-addOnlineBoss("k",kDef,115,[["絶対命令","予告範囲内の相手の行動を封じる。",42,"command"],["因果掌握","2.8秒間、負傷の結果を無効化。効果中に再入力で結果変更攻撃（追加SP 18）。",48,"causality"],["完全観測","8秒間、同じ攻撃への耐性を高める。",35,"observe"]]);
+addOnlineBoss("k",kDef,115,[["絶対命令","予告範囲内の相手の行動を封じる。",42,"command"],["因果掌握","3.2秒間、負傷の結果を無効化。効果中に再入力で結果変更攻撃（追加SP 18）。",48,"causality"],["完全観測","8秒間、同じ攻撃への耐性を高める。",35,"observe"]]);
 addOnlineBoss("beans",beansDef,120,[["重圧","予告した範囲を圧迫して移動を妨害。",30,"pressure"],["重圧・集中","広い範囲を圧迫。ガード可能。",48,"crush"]]);
 addOnlineBoss("anaza",anazaDef,103,[["分岐","別の可能性を見せ、1.6秒硬直させる。硬直中の被ダメージ＋85%。直接ダメージなし。",35,"branch"]]);
 addOnlineBoss("memory",memoryDef,105,[["追憶","過去の戦闘を見せて1.55秒硬直させる。ダメージなし。",32,"memory"],["超共感","相手の記憶を呼び起こし、共感の衝撃でダメージを与える。",48,"empathy"]]);
-addOnlineBoss("space",spaceDef,110,[["空間偏向","相手を反対側へ転移させ、0.95秒硬直させる。",30,"distort"],["空間展開","8秒間ステージを狭め、発動者の攻撃力＋60%。",45,"domain"]]);
+addOnlineBoss("space",spaceDef,110,[["空間偏向","相手を反対側へ転移させ、0.95秒硬直させる。",30,"distort"],["空間展開","発動地点を中心に8秒間囲う。外から入れるが、中からは出られない。自身の攻撃力＋60%。",45,"domain"]]);
+// Versus-only attributes. Campaign fighters retain their story stats.
+const versusStats={"takase-final": [158, 1.3],
+ "takase-if": [158, 1.3],
+ "k": [172, 1.28],
+ "imamura-if": [132, 1.2],
+ "uemura-if-triple": [143, 1.19],
+ "matsuura-if": [145, 1.22],
+ "beans": [138, 1.09],
+ "anaza": [127, 1.1],
+ "uemura-awake": [125, 1.04],
+ "matsuura-awake": [115, 1.04],
+ "imamura-awake": [100, 1.0],
+ "baruguno": [121, 1.03],
+ "takase-awake": [98, 1.02],
+ "space": [109, 0.99],
+ "memory": [101, 0.96],
+ "uemura-first": [114, 0.95],
+ "matsuura-first": [93, 0.86],
+ "takase": [84, 0.85],
+ "imamura": [74, 0.73],
+ "uemura": [92, 0.81],
+ "matsuura": [77, 0.73],
+ "takase-lost": [92, 1.02]};
+for(const [key,[netHp,strength]] of Object.entries(versusStats))Object.assign(onlineRoster[key],{netHp,strength});
 function onlineValidChoice(v){return typeof v==="string"&&Object.hasOwn(onlineRoster,v)}
 function onlineCurrentChoice(){const c=$("onlineChoice").value;return onlineValidChoice(c)?c:"takase"}
 function onlineDisplayName(key){const d=onlineRoster[key];return d?d.name+(d.id!=="boss"?"（"+d.form+"）":""):"未接続"}
@@ -4788,7 +4828,7 @@ function onlinePortrait(canvas,key){
  const d=onlineRoster[key];
  if(d.ifForm==="triple"){for(const x of [28,92]){c.save();c.globalAlpha=.85;drawFighter(c,"fighter2",x,110,1,"idle",0,.69,true);c.restore()}drawFighter(c,"fighter2",60,115,1,"idle",0,.89,false);return}
  if(d.ifForm==="fourteen"){drawFighter(c,"fighter2",60,113,1,"idle",0,.72,14);return}
- drawFighter(c,d.sprite||d.id,60,115,1,"idle",0,.99/P[d.sprite||d.id].h,key==="uemura-awake");
+ drawFighter(c,d.sprite||d.id,60,115,1,"idle",0,.99/P[d.sprite||d.id].h,key==="uemura-awake"||key==="uemura-first");
  if(d.ifForm){dotPortraitIF(c,d);}
 
 }
@@ -4801,10 +4841,10 @@ function onlineRefreshLobby(){
  const cpu=versusType==="cpu",opponent=cpu?cpuCurrentChoice():session?.remoteChoice;
  $("onlineScreen").dataset.versus=versusType;$("versusCPU").setAttribute("aria-pressed",String(cpu));$("versusOnline").setAttribute("aria-pressed",String(!cpu));
  $("cpuOptions").hidden=!cpu;$("onlineOptions").hidden=cpu;$("versusOpponentLabel").textContent=cpu?"CPU":"相手";$("versusStageLabel").textContent=cpu?"ステージ":"ステージ（ホストが選択）";
- $("versusNote").textContent=cpu?"原作・IFの覚醒形態、ボスを使って練習できます。通信不要・一時停止可能。":"能力・HPは対戦用に調整しています。スマートフォンは横画面でプレイしてください。対戦中は一時停止できません。";
+ $("versusNote").textContent=cpu?"原作の強さに合わせて、形態ごとにHPと攻撃力が異なります。":"原作の強さに合わせて、形態ごとにHPと攻撃力が異なります。スマートフォンは横画面でプレイしてください。対戦中は一時停止できません。";
  if(cpu){versusSkillList("cpuSkillList",onlineRoster[opponent]);$("cpuDifficultyHint").textContent=cpuDifficultyHints[$("cpuDifficulty").value]||cpuDifficultyHints.normal}
 
- $("onlineName").textContent=onlineDisplayName(key);onlinePortrait($("onlineFace"),key);
+ $("onlineName").textContent=onlineDisplayName(key)+"　HP "+d.netHp;onlinePortrait($("onlineFace"),key);
  $("onlineOpponentName").textContent=onlineDisplayName(opponent);onlinePortrait($("onlineOpponentFace"),opponent);
  versusSkillList("onlineSkillList",d);
  if(d.ifForm==="triple")$("versusNote").textContent="能力3で三倍化。再使用で連携攻撃。六本腕の2人は自動で戦い、自分のHPが28%以下か相手が55%以下になると十四本腕に合体します。";
@@ -5206,7 +5246,7 @@ function onlineStartMatch(){
  if(!onlineSend(m)){onlineLost("試合を開始できませんでした。");return}onlineBegin(m);
 }
 function onlineMakeFighter(key,x,face,side){
- const d=onlineRoster[key],a=makeFighter(d,x,face,"normal");a.hp=a.max=d.netHp;a.trained=!!d.trained;a.awakened=d.skills.length===3;a.extremeReady=key==="takase-final"||key==="takase-if";a.revived=d.id==="fighter2"&&d.trained;a.netSide=side;a.netKey=key;a.netMoving=false;a.running=false;a.netObserve=0;a.netIndent=0;a.branchVision=0;a.netLastInput={};return a;
+ const d=onlineRoster[key],a=makeFighter(d,x,face,"normal");a.hp=a.max=d.netHp;a.trained=!!d.trained;a.awakened=d.skills.length===3;a.extremeReady=key==="takase-final"||key==="takase-if";a.revived=d.id==="fighter2"&&(d.trained||key==="uemura-first");a.netSide=side;a.netKey=key;a.netMoving=false;a.running=false;a.netObserve=0;a.netIndent=0;a.branchVision=0;a.netLastInput={};return a;
 }
 function onlineBegin(m){clear3();cam3=null;locked=false;
  const s=onlineSession;if(!s||s.dead)return;
@@ -5283,7 +5323,7 @@ function onlineEmit(data){
 }
 function onlineRenderEvent(ev){
  const a=brRoom()?.players?.find(x=>x.netSide===ev.side)||(ev.side===p.netSide?p:b),t=brNear(a)||(a===p?b:p);
- if(ev.kind==="skill"&&typeof ev.name==="string"&&["sleep","favor","dog","revive","read","borrow","sink","steal","six","bloom","ghost","cosmic","extreme","collapse","teleport","bind","command","causality","observe","result","pressure","crush","branch","memory","distort","empathy","domain","nullify","triple","fourteen","give","indent"].includes(ev.effect)){const special=ev.effect===versusFinisher(a.def)&&!ev.followUp;skillVisual(a,ev.effect,t,special&&onlineSession?.cpu?ev.name:null);edgeMove(a,ev.name);setLog(a.name+"『"+ev.name.slice(0,30)+"』");ring(a.x,FLOOR-a.y-42,a.color,36);}
+ if(ev.kind==="skill"&&typeof ev.name==="string"&&["radiation","sleep","favor","dog","revive","read","borrow","sink","steal","six","bloom","ghost","cosmic","extreme","collapse","teleport","bind","command","causality","observe","result","pressure","crush","branch","memory","distort","empathy","domain","nullify","triple","fourteen","give","indent"].includes(ev.effect)){const special=ev.effect===versusFinisher(a.def)&&!ev.followUp;skillVisual(a,ev.effect,t,special&&onlineSession?.cpu?ev.name:null);edgeMove(a,ev.name);setLog(a.name+"『"+ev.name.slice(0,30)+"』");ring(a.x,FLOOR-a.y-42,a.color,36);}
  if(ev.kind==="hit"&&Number.isFinite(ev.x)&&Number.isFinite(ev.y)){const x=clamp(ev.x,west,east),y=clamp(ev.y,0,H);if(ev.block){ring(x,y,"#b7edff",22);floatText(x,y-35,"GUARD","#b7edff")}else{particles(x,y,"#ffe5ad",ev.heavy?19:10);floatText(x,y-35,"-"+Math.max(0,Math.round(ev.damage)||0),"#fff0cb");shake=Math.max(shake,ev.heavy?4:2)}}
  if(ev.kind==="text"&&typeof ev.text==="string")floatText(a.x,FLOOR-a.y-100,ev.text.slice(0,25),a.color);
 }
@@ -5311,11 +5351,12 @@ function onlineHit(a,t,damage,reach=48,opts={}){
  if(t.def.ifForm==="indent")damage*=.91;
  if(brRoom()&&t.id==="fighter4"&&zones.some(z=>z.owner===t.netSide&&z.kind==="mud"&&z.ttl>0))damage*=.72;
  if(a.extremeReady)damage*=.9;
+ damage*=a.def.strength??1;
  if(a.six>0)damage*=1.10;
  if(t.branchVision>0)damage*=1.85;
  if(domain3()?.owner===a.netSide)damage*=1.6;
  
- if(a.wings)damage*=1.21;if(a.def.ifForm==="fourteen")damage*=1.29;
+ if(a.wings)damage*=1.21;if(a.def.ifForm==="fourteen")damage*=1.40;
  if(t.def.ifForm==="fourteen"&&a.extreme<=0)damage*=.83;if(a.id==="fighter2"){damage*=1+Math.pow(1-a.hp/a.max,1.25)*.52;if(a.buff>0)damage*=1.14}if(a.weak>0)damage*=.65;
  if(t.netObserve>0&&a.extreme<=0){const kind=opts.special?"ability":opts.heavy?"heavy":"jab",n=t.observed[kind]||0;damage*=Math.max(.46,1-n*.18);t.observed[kind]=n+1}
  const block=t.guard&&!opts.unblockable&&t.y===0;damage=Math.max(1,Math.round(damage*(block?(t.trained&&t.six>0?.16:.28):(t.trained&&t.six>0?.82:1))));
@@ -5331,7 +5372,7 @@ function onlineHit(a,t,damage,reach=48,opts={}){
  if(t.hp<=0&&!brRoom())onlineFinish(a.netSide,"ko",true);
  return true;
 }
-const onlineWinds={triple:.59,fourteen:.65,give:.85,indent:.78,sleep:.10,favor:.18,dog:.18,read:.18,borrow:.25,sink:.30,steal:.24,six:.30,bloom:.40,ghost:.12,cosmic:.16,extreme:.26,collapse:.78,teleport:.60,bind:.45,command:.75,causality:.50,observe:.50,result:.65,pressure:.65,crush:.85,branch:.83,memory:.65,empathy:.83,domain:.85,distort:.70};
+const onlineWinds={radiation:.36,triple:.59,fourteen:.65,give:.85,indent:.78,sleep:.10,favor:.18,dog:.18,read:.18,borrow:.25,sink:.30,steal:.24,six:.30,bloom:.40,ghost:.12,cosmic:.16,extreme:.26,collapse:.78,teleport:.60,bind:.45,command:.75,causality:.50,observe:.50,result:.65,pressure:.65,crush:.85,branch:.83,memory:.65,empathy:.83,domain:.85,distort:.70};
 function onlineStartAbility(a,t,i){
  const skill=a.def.skills[i];if(!skill||typeof skill[2]!=="number")return;
  let [name,,cost,effect]=skill;
@@ -5362,32 +5403,41 @@ function onlineResolve(a,t,act){
  onlineSkillFx(a,e,act.name);
  if(mindRanges[e]||e==="domain"){mindMove(a,t,act,true);return}
  if(e==="sleep"){a.ward=4;a.action=null;a.cool=.12;return}
+ if(e==="radiation"){
+  const roll=Math.floor(Math.random()*6);
+  if(!roll)onlineHit(a,t,37,480,{remote:true,special:true,heavy:true});
+  else if(roll===1){if(!onlineAvoid(a,t))warpOpponent(a,t)}
+  else if(roll===2||roll===4){const victim=roll===2?t:a;addZone("mud",victim.x,55,3,{z:victim.z,owner:roll===2?a.netSide:t.netSide})}
+  else if(roll===3)a.hp=Math.min(a.max,a.hp+15);
+  else a.hp=Math.max(1,a.hp-9);
+  onlineText(a,["衝撃","転移","泥沼","回復","足場崩壊","反動"][roll]);return
+ }
  if(e==="favor"){favorField(a,t);return}if(e==="dog"){a.buff=7;return}if(e==="read"){a.read=5;return}
  if(e==="borrow"){stationery(a,t);return}
  if(e==="six"){a.six=8;return}if(e==="ghost"){a.ghost=2.5;a.action=null;a.cool=.15;return}
  if(e==="cosmic"){undoDamage(a);return}
- if(e==="extreme"){extremeField(a,t,1.85);return}
+ if(e==="extreme"){extremeField(a,t,2.5);return}
  if(e==="bloom"){addZone("bloom",act.target,78,8,{z:act.targetZ,owner:a.netSide});return}
  if(e==="sink"){
   if(a.trained&&onlineBloomAt(a,t)&&t.y<6&&onlineHit(a,t,13,480,{remote:true,special:true,stun:.3})){t.root=Math.max(t.root,1.2);t.sink=1}
   if(mode==="fight")addZone("mud",act.target,brRoom()?80:51,5.3,{z:act.targetZ,owner:a.netSide});return;
  }
  if(e==="steal"){const combo=a.trained&&onlineBloomAt(a,t);if(combo){addZone("mud",t.x,50,5,{z:t.z,owner:a.netSide});if(!onlineAvoid(a,t))t.weak=4;}else if(onlineHit(a,t,12,47,{special:true,heavy:true,unblockable:true}))t.weak=7;return}
- if(e==="causality"){a.causal=2.8;return}if(e==="observe"){a.netObserve=8;a.observed={};return}
+ if(e==="causality"){a.causal=3.2;return}if(e==="observe"){a.netObserve=8;a.observed={};return}
  if(e==="triple"&&!a.wings){splitUemura(a);return}
  if(e==="triple"||e==="fourteen"){
-  const range=e==="triple"?104:88,damage=e==="triple"?17:23;
+  const range=e==="triple"?104:88,damage=e==="triple"?17:31;
   if(onlineHit(a,t,damage,range,{special:true,heavy:true,pierceCausal:true})&&!t.guard&&mode==="fight")t.root=Math.max(t.root,.42);return;
  }
  if(e==="give"){
   // Borrow the collapse role and pass it to the opponent. No instant KO in PvP.
-  if(target3(t,act)<=53&&t.y<30&&onlineHit(a,t,24,480,{remote:true,special:true,heavy:true,pierceCausal:true})){
+  if(target3(t,act)<=53&&t.y<30&&onlineHit(a,t,36,480,{remote:true,special:true,heavy:true,pierceCausal:true})){
    if(!t.guard&&mode==="fight")t.weak=Math.max(t.weak,2.1);
 
   }return;
  }
  if(e==="indent"){
-  if(onlineHit(a,t,31,70,{special:true,heavy:true,pierceCausal:true})&&!t.guard&&mode==="fight"){
+  if(onlineHit(a,t,37,70,{special:true,heavy:true,pierceCausal:true})&&!t.guard&&mode==="fight"){
    t.bound=Math.max(t.bound,1.2);t.stun=Math.max(t.stun,1.2);t.netIndent=1.2;t.sink=Math.max(t.sink,.72);t.action=null;onlineText(t,"陥没・行動不能");
   }return;
  }
@@ -5434,6 +5484,7 @@ function cpuSkillWeight(a,t,skill,dist,brain){
  const protectedTarget=t.ghost>0||t.extreme>0||t.ward>0||t.inv>0;
  const canHit=!protectedTarget&&ground&&(!t.causal||["triple","fourteen","indent","give"].includes(effect)||a.extreme>0);
  switch(effect){
+  case "radiation":return dist<190?3:0;
   case "sleep":return !a.ward&&near&&incoming&&!a.extreme?3.2:0;
   case "favor":return !a.favor&&dist<125&&!a.extreme?1.5:0;
   case "dog":return !a.buff&&dist<150?2.1:0;
